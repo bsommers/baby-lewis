@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://vfx/shaders/victorian/brick_soot_blend.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/procedural_bricks = 1.0
+shader_parameter/vertex_mask_weight = 0.0
+shader_parameter/soot_amount = 0.65
+shader_parameter/wetness = 0.7

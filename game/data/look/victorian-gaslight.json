@@ -1,0 +1,61 @@
+{
+  "schema": "look/v1",
+  "id": "victorian-gaslight",
+  "notes": "Spec 04 starting values, tuned in W1-F look-dev (scenes/lookdev/lookdev_street.tscn). LookManager maps this onto WorldEnvironment + CameraAttributes.",
+  "renderer": "forward_plus",
+  "palette": {
+    "gaslight": "#FFB45A",
+    "fog_body": "#6E7F86",
+    "night": "#1B2430",
+    "brick": "#6B3B2E",
+    "brick_sooted": "#3A2620",
+    "thames": "#2E3A36",
+    "accent": "#1F5C5A",
+    "danger": "#7A1E22"
+  },
+  "background": { "mode": "color", "color": "#1B2430", "energy": 1.0 },
+  "ambient": { "source": "color", "color": "#1B2430", "energy": 0.6, "sky_contribution": 0.0 },
+  "volumetric_fog": {
+    "enabled": true,
+    "density": 0.035,
+    "albedo": "#6E7F86",
+    "emission": "#1B2430",
+    "emission_energy": 0.35,
+    "anisotropy": 0.6,
+    "length": 64.0,
+    "detail_spread": 0.8,
+    "gi_inject": 1.0,
+    "ambient_inject": 0.4,
+    "sky_affect": 1.0,
+    "temporal_reprojection": true,
+    "temporal_reprojection_amount": 0.9
+  },
+  "glow": {
+    "enabled": true,
+    "levels": [2, 3, 4, 5],
+    "intensity": 0.9,
+    "strength": 1.1,
+    "bloom": 0.08,
+    "blend_mode": "softlight",
+    "hdr_threshold": 0.9,
+    "hdr_scale": 2.0
+  },
+  "tonemap": { "mode": "agx", "fallback": "aces", "exposure": 1.0, "white": 6.0, "ev100_hint": [-1, 0] },
+  "camera": { "exposure_multiplier": 1.0, "exposure_sensitivity": 100.0, "auto_exposure": false },
+  "ssr": { "enabled": true, "max_steps": 64, "fade_in": 0.15, "fade_out": 2.0, "depth_tolerance": 0.2 },
+  "ssao": { "enabled": true, "radius": 1.0, "intensity": 1.5, "power": 1.5, "light_affect": 0.0 },
+  "ssil": { "enabled": true, "radius": 5.0, "intensity": 1.0 },
+  "sdfgi": { "enabled": true, "use_occlusion": true, "cascades": 4, "min_cell_size": 0.2, "energy": 1.0 },
+  "gas_lamp": { "color": "#FFB45A", "temperature_k": 2000, "energy": 1.2, "range": 8.0, "volumetric_fog_energy": 2.5, "flicker": 0.04, "shadow_budget": 12 },
+  "moon": { "color": "#9DB4D8", "energy": 0.08, "shadow_cascades": 4, "shadow_max_distance": 60 },
+  "grade": { "lut": "res://data/look/victorian-gaslight.cube", "lift_shadows_to": "#1B2430", "brightness": 1.0, "contrast": 1.0, "saturation": 0.95 },
+  "post": { "vignette": 0.25, "vignette_softness": 0.55, "film_grain": 0.035, "chromatic_px": 0.6, "soft_bloom": 0.06 },
+  "dof": { "gameplay": false, "dialog": true, "dialog_far_distance": 6.0, "dialog_far_transition": 4.0, "dialog_amount": 0.08 },
+  "character": { "skin_ramp_blend": 0.3, "rim_intensity": 0.15, "catchlight": 0.6, "hair_shift": 0.08, "hair_exponent": 80.0 },
+  "wetness": 0.7,
+  "districts": {
+    "soho": { "volumetric_fog": { "density": 0.035 } },
+    "river": { "volumetric_fog": { "density": 0.05 }, "wetness": 0.85 }
+  },
+  "meshy_look_suffix": "Victorian London 1854, soot-darkened, damp, photoreal PBR, gaslit night"
+}

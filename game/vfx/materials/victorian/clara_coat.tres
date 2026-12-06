@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://vfx/shaders/victorian/character_soft.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/albedo_color = Color(0.122, 0.361, 0.353, 1)
+shader_parameter/roughness = 0.75
+shader_parameter/skin_amount = 0.0

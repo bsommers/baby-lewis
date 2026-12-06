@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://vfx/shaders/victorian/post_soft_bloom.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/vignette = 0.25
+shader_parameter/grain = 0.035
+shader_parameter/chroma_px = 0.6

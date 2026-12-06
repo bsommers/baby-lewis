@@ -1,7 +1,7 @@
 extends Node
 ## Casebook — the player's case knowledge (ARCHITECTURE.md section 3.4).
 ## Holds clues, facts, items and flags for the active case (`mystery/v1`, data/cases/*.json).
-## Contract stub written in wave 0. Owner of the full implementation: W1-D (mystery runtime).
+## Wave 0 contract; deductions and accusations implemented by W1-D (mystery runtime).
 ## The public API below is the contract; keep names and signatures stable.
 
 const CASE_DIR: String = "res://data/cases"
@@ -29,7 +29,22 @@ func load_case(id: String) -> bool:
 	reset()
 	case_id = id
 	case_data = parsed
+	_apply_initial_state()
 	return true
+
+
+## Initial facts (`initial: true`) and item counts (`items.<id>.initial`) from the case. No signals:
+## this is the state before play starts.
+func _apply_initial_state() -> void:
+	var fs: Dictionary = case_data.get("facts", {})
+	for f: String in fs:
+		if bool((fs[f] as Dictionary).get("initial", false)):
+			facts[f] = true
+	var its: Dictionary = case_data.get("items", {})
+	for it: String in its:
+		var n: int = int((its[it] as Dictionary).get("initial", 0))
+		if n > 0:
+			items[it] = n
 
 
 func reset() -> void:
@@ -111,19 +126,90 @@ func apply_effect(effect: String) -> void:
 		_: push_warning("Casebook.apply_effect: unknown effect %s" % effect)
 
 
-## Deduction board entry point. Implemented by W1-D: checks `inputs` against the case's
-## deduction `requires`, sets the yielded fact on success, lowers composure on failure.
+## Deduction board entry point. `inputs` are the refs the player linked ("clue:x", "fact:y"; a bare
+## id is read as a clue, then a fact). Succeeds when the linked set equals the deduction's `requires`
+## (order does not matter) and the player holds every input: sets the yielded fact and returns true.
+## Anything else is a wrong link: composure -1 and false. An empty `deduction_id` matches whichever
+## deduction has exactly these inputs. Emits `deduction_attempted` either way.
 func try_deduction(deduction_id: String, inputs: PackedStringArray) -> bool:
-	push_warning("Casebook.try_deduction not implemented yet (W1-D)")
-	Events.deduction_attempted.emit(deduction_id, false)
-	return false
+	var linked: PackedStringArray = _normalize_refs(inputs)
+	var d: Dictionary = find_deduction(deduction_id) if deduction_id != "" else find_deduction_for(linked)
+	var did: String = String(d.get("id", deduction_id))
+	var ok: bool = not d.is_empty() and _same_set(linked, PackedStringArray(d.get("requires", []))) and _holds_all(linked)
+	if ok:
+		set_fact(String(d.get("yields", "")).trim_prefix("fact:"))
+	else:
+		change_composure(-1)
+	Events.deduction_attempted.emit(did, ok)
+	return ok
 
 
-## Implemented by W1-D. Returns true when the accusation's requirements are met.
+## Accusation scene. True when the accusation is the correct one and every `requires` ref holds; every
+## `evidence` ref presented must be held too. A wrong suspect, missing requirements or bluffed
+## evidence costs 1 composure (spec/06: no game over). Emits `accusation_made`; success sets
+## flag `case_solved`.
 func accuse(accusation_id: String, evidence: PackedStringArray) -> bool:
-	push_warning("Casebook.accuse not implemented yet (W1-D)")
-	Events.accusation_made.emit(accusation_id, false)
-	return false
+	var a: Dictionary = find_accusation(accusation_id)
+	var ok: bool = not a.is_empty() and bool(a.get("correct", false)) \
+		and _holds_all(PackedStringArray(a.get("requires", []))) and _holds_all(_normalize_refs(evidence))
+	if ok:
+		flags["case_solved"] = true
+	else:
+		change_composure(-1)
+	Events.accusation_made.emit(accusation_id, ok)
+	return ok
+
+
+func find_deduction(deduction_id: String) -> Dictionary:
+	for d: Dictionary in case_data.get("deductions", []):
+		if d.get("id", "") == deduction_id:
+			return d
+	return {}
+
+
+## The deduction whose `requires` is exactly this set of refs, or {}.
+func find_deduction_for(refs: PackedStringArray) -> Dictionary:
+	var norm: PackedStringArray = _normalize_refs(refs)
+	for d: Dictionary in case_data.get("deductions", []):
+		if _same_set(norm, PackedStringArray(d.get("requires", []))):
+			return d
+	return {}
+
+
+func find_accusation(accusation_id: String) -> Dictionary:
+	for a: Dictionary in case_data.get("accusations", []):
+		if a.get("id", "") == accusation_id:
+			return a
+	return {}
+
+
+func _normalize_refs(refs: PackedStringArray) -> PackedStringArray:
+	var out: PackedStringArray = []
+	for r: String in refs:
+		var ref: String = r.strip_edges()
+		if ref == "":
+			continue
+		if not ":" in ref:
+			ref = ("fact:" if case_data.get("facts", {}).has(ref) and not case_data.get("clues", {}).has(ref) else "clue:") + ref
+		if not ref in out:
+			out.append(ref)
+	return out
+
+
+func _same_set(a: PackedStringArray, b: PackedStringArray) -> bool:
+	if a.size() != b.size():
+		return false
+	for x: String in a:
+		if not x in b:
+			return false
+	return true
+
+
+func _holds_all(refs: PackedStringArray) -> bool:
+	for r: String in refs:
+		if not check(r):
+			return false
+	return true
 
 
 func snapshot() -> Dictionary:

@@ -200,3 +200,11 @@ Divergent first: each Fable exploration produces at least 6 directions before na
 ## 8. Verification gates (spec/13)
 
 `tools/run_tests.sh` green; `mystery.validate` / `mystery.simulate --seeds 1,2,3`; `dialog.validate` / `dialog.simulate`; `district.validate`, `buildings.validate`; `props.validate`, `meshy.verify`, `textures.audit`; `library.license-audit`; `meshy.mcp-doctor` and a secret scan; bot completes Case 1 on 3 seeds; look-dev screenshot QA per district. Gates are never weakened to get green.
+
+
+## Wave 1 integration notes (2026-12-05)
+- Case data is `game/data/cases/case01_water_is_clean.json` (mystery/v1 maps, not the arrays described in section 4.1; the schema in game-factory `spec/v4/schemas/mystery-case.schema.json` wins).
+- Dialog code lives in `game/scripts/dialog/`, tests in `game/tests/dialog/`; look tests are `game/tests/test_look.gd`. Subfolder suites are run by `tools/run_tests.sh`.
+- ai3d/animgraph parity suites were removed (they need factory-only fixtures).
+- Pending shared-file changes from W1-F: `[shader_globals] wetness` in project.godot, `.cube` in export include filter, `lamp_shadows` in Settings quality presets.
+- Fable art tasks (look bible, character bibles) paused by a usage limit; resume after 1am ET.
