@@ -134,3 +134,54 @@ Backlog of candidate capabilities (not built yet): `chars.procedural` (MPFB2 rec
 3. Confirm you are comfortable with GPL tooling in the pipeline (MPFB2 is GPLv3 code; exported assets are CC0, but verify).
 4. Songs: Flow Music by hand is the plan (6.1). Confirm, and say whether to enable the official Lyria API for automation.
 5. Check Flow Music commercial terms in your account and tell me what they say.
+
+## 11. Budgets per phase (added 2026-12-06)
+All figures are **planning estimates**, not measurements. Claude tokens are total input plus output across the main session and subagents, with prompt caching making real billed cost lower. Update the "actual" column at the end of each phase and carry the difference into the next. Hard rule: stop and ask the owner before a phase exceeds its estimate by more than 30%.
+
+Units: **Claude** in millions of tokens (M), split Sonnet / Haiku / Opus (Opus only with `[allow-expensive-model]`); **Meshy** in credits; **agy/Gemini** in image generations (plan quota, price unknown until the first test); **Cursor** is the owner's editor, 0 automated; **Flow** in songs (Ultra plan credits, reported about 6,000 songs a month, far more than we need); **Lyria API** in dollars, only if enabled; **Compute** in remote Linux build hours.
+
+| Phase | Claude (M) S / H / O | Meshy | agy images | Flow songs | Lyria API | Compute h | Actual |
+|---|---|---|---|---|---|---|---|
+| P0 done | about 12 / 1 / 0 | 42 | 0 | 0 | 0 | 5 | measure and fill in |
+| P1a pipeline spike | 3 / 0.3 / 0 | 0 | 2 | 0 | 0 | 2 | |
+| P1b Clara | 5 / 0.5 / 0 | 0 | 10 | 0 | 0 | 4 | |
+| P1c cast | 4 / 1 / 0 | 0 | 12 | 0 | 0 | 4 | |
+| P1d Meshy A/B (optional) | 1 / 0.2 / 0 | 40 | 2 | 0 | 0 | 1 | |
+| P2 key props | 5 / 1.5 / 0 | 0 to 220 | 10 | 0 | 0 | 4 | |
+| P3 Soho block | 6 / 0.5 / 0 | 0 | 15 | 0 | 0 | 8 | |
+| P4 investigation slice | 5 / 0.5 / 0 | 0 | 0 | 0 | 0 | 3 | |
+| P5 action | 5 / 0.5 / 0 | 0 | 0 | 0 | 0 | 4 | |
+| P6 audio | 3 / 1 / 0 | 0 | 0 | 20 to 30 (10 cues, 2 to 3 takes) | $0 to 3 | 2 | |
+| P7 integration, release | 4 / 0.5 / 0 | 0 | 5 | 0 | 0 | 6 | |
+| R1 sound research spike (later) | 2 / 0.3 / 0 | 0 | 0 | 20 | $0 to 10 | 1 | |
+| **MVP total** | **about 53 / 7.5 / 0** | **40 to 260** | **about 56** | **20 to 30** | **$0 to 3** | **about 43** | |
+
+Guardrails:
+- Meshy: balance 894. Each paid call needs approval. Floor of 300 credits kept in reserve until P7.
+- Claude: Opus is not in the MVP plan. If a task seems to need it, ask first.
+- agy: run the first test (see `docs/audio-and-agy-runbook.md` and the P1a log) and record the real quota here before planning more images.
+- Flow: songs are free to us up to plan limits. The real cost is the owner's time, about 15 minutes per cue.
+- Review cadence: refresh this table and `docs/CHECKPOINT.md` at every phase end.
+
+## 12. Grand plan: if tokens and credits are no object
+Use this as the "what the full game could be" target and the source of stretch items. Nothing here is committed. Each item is still behind the asset ladder and the approval rules, but the ladder would favour rung 4 (generators) wherever it beats recipes on quality.
+
+| Area | Grand version | Resource needed |
+|---|---|---|
+| Characters | Meshy image-to-3D hero characters (7.1 geometry, 8K textures, about 60 to 110 credits each) for Clara and the 7 named cast, with procedural bodies kept for crowds and LODs. Face retopo and a bespoke facial rig. 80+ clips per hero from presets plus text-to-motion, mocap-style cleanup. | about 1,000 credits |
+| Props | All 64 seed props plus 150 more (about 200 total) at 7.1 quality with refine and 4K textures; variants per prop; each with collision and LODs. | about 6,000 to 9,000 credits |
+| Buildings | Procedural shells kept, plus about 120 unique hero ornaments and shop fronts from Meshy; a unique Soho and riverfront landmark set (church, bridge, warehouses). | about 3,000 credits |
+| Districts | Soho, Thames riverfront, a third district (Seven Dials or Whitechapel), interiors (pub, press, tenement, morgue, lodging), a sewer, rooftops. | Claude plus procedural |
+| Look | Per-district grades, weather states (fog density, rain, dawn), full Gemini or Nano Banana Pro concept passes for each, and an automatic critique loop over every screenshot. | about 400 agy images |
+| Cases | Five cases with branching and a meta-plot; `mystery.simulate` fuzzing across 1,000 seeds. | Claude about 40 M |
+| Voice | Full voice acting by licensed TTS or hired actors, lip sync, localisation. | licence and budget TBD |
+| Audio | A full soundtrack of 60 to 80 Flow Music or Lyria cues with stems, adaptive layers, bespoke foley recordings or licensed packs, binaural ambience. | Flow plan plus Lyria API about $50 to $150 |
+| Systems | Stealth, crowd AI with schedules, dynamic weather, photo mode, accessibility suite, save system, achievements. | Claude about 60 M |
+| QA | Automated bot playthroughs on all cases, performance matrix on 3 GPUs, soak tests, a gitleaks and licence gate in CI. | compute about 300 h |
+| Release | Steam build, trailer from recorded cinematics, store page, press kit. | outside scope here |
+| **Order of magnitude** | | Meshy about 10,000 to 13,000 credits; Claude about 300 to 400 M tokens (Sonnet mostly); agy about 500 images; compute about 400 h |
+
+What the grand plan changes if we choose it: swap the order in section 2 so that rung 4 leads for heroes and hero props, keep rung 1 for kits and crowds, and add a human-in-the-loop art review for every Meshy asset. The factory work is the same; only the batch sizes and the approval thresholds change. Because every stage writes recipes and manifests, the MVP assets are not thrown away: they become the LOD and crowd layer of the grand version.
+
+## 13. Later research spike R1: sound and music in depth
+Not before P7. Questions: Flow Music terms and stems quality for loops; Lyria 3 vs 3.5 via the API; local open models (Stable Audio Open licence, seeds and determinism, GPU needs on the build box); generative scoring quality with `timidity` vs FluidSynth soundfonts; procedural foley synthesis vs CC0 sample banks; dialog blips vs TTS; loudness and mixing standards for Godot buses. Output: a scored comparison, a recommendation, and factory capabilities (`audio.synth`, `audio.score`, `audio.intake`). Until then the plan uses CC0 samples, procedural ambience, the `timidity` generative score and hand-made Flow Music cues.
