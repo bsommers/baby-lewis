@@ -2,7 +2,7 @@
 
 This is the contract every wave 1/2 agent works against. Design intent lives in `spec/` (read-only for agents). If code and this file disagree, fix the code or open a change to this file. Never change a signal, method signature, JSON field or owned path silently.
 
-Status: wave 0 (W0-B), 2026-12-05.
+Status: wave 0 contract (W0-B, 2026-12-05); sections 4.1, 4.6 to 4.8 and 5 refreshed 2026-12-06 to match what is built. Readable overview with diagrams: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## 1. Engine and project layout
 
@@ -117,13 +117,16 @@ State: `preset_id`, `preset`, `wetness` (0..1, global shader uniform). Methods: 
 Schemas live in the factory (`spec/v4/schemas/`). Every file carries `"schema": "<name>/v1"`. Ids are `snake_case`, unique per file; cross-file references use `kind:id` (`clue:metal_cup`, `fact:not_cholera`, `item:coin`, `flag:met_finn`).
 
 ### 4.1 Cases — `game/data/cases/<case_id>.json` (`mystery/v1`, spec/03, 06, 07)
-- `id`, `title`, `clues[]`: `{id, text (casebook text), tag: who|what|where|when|how|why, location (district + spot id; exactly one physical location), source: examine|dialog|pickup}`.
-- `facts[]`: `{id, text}`.
-- `deductions[]`: `{id, requires: [clue|fact refs, 2–3], yields: "fact:<id>", text}`; at least one input from dialog or examination.
-- `accusations[]`: `{id, suspect, requires: [...], success, failure}`.
-- `gates[]`: locations and NPCs gated on facts.
-- Rules enforced by `mystery.validate`: no cycles, all ids resolve (clues revealed by a dialog or a clue spot), **at least 2 independent routes to every gating fact**. `mystery.simulate` proves a bot can solve it on seeds 1–3.
-- Slice: `the_water_is_clean.json` (Case 1, spec/07).
+As built, the case file is a set of **maps keyed by id** (not arrays); the factory schema (`spec/v4/schemas/mystery-case.schema.json`) wins over any older array sketch. Top level: `schema`, `id`, `title`, `notes`, `start` (location id), `composure {start}`.
+- `locations{id: {name, scene, start?}}`; `npcs{id: {name, location, dialog, notes?}}`; `items{id: {name, initial}}`.
+- `spots{id: {name, location, clues[], prompt}}`: physical clue locations (one location each).
+- `clues{id: {name, text (casebook text), tag: who|what|where|when|how|why, source}}`. `source` is `dialog:<id>`, `spot:<id>`, or a list of them (two routes).
+- `facts{id: {name, initial?, notes?}}`.
+- `deductions[]`: `{id, name, text, requires: [clue:/fact: refs, 2–3], yields: "fact:<id>"}`; at least one input from dialog or examination.
+- `accusations[]`: `{id, suspect, text, requires: [...], correct: bool}`; wrong accusations are red herrings that cost composure.
+- `gates{locations{id: [conditions]}, npcs{id: [conditions]}}`: places and NPCs gated on `fact:`/`item:`/`clue:` conditions.
+- Rules enforced by `mystery.validate` (factory): no cycles, all ids resolve (clues revealed by a dialog or a clue spot), **at least 2 independent routes to every gating fact**. `mystery.simulate` proves a bot can solve it on seeds 1–3.
+- Slice: `case01_water_is_clean.json` (Case 1, spec/07): 5 locations, 4 NPCs, 9 spots, 14 clues, 5 facts, 8 deductions, 3 accusations. Graph: `docs/STORY.md`.
 
 ### 4.2 Dialog — `game/data/dialog/<dialog_id>.dialog.json` (`dialog/v1`, spec/07)
 - Top level: `schema`, `id`, `speakers {id: {name}}`, `start`, `nodes {id: node}`, `barks {key: [lines]}`.
@@ -145,6 +148,15 @@ Schemas live in the factory (`spec/v4/schemas/`). Every file carries `"schema": 
 - Budgets: hero ≤ 15k tris / 2K; standard ≤ 5k / 1K; clutter ≤ 1.5k / 512, instanced.
 - Provenance on import: `{source: "meshy", taskId, plan, visibility, prompt, createdAt, licence}`; CC0 textures keep `sourceUrl`.
 - Flow: `props.plan` → Meshy MCP (credit calls ask for approval) → `assets/_incoming/meshy/` → `props.ingest` (`meshy.mcp-intake` → `meshy.import`) → `status: imported`. Gate: `props.validate`.
+
+### 4.6 Characters — `game/data/characters/<id>.json` (`character/v1`, schema `character.schema.json`)
+Procedural recipe: `id`, `seed`, `body` (age, gender, height, build), `face` (targets, jitter, eye scale), `skin`, `hair`, `clothing[]` (garment ids from `garments/*.json` plus colour), `rig` (`kind`, fingers, spring chains), `budgets {tris, bones}`, and for hero characters a `hero` block, `colliders`, `sockets`, `animation`. Built by `tools/chars/build_character.py` (hero branch `hero_build.py`) into `game/assets/characters/<id>.glb` plus `<id>.build.json` (measured tris, bones, chains, shape keys). Same recipe and seed must give the same GLB hash (`tools/chars/check_determinism.sh`). Godot retargets via `game/data/characters/*.bonemap.tres` referenced in each `.glb.import`. Built: `crowd_man_01`, `clara_vane`.
+
+### 4.7 Audio cues — `game/data/audio/cues.json` (`audio/v1`)
+`style`, `loudness_lufs`, `cues[]`: `{id, role: theme|loop|…, mood, bpm, mode, duration_s, loop, stems[], instruments, brief}`. `tools/audio/make_flow_prompts.py` generates `art/audio/prompts/flow-cues.md` from it; `intake.py` and `score.py` produce game-ready OGG with a provenance record. No audio files exist yet.
+
+### 4.8 Library — `assets/library/manifest.json` (`assets-library/v1`)
+Generated by `tools/assets/build_library.py`; fields `id, type, path, status (concept|approved|built|planned), source, credits, review_score, git_tracked, sha256, size_bytes, notes`. References only; no binaries are copied. `--check` is the staleness gate.
 
 ## 5. Folder ownership (waves 1 and 2)
 
@@ -173,6 +185,20 @@ Schemas live in the factory (`spec/v4/schemas/`). Every file carries `"schema": 
 | `game/autoload/game.gd`, `defs.gd`, `settings.gd` | wave 1 integration owner (one agent); others request changes |
 | `art/**` | fable (art-director role) only; everyone else reads |
 | `spec/**` | owner only; agents never write |
+
+**As built (2026-12-06).** Waves 0 to 2 ran partly; work since then (phases P1a and P1b of `spec/16`) added owners that the wave table does not list:
+
+| Area | Owns (write) | Status |
+|---|---|---|
+| Procedural characters | `tools/chars/`, `game/data/characters/`, `game/assets/characters/`, `game/scripts/characters/`, `game/scenes/characters/`, `game/tests/characters/` | built (crowd man, Clara) |
+| Audio tooling | `tools/audio/`, `game/data/audio/`, `art/audio/prompts/` | scaffold; no audio files |
+| Concept art tooling | `tools/art/`, `art/concepts/` | agy wrapper |
+| Docs and brand | `docs/` (suite), `assets/brand/`, `tools/docs/` | this suite |
+| Asset library | `assets/library/`, `tools/assets/` | generated; never hand-edit |
+| Case 1 and dialogue data | `game/data/cases/`, `game/data/dialog/`, `game/tests/investigation/`, `game/tests/dialog/` | case done; 1 of 4 dialogues |
+| Autoloads | `Casebook`, `DialogRunner`, `LookManager` now have working load and state code (no longer stubs); `game/autoload/game.gd`, `defs.gd`, `settings.gd` still owned by the integration owner | built |
+
+Districts (`game/data/districts/`), props content, combat and chase content, and audio assets are still planned; their wave rows above remain the intended owners. The `art/**` rule changed: Fable is out of credits, so art direction runs on Sonnet (Opus only on request); see `spec/15`.
 
 Input actions to add (spec/06): `interact` (E / pad A), `sprint` (Shift / L3), `light_attack` (LMB / X), `heavy_attack` (RMB / Y), `counter` (Space / B), `dodge` (Alt, C / RB), `casebook` (Tab / View), `deduction_board` (Q), `pause`. The template's shooter actions (`fire`, `aim`, `reload`, `weapon_*`, `shoulder_swap` on Q, `jump` on Space, `crouch` on C) conflict and are removed by the player/input owner.
 

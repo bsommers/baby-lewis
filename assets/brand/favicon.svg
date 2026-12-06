@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img"><title>Fog &amp; Gaslight favicon</title><defs>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFB45A" stop-opacity="0.95"/>
+<stop offset="0.35" stop-color="#FFB45A" stop-opacity="0.35"/><stop offset="1" stop-color="#FFB45A" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12181F"/><stop offset="0.6" stop-color="#1B2430"/>
+<stop offset="1" stop-color="#2B3A45"/></linearGradient>
+<linearGradient id="fogA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8DA0A8" stop-opacity="0"/><stop offset="1" stop-color="#8DA0A8" stop-opacity="0.42"/></linearGradient>
+<linearGradient id="fogB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E7F86" stop-opacity="0"/><stop offset="1" stop-color="#6E7F86" stop-opacity="0.55"/></linearGradient>
+</defs><rect width="64" height="64" rx="12" fill="#1B2430"/><circle cx="32" cy="22" r="22" fill="url(#halo)"/><rect x="29.5" y="18" width="5" height="40" fill="#12181F"/><rect x="24" y="10" width="16" height="16" fill="#FFB45A" stroke="#12181F" stroke-width="3"/><path d="M20 12 L32 3 L44 12 Z" fill="#12181F"/><path d="M10 56 Q32 48 54 56" fill="none" stroke="#3FA39C" stroke-width="4" stroke-linecap="round"/></svg>
