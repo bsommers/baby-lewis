@@ -1,0 +1,23 @@
+{
+  "schema": "character/v1",
+  "id": "crowd_man_01",
+  "seed": 1854,
+  "body": {
+    "age_years": 38,
+    "gender": 1.0,
+    "height_m": 1.75,
+    "build": {"muscle": 0.45, "weight": 0.45, "proportions": 0.5}
+  },
+  "face": {
+    "targets": {"nose-scale-horiz": 0.2, "chin-height": -0.1, "mouth-scale-horiz": 0.1},
+    "jitter": 0.1
+  },
+  "skin": {"tone": "#c79a7b"},
+  "hair": {"style": "cap", "colour": "#3b2a1e"},
+  "clothing": [
+    {"garment": "coat_frock", "colour": "#4a4742"},
+    {"garment": "hat_bowler", "colour": "#2b2724"}
+  ],
+  "rig": {"kind": "game_engine", "fingers": false, "spring_chains": 4},
+  "budgets": {"tris": 12000, "bones": 55}
+}

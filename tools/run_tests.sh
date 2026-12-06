@@ -11,7 +11,7 @@ status=$?
 grep -E '^(PASS|FAIL|RESULT|     - )|SCRIPT ERROR|Parse Error|ERROR:' "$LOG"
 if [ $status -eq 0 ] && grep -qE 'SCRIPT ERROR|Parse Error' "$LOG"; then status=1; echo "run_tests.sh: script errors printed" >&2; fi
 # Suites in subfolders have their own runners (run_all.gd only scans tests/ top level).
-for R in dialog/run_dialog.gd investigation/run_investigation.gd; do
+for R in dialog/run_dialog.gd investigation/run_investigation.gd characters/run_characters.gd; do
   [ -f "$ROOT/game/tests/$R" ] || continue
   timeout 300 "$ROOT/tools/godot.sh" --headless --path "$ROOT/game" --script "res://tests/$R" >"$LOG" 2>&1
   s=$?; grep -E '^(PASS|FAIL|RESULT|     - )|SCRIPT ERROR|Parse Error|ERROR:' "$LOG"

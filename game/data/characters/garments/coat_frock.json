@@ -1,0 +1,9 @@
+{
+  "schema": "garment/v1",
+  "id": "coat_frock",
+  "kind": "coat",
+  "offset_m": 0.018,
+  "hem_height_frac": 0.33,
+  "tri_share": 0.30,
+  "note": "Offset shell cut from the body (torso, arms to the wrist, thighs down to hem). Weights inherited from the body, hem blended onto spring chains."
+}

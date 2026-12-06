@@ -1,0 +1,23 @@
+{
+ "bones": 31,
+ "height_m": 1.75,
+ "id": "crowd_man_01",
+ "seed": 1854,
+ "spring_bones": [
+  "coat_hem_fl_01",
+  "coat_hem_fl_02",
+  "coat_hem_fr_01",
+  "coat_hem_fr_02",
+  "coat_hem_bl_01",
+  "coat_hem_bl_02",
+  "coat_hem_br_01",
+  "coat_hem_br_02"
+ ],
+ "tris": {
+  "Body": 7538,
+  "Coat": 3455,
+  "Hair": 412,
+  "Hat": 480
+ },
+ "tris_total": 11885
+}
