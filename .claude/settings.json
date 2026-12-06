@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__meshy__meshy_check_balance",
+      "mcp__meshy__meshy_list_animations",
+      "mcp__meshy__meshy_get_task_status",
+      "mcp__meshy__meshy_list_tasks",
+      "mcp__meshy__meshy_list_models",
+      "mcp__meshy__meshy_download_model",
+      "mcp__meshy__meshy_analyze_printability"
+    ],
+    "ask": [
+      "mcp__meshy__meshy_text_to_3d", "mcp__meshy__meshy_text_to_3d_refine",
+      "mcp__meshy__meshy_image_to_3d", "mcp__meshy__meshy_multi_image_to_3d",
+      "mcp__meshy__meshy_remesh", "mcp__meshy__meshy_retexture", "mcp__meshy__meshy_rig",
+      "mcp__meshy__meshy_convert", "mcp__meshy__meshy_resize", "mcp__meshy__meshy_uv_unwrap",
+      "mcp__meshy__meshy_animate", "mcp__meshy__meshy_text_to_motion",
+      "mcp__meshy__meshy_text_to_image", "mcp__meshy__meshy_image_to_image",
+      "mcp__meshy__meshy_cancel_task"
+    ],
+    "deny": [
+      "mcp__meshy__meshy_creative_lab", "mcp__meshy__meshy_relief",
+      "mcp__meshy__meshy_process_multicolor", "mcp__meshy__meshy_auto_split",
+      "mcp__meshy__meshy_repair_printability", "mcp__meshy__meshy_send_to_slicer",
+      "mcp__meshy__meshy_list_usage",
+      "Read(~/.meshy-api-key.env)", "Bash(cat ~/.meshy-api-key.env*)",
+      "Read(**/.env)", "Read(**/*.env)"
+    ]
+  }
+}

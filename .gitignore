@@ -1,0 +1,29 @@
+.tools/
+.tracker/
+.godot/
+build/
+dist/
+out/
+assets-cache/
+*.log
+node_modules/
+docs/CHECKPOINT.md
+docs/swarm/prompts/
+docs/swarm/progress/
+# Fog & Gaslight additions
+assets/_incoming/
+.godot/
+*.env
+.env
+.meshy*
+meshy_output/
+# export builds
+export/
+exports/
+*.x86_64
+*.exe
+*.pck
+*.dmg
+*.zip
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
