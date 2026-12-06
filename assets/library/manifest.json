@@ -1,5 +1,5 @@
 {
- "count": 445,
+ "count": 449,
  "entries": [
   {
    "credits": null,
@@ -2210,6 +2210,58 @@
    "source": "meshy_text_to_image (nano-banana)",
    "status": "concept",
    "type": "mood-frame"
+  },
+  {
+   "credits": null,
+   "git_tracked": false,
+   "id": "other:art/concepts/clara/README.md",
+   "notes": "",
+   "path": "art/concepts/clara/README.md",
+   "review_score": null,
+   "sha256": "7a7590f7d6f8e0a487309b38357b4caf9ea524d3e07cdd73684e64940caeb7eb",
+   "size_bytes": 1072,
+   "source": "unclassified",
+   "status": "built",
+   "type": "other"
+  },
+  {
+   "credits": null,
+   "git_tracked": false,
+   "id": "other:art/concepts/clara/clara_sheet_back.png",
+   "notes": "",
+   "path": "art/concepts/clara/clara_sheet_back.png",
+   "review_score": null,
+   "sha256": "c93ca2c9f24a567e2de951bd1e37da4ff6cbbe8fb76786be97aacb78aaa4b18f",
+   "size_bytes": 855294,
+   "source": "unclassified",
+   "status": "built",
+   "type": "other"
+  },
+  {
+   "credits": null,
+   "git_tracked": false,
+   "id": "other:art/concepts/clara/clara_sheet_front.png",
+   "notes": "",
+   "path": "art/concepts/clara/clara_sheet_front.png",
+   "review_score": null,
+   "sha256": "138c5ecd04cb6a9aca8c167563f4b13230f30c40d22da74b2651c1aaa79a67e7",
+   "size_bytes": 1059590,
+   "source": "unclassified",
+   "status": "built",
+   "type": "other"
+  },
+  {
+   "credits": null,
+   "git_tracked": false,
+   "id": "other:art/concepts/clara/clara_sheet_side.png",
+   "notes": "",
+   "path": "art/concepts/clara/clara_sheet_side.png",
+   "review_score": null,
+   "sha256": "f66a5d680883899a42943457061c3a32311ad3cc256883fba004577425202f26",
+   "size_bytes": 1102224,
+   "source": "unclassified",
+   "status": "built",
+   "type": "other"
   },
   {
    "credits": null,

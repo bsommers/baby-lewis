@@ -32,6 +32,7 @@ Machine view: [manifest.json](manifest.json). Statuses: concept, approved, built
 | [look-preset](#look-preset) | 3 | 0 | 0 | 3 | 0 | 132.5 KB |
 | [lookdev-shot](#lookdev-shot) | 4 | 0 | 0 | 4 | 0 | 9.9 MB |
 | [mood-frame](#mood-frame) | 14 | 5 | 9 | 0 | 0 | 17.5 MB |
+| [other](#other) | 4 | 0 | 0 | 4 | 0 | 2.9 MB |
 | [prompt-character](#prompt-character) | 8 | 0 | 0 | 0 | 8 | 37.4 KB |
 | [prompt-look](#prompt-look) | 11 | 0 | 0 | 11 | 0 | 11.3 KB |
 | [prompt-prop](#prompt-prop) | 9 | 0 | 0 | 0 | 9 | 8.5 KB |
@@ -47,7 +48,7 @@ Machine view: [manifest.json](manifest.json). Statuses: concept, approved, built
 | [tool-group](#tool-group) | 1 | 0 | 0 | 1 | 0 | 398.4 KB |
 | [vfx](#vfx) | 32 | 0 | 0 | 32 | 0 | 45.4 KB |
 
-Total: 445 entries, 66.8 MB of referenced files. Meshy credits traced to mood frames: 42 (spec/16 records 42 spent in all, the rest are outside the repo).
+Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood frames: 42 (spec/16 records 42 spent in all, the rest are outside the repo).
 
 ## agent-config
 
@@ -343,6 +344,15 @@ Total: 445 entries, 66.8 MB of referenced files. Meshy credits traced to mood fr
 | [art/reviews/shots/moods/09_chiaroscuro_reveal.png](../../art/reviews/shots/moods/09_chiaroscuro_reveal.png) <br><sub>round 1; verdict PASS</sub> | approved | meshy_text_to_image (nano-banana) | 3 | 78 | yes | 1.1 MB | `5fdbce7eae90` |
 | [art/reviews/shots/moods/10_dialog_bokeh.png](../../art/reviews/shots/moods/10_dialog_bokeh.png) <br><sub>round 1; superseded by the _r2 frame; verdict REVISE</sub> | concept | meshy_text_to_image (nano-banana) | 3 | 73 | yes | 1.3 MB | `1f4102704aa0` |
 | [art/reviews/shots/moods/10_dialog_bokeh_r2.png](../../art/reviews/shots/moods/10_dialog_bokeh_r2.png) <br><sub>round 2 re-roll (approximate score, visual estimate); verdict REVISE (hat only)</sub> | concept | meshy_text_to_image (nano-banana) | 3 | 74 | yes | 1.1 MB | `79e2a9bdb323` |
+
+## other
+
+| path | status | source | credits | score | tracked | size | sha256 |
+|---|---|---|---:|---:|:-:|---:|---|
+| [art/concepts/clara/README.md](../../art/concepts/clara/README.md) | built | unclassified |  |  | no | 1.0 KB | `7a7590f7d6f8` |
+| [art/concepts/clara/clara_sheet_back.png](../../art/concepts/clara/clara_sheet_back.png) | built | unclassified |  |  | no | 835.2 KB | `c93ca2c9f24a` |
+| [art/concepts/clara/clara_sheet_front.png](../../art/concepts/clara/clara_sheet_front.png) | built | unclassified |  |  | no | 1.0 MB | `138c5ecd04cb` |
+| [art/concepts/clara/clara_sheet_side.png](../../art/concepts/clara/clara_sheet_side.png) | built | unclassified |  |  | no | 1.1 MB | `f66a5d680883` |
 
 ## prompt-character
 
