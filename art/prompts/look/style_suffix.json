@@ -3,9 +3,9 @@
   "purpose": "shared look suffix appended to every look/prop prompt (meshy_retexture uses the first form)",
   "tool": "all",
   "prompt": "",
-  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show, black border, letterbox, floating sparks, cobblestones",
   "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish",
-  "look_suffix_extended": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish, photoreal with soft bloom, gentle anime clarity, atmospheric volumetric fog, no outlines",
+  "look_suffix_extended": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish, photoreal with soft bloom, gentle anime clarity, atmospheric volumetric fog, no outlines, full-bleed image with no border or letterbox, no floating particles or sparks",
   "aspect": "n/a",
-  "notes": "Props: use style_suffix (matches spec/08). Look frames: use look_suffix_extended. Colours quoted in prompts come from look-bible 3.1."
+  "notes": "Props: use style_suffix (matches spec/08). Look frames: use look_suffix_extended. Colours quoted in prompts come from look-bible 3.1. Round 2 (2026-12-06): extended suffix adds full-bleed/no-border/no-particles; setts prompts should say 'flat-topped granite setts with tight joints'."
 }

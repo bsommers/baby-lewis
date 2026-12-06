@@ -149,3 +149,23 @@ Fixes, by impact:
 4. Bonnet is fine for a crowd member; Clara's headwear is separate.
 
 Use: Use as realism ceiling for dialog close-ups.
+
+# Round 2 re-rolls (2026-12-06)
+Frames 02, 04, 05, 10 re-generated with the updated `style_suffix.json` (full-bleed, no particles) and per-frame fixes. 12 credits (balance 906 to 894). Files are `*_r2.png` next to the originals. Visual estimates only; no automated luma check.
+
+| # | Frame | Round 1 | Round 2 | Verdict |
+|---|---|---|---|---|
+| 02 | Clara in the street | 64 | about 78 | PASS |
+| 04 | Pub interior | 68 | about 74 | PASS with crop |
+| 05 | Print shop | 72 | about 76 | PASS with crop |
+| 10 | Dialog close-up | 73 | about 74 | REVISE (hat only) |
+
+- **02:** Large gain. The approved costume came through: teal redingote, short pelerine, split tails over a dark-grey skirt, small bonnet, hem off the ground. Proportions are realistic with a light anime softness in the eyes; three-quarter pose on the left third. Remaining: lamp is dim and there is no strong shoulder rim; setts are still cobble-like even with the new wording. Use as the costume and face reference for W2-A0.
+- **04:** Warm share is now fire and lamps only, the room is cool, Clara-like woman is dark-haired and guarded, patrons are in shadow, brass beer engine and pewter read well. The thin black bars at top and bottom came back despite the prompt: crop them in post. Fire is slightly clipped.
+- **05:** Hand anatomy fixed, back-room doorway adds a haze plane, lantern bounce warms the brick, teal coat on the hook. Bars again: crop. Dust motes now read as snow; fine at this size.
+- **10:** Face, catchlights, bokeh and teal haze are good, no stray sparks, and the anime/real balance is closer to target. The foreground man is still in a bowler even though the prompt asked for a soft felt hat: the model ignores hat type. Next time use "soft brimmed felt hat, no crown dent" in a simpler prompt, or accept it as a background figure since the inspector is not yet designed in images.
+
+## Prompt lessons for the library
+- `no border or letterbox` is only partly respected (2 of 4 frames still show bars). Plan to crop frames to 16:9 inner area in post.
+- Costume detail written as garment parts (pelerine, split tails) worked well; adjective-only descriptions drift.
+- Hat styles are unreliable in nano-banana; for character sheets use `nano-banana-pro` (9 credits) or image-to-image from the 02_r2 frame.
