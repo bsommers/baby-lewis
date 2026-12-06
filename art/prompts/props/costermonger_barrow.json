@@ -1,0 +1,10 @@
+{
+  "id": "prop_costermonger_barrow",
+  "purpose": "Hero/standard prop (standard) from spec/08 catalogue",
+  "tool": "meshy_text_to_3d",
+  "prompt": "Victorian costermonger's two-wheel barrow with painted wooden panels, spoked wheels, carry handles, crates of apples and cabbages on top, worn blue-green paint, 2 m long",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show, branding, readable text, modern fittings, scale figures",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish",
+  "aspect": "1:1 (concept) / n/a",
+  "notes": "Wheel separable; cargo variants as separate swap meshes. Credits gated (spec/09). Class budgets: hero <=15k tris 2K; standard <=5k 1K."
+}

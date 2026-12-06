@@ -1,0 +1,10 @@
+{
+  "id": "look_chiaroscuro_reveal",
+  "purpose": "Hard-pool suspense variant D4.",
+  "tool": "meshy_text_to_image",
+  "prompt": "28mm low, lone suspect silhouetted under a single gas lamp in a court, beam shafts through thin fog, deep blue-violet shadows never black, one oxblood stain on the wall, strong rim light on shoulders, suspense",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish, photoreal with soft bloom, gentle anime clarity, atmospheric volumetric fog, no outlines",
+  "aspect": "16:9",
+  "notes": "Cheap preview only (nano-banana, 3 credits). Judge with art/reviews/README.md. Record seed/task id in review file. Pair candidates: D1 primary; D4."
+}

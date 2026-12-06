@@ -1,0 +1,10 @@
+{
+  "id": "prop_thames_lighter",
+  "purpose": "Hero/standard prop (hero) from spec/08 catalogue",
+  "tool": "meshy_text_to_3d",
+  "prompt": "Thames lighter barge, wide flat-bottomed tarred timber hull, high gunwales, one steering oar, rope coils and a tarpaulin-covered cargo hold, mud-streaked waterline, 9 m long",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show, branding, readable text, modern fittings, scale figures",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish",
+  "aspect": "1:1 (concept) / n/a",
+  "notes": "Hull used grounded (low tide) and floating; flat bottom required; no sail. Waterline seam at 0.3 m. Credits gated (spec/09). Class budgets: hero <=15k tris 2K; standard <=5k 1K."
+}

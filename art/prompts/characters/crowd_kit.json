@@ -1,0 +1,27 @@
+{
+  "id": "crowd_kit",
+  "purpose": "Crowd kit: 3 bodies x 6 outfits x 4 hats; modular, 8-12k tris each.",
+  "tool": "meshy_text_to_image (nano-banana-2, 3 views, then meshy_image_to_image to lock) -> meshy_multi_image_to_3d (meshy-t2.5 + meshy-n1, target_polycount set)",
+  "prompt_front": "character turnaround sheet panel, full body head to boots, neutral A-pose-lite with arms slightly away from body, plain flat mid-grey backdrop, even soft studio light, orthographic, same character, same outfit, same colours, same proportions, front view, facing camera. Modular Victorian pedestrian base figure in a neutral T-pose-lite, one body per sheet (male average 1.75 m, male stocky 1.68 m, female average 1.62 m). Muted browns, greys, slate-blues only, no teal, plum, oxblood or ochre scarves, no top hat. Outfit choices (generate separately, same body): 1 labourer smock and braces, 2 clerk dark frock coat, 3 costermonger waistcoat apron neckerchief, 4 working woman grey shawl apron, 5 respectable cloak and bonnet, 6 mourner in dark clothes with handkerchief at mouth. Hats: round cloth cap, bowler, bonnet, bare head.",
+  "prompt_side": "character turnaround sheet panel, full body head to boots, neutral A-pose-lite with arms slightly away from body, plain flat mid-grey backdrop, even soft studio light, orthographic, same character, same outfit, same colours, same proportions, right side view (profile facing right). Modular Victorian pedestrian base figure in a neutral T-pose-lite, one body per sheet (male average 1.75 m, male stocky 1.68 m, female average 1.62 m). Muted browns, greys, slate-blues only, no teal, plum, oxblood or ochre scarves, no top hat. Outfit choices (generate separately, same body): 1 labourer smock and braces, 2 clerk dark frock coat, 3 costermonger waistcoat apron neckerchief, 4 working woman grey shawl apron, 5 respectable cloak and bonnet, 6 mourner in dark clothes with handkerchief at mouth. Hats: round cloth cap, bowler, bonnet, bare head. Keep exactly the same outfit as the front view.",
+  "prompt_back": "character turnaround sheet panel, full body head to boots, neutral A-pose-lite with arms slightly away from body, plain flat mid-grey backdrop, even soft studio light, orthographic, same character, same outfit, same colours, same proportions, back view, facing away. Modular Victorian pedestrian base figure in a neutral T-pose-lite, one body per sheet (male average 1.75 m, male stocky 1.68 m, female average 1.62 m). Muted browns, greys, slate-blues only, no teal, plum, oxblood or ochre scarves, no top hat. Outfit choices (generate separately, same body): 1 labourer smock and braces, 2 clerk dark frock coat, 3 costermonger waistcoat apron neckerchief, 4 working woman grey shawl apron, 5 respectable cloak and bonnet, 6 mourner in dark clothes with handkerchief at mouth. Hats: round cloth cap, bowler, bonnet, bare head. Show the back details and the same colours as the front view.",
+  "negative": "chibi, exaggerated proportions, cel-shaded outline, flat colour fill, modern clothing, zippers, jeans, sneakers, sunglasses, plastic sheen, fantasy armour, steampunk goggles, corset-cosplay, bare midriff, text, watermark, logo, extra fingers, extra limbs, cropped, multiple characters, background clutter, harsh black shadows, likeness of any real actor or existing TV character",
+  "style_suffix": "photoreal PBR materials lit like a painting, soft warm gaslight key, cool blue-grey fill, thin soft rim light, faintly softened clean faces, realistic 7.5-head proportions, slightly larger bright eyes, no outlines, no cel shading, muted Victorian palette, 1854 London, fog haze",
+  "aspect": "1:1 per view",
+  "seed_notes": "Generate bodies naked-base-with-underclothes, then outfits as separate meshes; reuse 1024 atlas.",
+  "remesh_target_tris": 10000,
+  "rig": "shared humanoid skeleton, <=55 bones; hem ring of 4 bones on the female body",
+  "animation_presets_wanted": [
+    "walk x3 speeds",
+    "idle x3",
+    "talk",
+    "flinch",
+    "flee"
+  ],
+  "text_to_motion_prompts": {
+    "walk_hurried": "a pedestrian walks hurriedly, head down, collar up",
+    "idle_look": "stands, glances around, shifts weight",
+    "flinch": "startles and steps back from a noise",
+    "flee": "runs away in panic"
+  }
+}

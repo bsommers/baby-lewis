@@ -1,0 +1,10 @@
+{
+  "id": "prop_wooden_jib_crane",
+  "purpose": "Hero/standard prop (hero) from spec/08 catalogue",
+  "tool": "meshy_text_to_3d",
+  "prompt": "Wooden jib crane on a Thames wharf, heavy timber post and diagonal brace, iron fittings, rope and block with hook, weathered tarred timber, 6 m tall",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show, branding, readable text, modern fittings, scale figures",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish",
+  "aspect": "1:1 (concept) / n/a",
+  "notes": "Silhouette-critical (riverfront shot 2). Remesh to 12k. Rope separate if rigged later. Credits gated (spec/09). Class budgets: hero <=15k tris 2K; standard <=5k 1K."
+}

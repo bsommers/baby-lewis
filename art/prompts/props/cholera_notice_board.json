@@ -1,0 +1,10 @@
+{
+  "id": "prop_cholera_notice_board",
+  "purpose": "Hero/standard prop (standard) from spec/08 catalogue",
+  "tool": "meshy_text_to_3d",
+  "prompt": "Victorian wooden notice board on two posts with layered pasted paper bills about cholera, torn corners, glue streaks, small tin roof, weathered paint, 1.8 m tall, no readable text",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show, branding, readable text, modern fittings, scale figures",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish",
+  "aspect": "1:1 (concept) / n/a",
+  "notes": "Text is decal-overlaid later; avoid gibberish text in mesh textures. Alt: planar decals in game. Credits gated (spec/09). Class budgets: hero <=15k tris 2K; standard <=5k 1K."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "look_soho_pump_wide",
+  "purpose": "Wide establishing of Broad Street at the pump, hero frame.",
+  "tool": "meshy_text_to_image",
+  "prompt": "Wide shot 24mm, Broad Street Soho at night after rain, cast-iron pump at the junction off-centre, gas lamps doubled in puddles on irregular granite setts, three tall soot-dark brick terraces with a few warm lit sash windows, cholera notices pasted on a wall, silver-teal fog banks in three depth planes, one cloaked figure far away, amber lamp halos with volumetric glow, Atkinson Grimshaw moonlit mood",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish, photoreal with soft bloom, gentle anime clarity, atmospheric volumetric fog, no outlines",
+  "aspect": "16:9",
+  "notes": "Cheap preview only (nano-banana, 3 credits). Judge with art/reviews/README.md. Record seed/task id in review file. Pair candidates: D1 primary; D1."
+}

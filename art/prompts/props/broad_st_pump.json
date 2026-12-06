@@ -1,0 +1,10 @@
+{
+  "id": "prop_broad_st_pump",
+  "purpose": "Hero/standard prop (hero) from spec/08 catalogue",
+  "tool": "meshy_image_to_3d",
+  "prompt": "Cast-iron Victorian street water pump, fluted column, domed cap, long curved handle, lion-head spout, stone trough base with worn steps, 2.4 m tall, front three-quarter orthographic-style view on neutral background",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show, branding, readable text, modern fittings, scale figures",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish",
+  "aspect": "1:1 (concept) / n/a",
+  "notes": "Hero. Concept via meshy_text_to_image first; then meshy-7.1 + meshy-7; target 8000 tris; real height 2.4 m. Silhouette test: handle + dome. Credits gated (spec/09). Class budgets: hero <=15k tris 2K; standard <=5k 1K."
+}

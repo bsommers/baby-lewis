@@ -1,0 +1,10 @@
+{
+  "id": "look_court_laundry",
+  "purpose": "Court / alley density and pooled fog.",
+  "tool": "meshy_text_to_image",
+  "prompt": "28mm low angle, narrow Soho court barely shoulder wide, laundry lines overhead, open doorway spilling amber light across wet setts, pooled fog at knee height, soot-black brick, a barrel and crates, far end dissolving to teal haze",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish, photoreal with soft bloom, gentle anime clarity, atmospheric volumetric fog, no outlines",
+  "aspect": "16:9",
+  "notes": "Cheap preview only (nano-banana, 3 credits). Judge with art/reviews/README.md. Record seed/task id in review file. Pair candidates: D1 primary; D1."
+}

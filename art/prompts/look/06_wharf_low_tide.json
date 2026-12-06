@@ -1,0 +1,10 @@
+{
+  "id": "look_wharf_low_tide",
+  "purpose": "Riverfront low tide.",
+  "tool": "meshy_text_to_image",
+  "prompt": "24mm from top of river stairs at low tide, mudflats glistening, timber piles and chains, grounded Thames lighters, wooden jib crane silhouette, distant Southwark iron bridge and spires as three haze planes, moon through fog, brazier warm accent",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish, photoreal with soft bloom, gentle anime clarity, atmospheric volumetric fog, no outlines",
+  "aspect": "16:9",
+  "notes": "Cheap preview only (nano-banana, 3 credits). Judge with art/reviews/README.md. Record seed/task id in review file. Pair candidates: D1 primary; D1."
+}

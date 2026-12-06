@@ -1,0 +1,11 @@
+{
+  "id": "look_style_suffix",
+  "purpose": "shared look suffix appended to every look/prop prompt (meshy_retexture uses the first form)",
+  "tool": "all",
+  "prompt": "",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish",
+  "look_suffix_extended": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish, photoreal with soft bloom, gentle anime clarity, atmospheric volumetric fog, no outlines",
+  "aspect": "n/a",
+  "notes": "Props: use style_suffix (matches spec/08). Look frames: use look_suffix_extended. Colours quoted in prompts come from look-bible 3.1."
+}

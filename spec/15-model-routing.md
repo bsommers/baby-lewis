@@ -1,5 +1,7 @@
 # 15 — Model routing
 
+> **Update 2026-12-05 (owner decision):** Fable 5.2 ran out of usage credits, so the creative tasks (W1-V, W1-K) run on **Sonnet** for now. Rule going forward: where the table below says Fable, use **Opus** unless Haiku or Sonnet is enough. Fable can return for critique passes once credits are added. The `[allow-expensive-model]` token is still needed for Opus.
+
 The owner's decision (2026-12-05): **Fable 5.2 (`claude-fable-5-2`) does the imaginative exploration and the crafting of visuals and characters.** The other tiers keep their usual jobs.
 
 | Model | Use it for | Don't use it for |

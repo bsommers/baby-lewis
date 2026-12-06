@@ -1,0 +1,10 @@
+{
+  "id": "look_clara_lamp_rim",
+  "purpose": "Clara readability test: teal coat against amber and grey.",
+  "tool": "meshy_text_to_image",
+  "prompt": "Medium-low 35mm, a young woman in a deep teal wool coat and dark hat walking along a wet street, thin warm rim light on her shoulder from a gas lamp behind, lamp bokeh and drifting fog, damp hem, soft face clarity, large bright eyes within realistic proportions",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish, photoreal with soft bloom, gentle anime clarity, atmospheric volumetric fog, no outlines",
+  "aspect": "16:9",
+  "notes": "Cheap preview only (nano-banana, 3 credits). Judge with art/reviews/README.md. Record seed/task id in review file. Pair candidates: D1 primary; D1."
+}

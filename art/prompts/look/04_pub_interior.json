@@ -1,0 +1,10 @@
+{
+  "id": "look_pub_interior",
+  "purpose": "Pub interior recipe.",
+  "tool": "meshy_text_to_image",
+  "prompt": "35mm from the doorway, Victorian gin-and-ale pub interior, open fire, brass beer engine, settle bench, pewter tankards, three oil lamps, tobacco smoke volume, dark oak, cool blue street light in the windows, warm faces, a woman in a teal coat at the bar rim-lit",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish, photoreal with soft bloom, gentle anime clarity, atmospheric volumetric fog, no outlines",
+  "aspect": "16:9",
+  "notes": "Cheap preview only (nano-banana, 3 credits). Judge with art/reviews/README.md. Record seed/task id in review file. Pair candidates: D1 primary; D1."
+}

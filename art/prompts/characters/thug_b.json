@@ -1,0 +1,32 @@
+{
+  "id": "thug_b",
+  "purpose": "Wharf heavy B. Archetype variant, grey-green waistcoat, boat hook.",
+  "tool": "meshy_text_to_image (nano-banana-2, 3 views, then meshy_image_to_image to lock) -> meshy_multi_image_to_3d (meshy-t2.5 + meshy-n1, target_polycount set)",
+  "prompt_front": "character turnaround sheet panel, full body head to boots, neutral A-pose-lite with arms slightly away from body, plain flat mid-grey backdrop, even soft studio light, orthographic, same character, same outfit, same colours, same proportions, front view, facing camera. Wharf heavy B, 1.74 m, wiry tough Victorian dockhand, long face, gap teeth, red moustache, squinting grey eyes. Charcoal round peaked cloth cap, dusty grey-green #5C6256 waistcoat, blue-grey striped shirt with rolled sleeves, black-brown trousers, worn tan boots, ripped pocket, holds a boat hook in both hands, brass tip catching lamp light.",
+  "prompt_side": "character turnaround sheet panel, full body head to boots, neutral A-pose-lite with arms slightly away from body, plain flat mid-grey backdrop, even soft studio light, orthographic, same character, same outfit, same colours, same proportions, right side view (profile facing right). Wharf heavy B, 1.74 m, wiry tough Victorian dockhand, long face, gap teeth, red moustache, squinting grey eyes. Charcoal round peaked cloth cap, dusty grey-green #5C6256 waistcoat, blue-grey striped shirt with rolled sleeves, black-brown trousers, worn tan boots, ripped pocket, holds a boat hook in both hands, brass tip catching lamp light. Keep exactly the same outfit as the front view.",
+  "prompt_back": "character turnaround sheet panel, full body head to boots, neutral A-pose-lite with arms slightly away from body, plain flat mid-grey backdrop, even soft studio light, orthographic, same character, same outfit, same colours, same proportions, back view, facing away. Wharf heavy B, 1.74 m, wiry tough Victorian dockhand, long face, gap teeth, red moustache, squinting grey eyes. Charcoal round peaked cloth cap, dusty grey-green #5C6256 waistcoat, blue-grey striped shirt with rolled sleeves, black-brown trousers, worn tan boots, ripped pocket, holds a boat hook in both hands, brass tip catching lamp light. Show the back details and the same colours as the front view.",
+  "negative": "chibi, exaggerated proportions, cel-shaded outline, flat colour fill, modern clothing, zippers, jeans, sneakers, sunglasses, plastic sheen, fantasy armour, steampunk goggles, corset-cosplay, bare midriff, text, watermark, logo, extra fingers, extra limbs, cropped, multiple characters, background clutter, harsh black shadows, likeness of any real actor or existing TV character",
+  "style_suffix": "photoreal PBR materials lit like a painting, soft warm gaslight key, cool blue-grey fill, thin soft rim light, faintly softened clean faces, realistic 7.5-head proportions, slightly larger bright eyes, no outlines, no cel shading, muted Victorian palette, 1854 London, fog haze",
+  "aspect": "1:1 per view; 3 views also composited 3:1 for the sheet",
+  "seed_notes": "Use the thug_a sheet as the image_to_image base; keep the cap shape and heavy-wiry contrast clear.",
+  "remesh_target_tris": 25000,
+  "rig": "humanoid Meshy rig shared with thug_a; <=65 bones",
+  "animation_presets_wanted": [
+    "guard idle",
+    "walk",
+    "run",
+    "swing weapon",
+    "thrust",
+    "grab",
+    "stagger",
+    "knockdown/getup",
+    "flee",
+    "hit-react"
+  ],
+  "text_to_motion_prompts": {
+    "thrust": "thrusts a long boat hook forward with both hands",
+    "swing": "swings a pole sideways in a wide arc",
+    "stagger": "staggers back clutching his arm",
+    "flee": "turns and runs away, dropping the weapon"
+  }
+}

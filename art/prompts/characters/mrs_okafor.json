@@ -1,0 +1,35 @@
+{
+  "id": "mrs_okafor",
+  "purpose": "Pub landlady witness. Chosen: crossed plum shawl, apron, indigo headwrap; wide triangle silhouette.",
+  "tool": "meshy_text_to_image (nano-banana-2, 3 views, then meshy_image_to_image to lock) -> meshy_multi_image_to_3d (meshy-t2.5 + meshy-n1, target_polycount set)",
+  "prompt_front": "character turnaround sheet panel, full body head to boots, neutral A-pose-lite with arms slightly away from body, plain flat mid-grey backdrop, even soft studio light, orthographic, same character, same outfit, same colours, same proportions, front view, facing camera. Mrs Adaeze Okafor, 50, 1.62 m, sturdy Black Victorian landlady, warm brown skin, rounded face, strong dark brows, sharp deep brown eyes, laugh lines, small gap between front teeth. Indigo #2E3B6B faded cotton headwrap tied in a neat front knot with a peak, plum #5A3A55 wool shawl crossed over the chest and knotted behind with a fringe, dark brown bodice with rolled sleeves, cream #D8CDB4 linen apron with a beer-stain splash, a cloth hanging from the waist, ring of brass keys, madder-brown full skirt with a damp hem, worn heeled boots. Strong forearms.",
+  "prompt_side": "character turnaround sheet panel, full body head to boots, neutral A-pose-lite with arms slightly away from body, plain flat mid-grey backdrop, even soft studio light, orthographic, same character, same outfit, same colours, same proportions, right side view (profile facing right). Mrs Adaeze Okafor, 50, 1.62 m, sturdy Black Victorian landlady, warm brown skin, rounded face, strong dark brows, sharp deep brown eyes, laugh lines, small gap between front teeth. Indigo #2E3B6B faded cotton headwrap tied in a neat front knot with a peak, plum #5A3A55 wool shawl crossed over the chest and knotted behind with a fringe, dark brown bodice with rolled sleeves, cream #D8CDB4 linen apron with a beer-stain splash, a cloth hanging from the waist, ring of brass keys, madder-brown full skirt with a damp hem, worn heeled boots. Strong forearms. Keep exactly the same outfit as the front view.",
+  "prompt_back": "character turnaround sheet panel, full body head to boots, neutral A-pose-lite with arms slightly away from body, plain flat mid-grey backdrop, even soft studio light, orthographic, same character, same outfit, same colours, same proportions, back view, facing away. Mrs Adaeze Okafor, 50, 1.62 m, sturdy Black Victorian landlady, warm brown skin, rounded face, strong dark brows, sharp deep brown eyes, laugh lines, small gap between front teeth. Indigo #2E3B6B faded cotton headwrap tied in a neat front knot with a peak, plum #5A3A55 wool shawl crossed over the chest and knotted behind with a fringe, dark brown bodice with rolled sleeves, cream #D8CDB4 linen apron with a beer-stain splash, a cloth hanging from the waist, ring of brass keys, madder-brown full skirt with a damp hem, worn heeled boots. Strong forearms. Show the back details and the same colours as the front view.",
+  "negative": "chibi, exaggerated proportions, cel-shaded outline, flat colour fill, modern clothing, zippers, jeans, sneakers, sunglasses, plastic sheen, fantasy armour, steampunk goggles, corset-cosplay, bare midriff, text, watermark, logo, extra fingers, extra limbs, cropped, multiple characters, background clutter, harsh black shadows, likeness of any real actor or existing TV character",
+  "style_suffix": "photoreal PBR materials lit like a painting, soft warm gaslight key, cool blue-grey fill, thin soft rim light, faintly softened clean faces, realistic 7.5-head proportions, slightly larger bright eyes, no outlines, no cel shading, muted Victorian palette, 1854 London, fog haze",
+  "aspect": "1:1 per view; 3 views also composited 3:1 for the sheet",
+  "seed_notes": "Do not make the headwrap a turban or costume piece; a plain neat knot. Keep skin tone values consistent across views.",
+  "remesh_target_tris": 30000,
+  "rig": "humanoid Meshy rig -> SkeletonProfileHumanoid; <=65 bones",
+  "animation_presets_wanted": [
+    "idle",
+    "walk",
+    "run",
+    "talk-gesture set",
+    "arms-crossed",
+    "nod/shake",
+    "hit-react",
+    "wipe bar",
+    "point door",
+    "lean confide",
+    "hand on hip",
+    "grab"
+  ],
+  "text_to_motion_prompts": {
+    "wipe_bar": "a woman wipes a bar counter with a rag in a circular motion, looking up sharply",
+    "arms_crossed": "standing with arms crossed under a shawl, chin up, shrewd gaze",
+    "point_door": "points firmly toward a door with the right arm, head turned, 'out' gesture",
+    "lean_confide": "leans forward over a counter, lowers her voice, glances sideways",
+    "laugh": "hearty short laugh, hands on hips"
+  }
+}

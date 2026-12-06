@@ -1,0 +1,10 @@
+{
+  "id": "prop_gas_lamp_post_b",
+  "purpose": "Hero/standard prop (standard) from spec/08 catalogue",
+  "tool": "meshy_text_to_3d",
+  "prompt": "Plain wrought-iron Victorian gas lamp bracket mounted on a brick wall, simple scroll arm, small hexagonal glass lantern, soot-streaked, for alleys, 1.2 m wide",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show, branding, readable text, modern fittings, scale figures",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish",
+  "aspect": "1:1 (concept) / n/a",
+  "notes": "Style B: wall bracket for courts; low poly; sooty. Credits gated (spec/09). Class budgets: hero <=15k tris 2K; standard <=5k 1K."
+}

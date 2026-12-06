@@ -1,0 +1,10 @@
+{
+  "id": "prop_hand_press",
+  "purpose": "Hero/standard prop (hero) from spec/08 catalogue",
+  "tool": "meshy_image_to_3d",
+  "prompt": "Cast-iron Albion-style hand printing press, tall frame, long lever bar, platen, ink-blackened wooden bed, leather ink balls on a bench, Victorian print shop, 1.8 m tall, no brand markings",
+  "negative": "cel shading, outlines, flat colour fills, cartoon, chibi, neon, modern objects, electric lights, plastic sheen, crushed black shadows, text, watermark, logo, people from any TV show, branding, readable text, modern fittings, scale figures",
+  "style_suffix": ", Victorian London 1854, weathered, soot-stained, damp, physically based materials, realistic proportions, soft cinematic lighting, subtle painterly finish",
+  "aspect": "1:1 (concept) / n/a",
+  "notes": "Generic Albion/Columbian look; no real maker marks. Lever must be separable if possible. Credits gated (spec/09). Class budgets: hero <=15k tris 2K; standard <=5k 1K."
+}
