@@ -1,4 +1,5 @@
 # 01 — Plan
+> **Superseded in part (2026-12-06):** ordering and credit budget are replaced by [16-revised-plan-procedural-first.md](16-revised-plan-procedural-first.md).
 
 ## Goal
 Ship a playable vertical slice: **one case, two districts (Soho and the Thames riverfront), one night**. You can see and control the heroine, investigate clues, take part in two dialog scenes and one deduction, fight one street brawl and run one rooftop/wharf chase. The slice should look like the target look in screenshots. Build the reusable parts as game-factory capabilities as we go, not after.

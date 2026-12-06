@@ -19,5 +19,6 @@ A third-person, character-in-full-view action mystery set in London in 1854: fog
 | [13-qa-and-verification.md](13-qa-and-verification.md) | Gates, screenshot look-dev QA, bots, budgets |
 | [14-risks-and-open-questions.md](14-risks-and-open-questions.md) | Risks, decisions needed from the owner |
 | [15-model-routing.md](15-model-routing.md) | Which model does what: Fable 5.2 for imaginative visuals and characters |
+| [16-revised-plan-procedural-first.md](16-revised-plan-procedural-first.md) | **Revised plan (2026-12-06): procedural first, characters first, MVP phases, audio, factory feedback loop** |
 
 Status: draft, 2026-12-05. Facts about Meshy marked *(verify)* are taken from docs.meshy.ai and the `meshy-dev/meshy-mcp-server` README as of this date. Check them before spending credits.
