@@ -5,26 +5,71 @@
   "description": "Deterministic recipe for a procedural humanoid. Same recipe + seed gives the same GLB.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "id", "seed", "body", "rig", "budgets"],
+  "required": [
+    "schema",
+    "id",
+    "seed",
+    "body",
+    "rig",
+    "budgets"
+  ],
   "properties": {
-    "schema": {"const": "character/v1"},
-    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,40}$"},
-    "seed": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+    "schema": {
+      "const": "character/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,40}$"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
     "body": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["age_years", "gender", "height_m"],
+      "required": [
+        "age_years",
+        "gender",
+        "height_m"
+      ],
       "properties": {
-        "age_years": {"type": "number", "minimum": 1, "maximum": 90},
-        "gender": {"type": "number", "minimum": 0, "maximum": 1, "description": "0 female, 1 male"},
-        "height_m": {"type": "number", "minimum": 0.8, "maximum": 2.2},
+        "age_years": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "gender": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 female, 1 male"
+        },
+        "height_m": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 2.2
+        },
         "build": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "muscle": {"type": "number", "minimum": 0, "maximum": 1},
-            "weight": {"type": "number", "minimum": 0, "maximum": 1},
-            "proportions": {"type": "number", "minimum": 0, "maximum": 1}
+            "muscle": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "proportions": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
           }
         }
       }
@@ -36,24 +81,58 @@
         "targets": {
           "type": "object",
           "description": "MPFB target name (without -incr/-decr) -> value in [-1,1]",
-          "additionalProperties": {"type": "number", "minimum": -1, "maximum": 1}
+          "additionalProperties": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
         },
-        "jitter": {"type": "number", "minimum": 0, "maximum": 0.3, "description": "seeded random variation applied to a fixed set of face targets"}
+        "jitter": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.3,
+          "description": "seeded random variation applied to a fixed set of face targets"
+        },
+        "eye_scale_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "enlarge the eye opening by about this percent (MPFB eye-scale target weight is solved from a measurement)"
+        }
       }
     },
     "skin": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["tone"],
-      "properties": {"tone": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}
+      "required": [
+        "tone"
+      ],
+      "properties": {
+        "tone": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
     },
     "hair": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["style", "colour"],
+      "required": [
+        "style",
+        "colour"
+      ],
       "properties": {
-        "style": {"enum": ["none", "cap"]},
-        "colour": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+        "style": {
+          "enum": [
+            "none",
+            "cap",
+            "bun_strips"
+          ]
+        },
+        "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
       }
     },
     "clothing": {
@@ -62,31 +141,127 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["garment", "colour"],
+        "required": [
+          "garment",
+          "colour"
+        ],
         "properties": {
-          "garment": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,40}$", "description": "id of game/data/characters/garments/<id>.json"},
-          "colour": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+          "garment": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{2,40}$",
+            "description": "id of game/data/characters/garments/<id>.json"
+          },
+          "colour": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
         }
       }
     },
     "rig": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind"],
+      "required": [
+        "kind"
+      ],
       "properties": {
-        "kind": {"enum": ["game_engine", "fallback"]},
-        "fingers": {"type": "boolean", "description": "keep finger bones (30 bones); false merges them into the hands"},
-        "spring_chains": {"type": "integer", "minimum": 0, "maximum": 4, "description": "number of 2-bone coat hem chains"}
+        "kind": {
+          "enum": [
+            "game_engine",
+            "fallback"
+          ]
+        },
+        "fingers": {
+          "type": "boolean",
+          "description": "keep finger bones (30 bones); false merges them into the hands"
+        },
+        "spring_chains": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "number of 2-bone coat hem chains"
+        }
       }
     },
     "budgets": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["tris", "bones"],
+      "required": [
+        "tris",
+        "bones"
+      ],
       "properties": {
-        "tris": {"type": "integer", "minimum": 500, "maximum": 100000},
-        "bones": {"type": "integer", "minimum": 20, "maximum": 120}
+        "tris": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 100000
+        },
+        "bones": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 120
+        }
       }
+    },
+    "hero": {
+      "type": "object",
+      "description": "optional hero pipeline (hero_build.py): separate head mesh with morph targets, swept garments, baked textures. Extra keys allowed.",
+      "additionalProperties": true,
+      "properties": {
+        "pipeline": {
+          "type": "string"
+        },
+        "tex_dir": {
+          "type": "string"
+        },
+        "textures": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 4096
+          }
+        },
+        "boot_height_m": {
+          "type": "number"
+        },
+        "hair_shell_m": {
+          "type": "number"
+        },
+        "bun_z": {
+          "type": "number"
+        }
+      }
+    },
+    "colliders": {
+      "type": "array",
+      "description": "SpringBoneCollision capsules (bone-local) used by the Godot side",
+      "items": {
+        "type": "object",
+        "required": [
+          "bone",
+          "radius"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "bone": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "sockets": {
+      "type": "object",
+      "description": "attachment sockets: name -> {bone, offset[3], rot_deg[3]}",
+      "additionalProperties": true
+    },
+    "animation": {
+      "type": "object",
+      "description": "clip set used by the Godot AnimationTree",
+      "additionalProperties": true
     }
   }
 }

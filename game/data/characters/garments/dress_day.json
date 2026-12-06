@@ -1,0 +1,57 @@
+{
+  "schema": "garment/v1",
+  "id": "dress_day",
+  "kind": "dress",
+  "note": "Dark-grey day dress. The torso layer is the decimated body under-layer (grey, no bodice mesh needed); the skirt is a swept cone from the waist with a flounce and wavy hem, one corded petticoat under it (no cage). Hem 12 cm off the ground.",
+  "waist_z": 1.0,
+  "skirt": {
+    "segments": 96,
+    "hem_z": 0.12,
+    "flounce_z": 0.245,
+    "hem_rx_m": 0.355,
+    "hem_ry_m": 0.325,
+    "bell": 1.15,
+    "ruffle_waves": 22,
+    "ruffle_amp_m": 0.007,
+    "hem_wave_m": 0.008,
+    "ring_bones": 8,
+    "petticoat": {
+      "hem_z": 0.085,
+      "scale": 0.965
+    }
+  },
+  "spring": {
+    "prefix": "skirt_",
+    "chains": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08"
+    ],
+    "bones_per_chain": 1,
+    "name": "SkirtSprings",
+    "setting": {
+      "stiffness": 1.0,
+      "drag": 0.3,
+      "gravity": 0.5,
+      "radius": 0.06,
+      "end_bone_length": 0.78,
+      "gravity_dir": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "per_chain": {},
+    "collide": [
+      "thigh_l",
+      "thigh_r",
+      "calf_l",
+      "calf_r"
+    ]
+  }
+}

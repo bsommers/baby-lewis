@@ -237,6 +237,7 @@ def main():
     if jit > 0:
         for t in JITTER_TARGETS:  # fixed order => deterministic
             tv[t] = max(-1.0, min(1.0, tv.get(t, 0.0) + rng.uniform(-jit, jit)))
+    hero = recipe.get("hero")
     for stem in sorted(tv):
         v = tv[stem]
         if abs(v) < 1e-4:
@@ -248,10 +249,35 @@ def main():
         TargetService.load_target(body, path, weight=abs(v), name="face_" + stem)
     TargetService.bake_targets(body)
     body.name = body.data.name = "Body"
+    if hero:
+        import hero_build
+        lm_raw = {}
+        for n in ("joint-l-eye", "joint-r-eye", "joint-mouth", "helper-l-eye", "helper-r-eye", "helper-upper-teeth", "helper-lower-teeth"):
+            gi = body.vertex_groups[n].index
+            pts = [v.co.copy() for v in body.data.vertices if any(g.group == gi and g.weight > 0 for g in v.groups)]
+            lm_raw[n] = sum(pts, Vector()) / len(pts)
+        helper_idx = {}
+        for key, names in (("body", ("body",)), ("teeth", ("helper-upper-teeth", "helper-lower-teeth")), ("tongue", ("helper-tongue",))):
+            idx = set()
+            for n in names:
+                gi = body.vertex_groups[n].index
+                idx |= {v.index for v in body.data.vertices if any(g.group == gi and g.weight > 0 for g in v.groups)}
+            helper_idx[key] = idx
+    if hero:
+        if face.get("eye_scale_pct"):
+            hero_build.enlarge_eyes(body, lm_raw, helper_idx["body"], face["eye_scale_pct"])
+        hero_build.add_unit_keys(body, TargetService)
 
     rig = HumanService.add_builtin_rig(body, "game_engine", import_weights=True)
     rig.name = rig.data.name = "Armature"
     bpy.context.view_layer.update()
+    if hero:
+        lm_raw["lm_eye_l"] = lm_raw["helper-l-eye"]
+        hero_build.build(sys.modules[__name__], {
+            "recipe": recipe, "rng": rng, "args": args, "body": body, "rig": rig, "DATA": DATA,
+            "helper_idx": helper_idx, "lm": lm_raw,
+            "lm_eye_l": lm_raw["helper-l-eye"], "lm_eye_r": lm_raw["helper-r-eye"]})
+        return
 
     # drop helper geometry (keep only the 'body' group), then non-deform groups
     bm = bmesh.new()
@@ -483,4 +509,5 @@ def main():
     log("wrote", args.out)
 
 
-main()
+if __name__ == "__main__":
+    main()

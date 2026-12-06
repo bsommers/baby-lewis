@@ -1,0 +1,26 @@
+{
+  "schema": "garment/v1",
+  "id": "redingote_clara",
+  "kind": "redingote",
+  "note": "Fitted knee-length redingote. Bodice+sleeves are an offset shell cut from the torso/arm faces; the four skirt tails are SEPARATE swept panels (never an offset of the thighs): radius = hip envelope + clearance + flare. Lining is a flipped copy 4 mm inside.",
+  "bodice_offset_m": 0.014,
+  "tails": {
+    "z_top": 1.045, "rows": 12, "cols": 14,
+    "hem_back_z": 0.50, "hem_front_z": 0.62,
+    "clearance_m": 0.016, "flare_side_m": 0.085, "flare_back_m": 0.145, "lining_gap_m": 0.004,
+    "front_gap_deg": [3.0, 38.0], "slit_deg": [2.0, 6.0], "vent_deg": [2.0, 7.0]
+  },
+  "collar": {"clearance_m": 0.014},
+  "buttons": {"count": 5, "z_top": 1.28, "z_bottom": 1.06},
+  "weights": {
+    "bodice": "inherited from the body (faces duplicated)",
+    "tails": "3-bone chain per tail, smoothstep blend from pelvis over the top 28 percent, tri-basis along the chain",
+    "tri_share": 0.25
+  },
+  "spring": {
+    "prefix": "coat_tail_", "chains": ["fl", "fr", "bl", "br"], "bones_per_chain": 3, "name": "TailSprings",
+    "setting": {"stiffness": 1.6, "drag": 0.22, "gravity": 0.8, "radius": 0.035, "end_bone_length": 0.14, "gravity_dir": [0, -1, 0]},
+    "per_chain": {},
+    "collide": ["thigh_l", "thigh_r", "calf_l", "calf_r"]
+  }
+}

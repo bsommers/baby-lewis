@@ -1,0 +1,8 @@
+{
+  "schema": "garment/v1",
+  "id": "boots_ankle",
+  "kind": "boots",
+  "note": "Lace-up ankle boots cut from the foot faces of the body (offset shell, flattened sole).",
+  "offset_m": 0.0075,
+  "spring": null
+}

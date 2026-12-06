@@ -1,0 +1,154 @@
+{
+  "schema": "character/v1",
+  "id": "clara_vane",
+  "seed": 1854,
+  "body": {
+    "age_years": 26,
+    "gender": 0.0,
+    "height_m": 1.68,
+    "build": {
+      "muscle": 0.38,
+      "weight": 0.3,
+      "proportions": 0.62
+    }
+  },
+  "face": {
+    "targets": {
+      "chin-width": -0.25,
+      "chin-height": 0.1,
+      "nose-scale-vert": -0.15,
+      "mouth-lowerlip-volume": 0.2,
+      "mouth-scale-horiz": -0.1,
+      "l-cheek-bones": 0.35,
+      "r-cheek-bones": 0.35,
+      "head-fat": -0.15
+    },
+    "jitter": 0.04,
+    "eye_scale_pct": 8
+  },
+  "skin": {
+    "tone": "#EBC9B5"
+  },
+  "hair": {
+    "style": "bun_strips",
+    "colour": "#7A4A2A"
+  },
+  "clothing": [
+    {
+      "garment": "dress_day",
+      "colour": "#4A4D52"
+    },
+    {
+      "garment": "redingote_clara",
+      "colour": "#1F5C5A"
+    },
+    {
+      "garment": "pelerine_short",
+      "colour": "#1F5C5A"
+    },
+    {
+      "garment": "bonnet_poke",
+      "colour": "#1E1E22"
+    },
+    {
+      "garment": "boots_ankle",
+      "colour": "#1C1A18"
+    }
+  ],
+  "rig": {
+    "kind": "game_engine",
+    "fingers": true,
+    "spring_chains": 0
+  },
+  "budgets": {
+    "tris": 60000,
+    "bones": 80
+  },
+  "hero": {
+    "pipeline": "clara_v1",
+    "tex_dir": "clara",
+    "textures": {
+      "body": 2048,
+      "head": 2048,
+      "hair": 1024
+    },
+    "boot_height_m": 0.17,
+    "bun_z": 1.5
+  },
+  "colliders": [
+    {
+      "bone": "thigh_l",
+      "radius": 0.088
+    },
+    {
+      "bone": "thigh_r",
+      "radius": 0.088
+    },
+    {
+      "bone": "calf_l",
+      "radius": 0.06
+    },
+    {
+      "bone": "calf_r",
+      "radius": 0.06
+    }
+  ],
+  "sockets": {
+    "hand_r": {
+      "bone": "hand_r",
+      "offset": [
+        0.0,
+        0.05,
+        0.0
+      ]
+    },
+    "hand_l": {
+      "bone": "hand_l",
+      "offset": [
+        0.0,
+        0.05,
+        0.0
+      ]
+    },
+    "head_top": {
+      "bone": "head",
+      "offset": [
+        0.0,
+        0.12,
+        0.0
+      ]
+    },
+    "back": {
+      "bone": "spine_03",
+      "offset": [
+        0.0,
+        0.04,
+        -0.14
+      ]
+    },
+    "hip": {
+      "bone": "pelvis",
+      "offset": [
+        0.17,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "animation": {
+    "clips": [
+      "Idle",
+      "Walk",
+      "Walk_Formal",
+      "Sprint",
+      "Jog_Fwd",
+      "Roll",
+      "Punch_Jab",
+      "Punch_Cross",
+      "Crouch_Idle",
+      "Crouch_Fwd",
+      "Idle_Talking",
+      "Interact"
+    ]
+  }
+}

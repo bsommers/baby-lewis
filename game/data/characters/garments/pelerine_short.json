@@ -1,0 +1,19 @@
+{
+  "schema": "garment/v1",
+  "id": "pelerine_short",
+  "kind": "pelerine",
+  "note": "Short shoulder cape: swept ring from the neck line to a scalloped hem that stops at the upper arm. Body-envelope radius + clearance + flare. Light weights (torso/clavicle only; upper arm influence folded into the clavicle) so the arms slide under it.",
+  "cape": {
+    "segments": 72,
+    "rows": 10,
+    "z_top": 1.395,
+    "hem_front_z": 1.1,
+    "hem_back_z": 1.06,
+    "hem_side_z": 1.19,
+    "clearance_m": 0.022,
+    "flare_m": 0.035,
+    "scallops": 18,
+    "scallop_amp_m": 0.011
+  },
+  "spring": null
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "garment/v1",
+  "id": "bonnet_poke",
+  "kind": "bonnet",
+  "note": "Small dark bonnet: swept dome (azimuth-dependent rim = front brim) with an inner shell, plus two ribbon strips that tie under the chin; the free tails are 2-bone spring chains.",
+  "dome": {
+    "segments": 48,
+    "rows": 9,
+    "width_scale": 1.04,
+    "depth_scale": 1.0,
+    "brim_out": 0.28,
+    "rim_drop_m": 0.045,
+    "brim_down_m": 0.01,
+    "back_drop_m": 0.075,
+    "apex_lift_m": 0.022,
+    "shift_back_m": 0.018
+  },
+  "spring": {
+    "prefix": "ribbon_",
+    "chains": [
+      "l",
+      "r"
+    ],
+    "bones_per_chain": 2,
+    "name": "RibbonSprings",
+    "setting": {
+      "stiffness": 0.9,
+      "drag": 0.18,
+      "gravity": 1.0,
+      "radius": 0.012,
+      "end_bone_length": 0.09,
+      "gravity_dir": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "per_chain": {},
+    "collide": []
+  }
+}

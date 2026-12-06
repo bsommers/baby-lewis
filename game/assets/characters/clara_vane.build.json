@@ -1,0 +1,86 @@
+{
+ "bones": 77,
+ "chains": {
+  "ribbons": [
+   "ribbon_l",
+   "ribbon_r"
+  ],
+  "skirt": [
+   "skirt_01",
+   "skirt_02",
+   "skirt_03",
+   "skirt_04",
+   "skirt_05",
+   "skirt_06",
+   "skirt_07",
+   "skirt_08"
+  ],
+  "tails": [
+   "coat_tail_fl",
+   "coat_tail_fr",
+   "coat_tail_bl",
+   "coat_tail_br"
+  ]
+ },
+ "height_m": 1.68,
+ "id": "clara_vane",
+ "seed": 1854,
+ "shape_keys": [
+  "viseme_sil",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_ih",
+  "viseme_oh",
+  "viseme_ou",
+  "expr_smile_warm",
+  "expr_smile_wry",
+  "expr_curious",
+  "expr_sceptical",
+  "expr_shocked",
+  "expr_determined",
+  "expr_angry",
+  "expr_worried",
+  "blink_l",
+  "blink_r"
+ ],
+ "textures": [
+  "clara_body_albedo.png",
+  "clara_body_normal.png",
+  "clara_body_rough.png",
+  "clara_body_skinmask.png",
+  "clara_head_albedo.png",
+  "clara_head_normal.png",
+  "clara_head_rough.png",
+  "clara_hair_albedo.png",
+  "clara_hair_shift.png",
+  "clara_eye_albedo.png",
+  "clara_eye_catch.png"
+ ],
+ "tris": {
+  "Body": 8120,
+  "Bonnet": 1536,
+  "Boots": 4528,
+  "Cape": 1296,
+  "Eyes": 1344,
+  "Hair": 2336,
+  "Head": 7512,
+  "Petticoat": 2112,
+  "Redingote": 4316,
+  "Ribbons": 192,
+  "Skirt": 3456,
+  "Tails": 1144,
+  "TailsLining": 1144,
+  "Trim": 720,
+  "Under": 7236
+ },
+ "tris_total": 46992
+}
