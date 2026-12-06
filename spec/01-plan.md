@@ -56,13 +56,24 @@ Integration pass, screenshot QA per district (fable judges look against the bibl
 - Every imported asset has a provenance and licence record. `library.license-audit` is clean.
 - The factory has the new genre, capabilities and skills, with tests on all four surfaces (CLI/HTTP/MCP/import), and `docs/LEARNINGS-BABY-LEWIS.md` is written.
 
-## Credit budget (initial, owner to confirm)
-| Wave | Use | Est. credits |
-|---|---|---|
-| 0 | smoke tests | < 50 |
-| 2-A | 5 characters × (image-to-3D 20–30 + remesh 5 + rig 5 + ~8 anims × 3) | ≈ 300 |
-| 2-D | 60 props × (preview 20 + refine 10 + remesh 5), ~30% retries | ≈ 2,300 |
-| buildings | Meshy for hero ornaments only (cornices, signage, lamp heads) ~20 | ≈ 700 |
-| **Total** |  | **≈ 3,400** *(verify against current pricing)* |
+## Credit budget (revised 2026-12-06, owner to confirm)
+Balance 2026-12-06: **894 credits** (584 monthly, 310 permanent). 42 spent since 936 (ten mood frames and four re-rolls). Monthly credits reset 2026-12-21; whether unused monthly credits roll over is unverified, so assume they do not and plan to use them before then.
 
-**Balance on 2026-12-05: 936 credits** (626 monthly, refreshes 2026-12-21; 310 permanent). That covers wave 0, the characters (W2-A) and about 20 hero props. The rest of the prop list needs a top-up, the next monthly refresh, or more CC0 and procedural props in place of Meshy ones.
+Price basis (Meshy tool guide, checked 2026-10-12): image-to-3D with smart topology (meshy-t2.5 or t2) plus texture 15; meshy-7.1 plus texture 30; text-to-3D preview 5 (lite/t2) or 20 (7.1), refine 10; remesh 5; rig 5 (walking and running clips included); animation preset 3 per clip; text-to-motion 3 (swift) or 10 (prime); resize 1; image 3 (nano-banana) or 9 (nano-banana-pro).
+
+| Group | What | Est. credits |
+|---|---|---|
+| Characters, Clara | concept sheet 27, mesh 30 to 45, remesh 5, rig 5, about 35 preset clips 105, about 10 text-to-motion gaps 30 to 100, retexture 10, 25% retries | 250 to 330 |
+| Characters, 4 named NPCs | concept 18, mesh 23, remesh 5, rig 5, about 4 unique clips 12 (the rest retarget from Clara in Godot) | about 65 each, 260 |
+| Characters, thugs and crowd (6) | lite mesh, remesh, rig, no custom clips | about 28 each, 170 |
+| Props, 64-seed list | 12 hero on 7.1 (about 47 each), 52 standard/clutter on lite (about 27 each); 20 clutter from CC0 or procedural saves about 540 | 1,450 to 2,000 |
+| Building ornaments | about 30 hero pieces (cornices, shopfronts, signage, lamp heads); shells are procedural | 700 to 800 |
+| Backdrops and concepts | skyline plates, ten district concept frames, character sheets for crowd | about 150 |
+| Contingency | 15% | about 450 |
+| **Total** | | **about 3,400 to 4,200** |
+
+Against 894 in hand the gap is roughly 2,500 to 3,300. Sequence so the first 894 buys a playable slice and everything else waits for the refresh or a top-up:
+1. W2-A0b pipeline spike: one crowd character through mesh, rig, two clips, Godot import and cloth bones (about 45). Gate before spending on Clara.
+2. Clara (about 280), then inspector, Okafor, Finn, Slade (about 260). Subtotal about 585.
+3. Remaining about 260: Soho hero props (about 5) and the pump, lamp head and shopfront ornaments.
+4. After the 2026-12-21 refresh (+626): crowd, remaining props, ornaments. Top up or substitute CC0 for the rest.

@@ -52,3 +52,15 @@ NPC sets reuse the same skeleton via `meshy.rig-map` plus Godot retargeting.
 | Clara | ≤ 60k | ≤ 80 (incl. cloth chains) | 2× 2048 (body, head) + hair 1024 |
 | Named NPC | ≤ 30k | ≤ 65 | 2048 + 1024 |
 | Crowd | ≤ 12k | ≤ 55 | 1024 atlas |
+
+## Animation readiness (added 2026-12-06)
+We need characters that animate, not statues. Requirements and gates:
+- **Skeleton:** Meshy auto-rig is humanoid only (biped). Clara and all NPCs use it; the factory maps it to Godot `SkeletonProfileHumanoid` so one clip library retargets to everyone. NPCs buy only their unique clips.
+- **Preset library covers most of the set.** `meshy_list_animations` (free) returned 63 matches for "idle" (15 biped idles, turns), 22 for "climb" (ladder, wall, ledge, stairs), 12 for "dodge" (stand and roll), 6 for "talk" (gesture set). Walk and run come with the rig. Gaps (examine a clue, write in notebook, lockpick, counter-hold, hatpin) go to `meshy_text_to_motion`.
+- **Clip budget for Clara:** about 35 presets (3 credits each) plus about 10 generated. The earlier estimate of 8 clips per character undercounted her and is replaced above.
+- **Pipeline spike first (W2-A0b):** run one cheap crowd character through rig, two preset clips, Godot import, retarget and spring bones before spending on Clara. Pass means: no bone-name mismatches, feet land on the floor, skirt chains move, clip loops are seamless.
+- **Cloth:** coat tails and skirt are cut from the rig mesh after rigging (Blender or `meshy.split`) and driven by `SpringBoneSimulator3D`. Test sprint, dodge and climb for clipping. If Meshy's skin weights are too stiff, re-weight in Blender (no credits).
+- **Face:** visemes and expression blend shapes are added in Blender (not from Meshy). Needed before any dialog close-up.
+- **Attachment bones:** hand sockets for lamp, hatpin, notebook and weapon; head socket for hat; back socket for satchel.
+- **Foot IK and root motion:** presets move the root; in Godot use in-place variants where present and root-motion extraction for the rest.
+- **Verification:** `meshy.verify` per GLB, a turntable, and an animation reel (idle, walk, run, dodge, climb, talk) rendered under the lamp setup, judged against the bible before the next character starts.
