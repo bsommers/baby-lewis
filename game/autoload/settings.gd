@@ -11,6 +11,7 @@ const PATH: String = "user://settings.cfg"
 ## Per-preset values. msaa: Viewport.MSAA_*; scaling: Viewport.SCALING_3D_MODE_*.
 const PRESETS: Array[Dictionary] = [
 	{ # LOW
+		"lamp_shadows": 4,
 		"sdfgi": false, "ssr": false, "ssao": false, "ssil": false, "fog": false, "glow": true,
 		"dir_shadow_size": 2048, "pos_shadow_size": 2048, "shadow_filter": RenderingServer.SHADOW_QUALITY_HARD,
 		"msaa": Viewport.MSAA_DISABLED, "taa": false, "fxaa": true, "scale": 0.77, "scaling": Viewport.SCALING_3D_MODE_FSR,
@@ -18,6 +19,7 @@ const PRESETS: Array[Dictionary] = [
 		"sdfgi_rays": RenderingServer.ENV_SDFGI_RAY_COUNT_8, "sdfgi_cascades": 4, "dir_shadow_splits": 2,
 	},
 	{ # MEDIUM
+		"lamp_shadows": 8,
 		"sdfgi": true, "ssr": true, "ssao": true, "ssil": false, "fog": true, "glow": true,
 		"dir_shadow_size": 4096, "pos_shadow_size": 4096, "shadow_filter": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
 		"msaa": Viewport.MSAA_DISABLED, "taa": true, "fxaa": false, "scale": 1.0, "scaling": Viewport.SCALING_3D_MODE_BILINEAR,
@@ -25,6 +27,7 @@ const PRESETS: Array[Dictionary] = [
 		"sdfgi_rays": RenderingServer.ENV_SDFGI_RAY_COUNT_16, "sdfgi_cascades": 4, "dir_shadow_splits": 4,
 	},
 	{ # HIGH
+		"lamp_shadows": 12,
 		"sdfgi": true, "ssr": true, "ssao": true, "ssil": true, "fog": true, "glow": true,
 		"dir_shadow_size": 4096, "pos_shadow_size": 4096, "shadow_filter": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
 		"msaa": Viewport.MSAA_DISABLED, "taa": true, "fxaa": false, "scale": 1.0, "scaling": Viewport.SCALING_3D_MODE_BILINEAR,
@@ -32,6 +35,7 @@ const PRESETS: Array[Dictionary] = [
 		"sdfgi_rays": RenderingServer.ENV_SDFGI_RAY_COUNT_32, "sdfgi_cascades": 6, "dir_shadow_splits": 4,
 	},
 	{ # ULTRA
+		"lamp_shadows": 16,
 		"sdfgi": true, "ssr": true, "ssao": true, "ssil": true, "fog": true, "glow": true,
 		"dir_shadow_size": 8192, "pos_shadow_size": 8192, "shadow_filter": RenderingServer.SHADOW_QUALITY_SOFT_HIGH,
 		"msaa": Viewport.MSAA_4X, "taa": true, "fxaa": false, "scale": 1.0, "scaling": Viewport.SCALING_3D_MODE_BILINEAR,

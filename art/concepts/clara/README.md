@@ -9,4 +9,4 @@ Generated 2026-12-06 with `meshy_text_to_image`, model nano-banana-2, prompts fr
 | Back | `clara_sheet_back.png` | PASS | Split coat tails with mustard lining, pelerine scallops, chignon with two pins, hatpin in collar. |
 
 Open items for the owner's approval: the hair sits higher than "low twisted chignon" in the front view; the ink smudge reads as freckle-like dots. Neither blocks the 3D step.
-Next (needs go-ahead, about 30 to 45 credits): `meshy_multi_image_to_3d` with these views.
+Round 1 3D done: see `assets-src/characters/clara/meshy/README.md`.

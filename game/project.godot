@@ -180,6 +180,13 @@ Object(InputEventJoypadButton,"device":-1,"button_index":4,"pressed":false)]
 common/physics_ticks_per_second=60
 3d/physics_engine="Jolt Physics"
 
+[shader_globals]
+
+wetness={
+"type": "float",
+"value": 0.0
+}
+
 [rendering]
 
 renderer/rendering_method="forward_plus"
