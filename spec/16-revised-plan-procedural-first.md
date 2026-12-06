@@ -85,7 +85,7 @@ Research (2026-12-06; third-party sources, no Google help page was read, so veri
 
 ## 7. Where Gemini, Claude and Cursor fit
 - **Claude (Sonnet by default, Opus only with `[allow-expensive-model]`):** capabilities, Blender and Godot scripts, recipes, case and dialog JSON, reviews, integration.
-- **Gemini via `agy` or `gemini` (owner plan, Nano Banana / Nano Banana Pro):** concept images, mood frames, crowd and prop sheets, a second critique pass. Replaces `meshy_text_to_image` (3 to 9 credits each). *Unverified:* which image models and quota the owner's plan gives in `agy`; Google's forum says `agy -p` headless use is supported, but the API key route is the recommended one for tools. First action: owner or agent runs one test image and records the model and quota.
+- **Gemini via `agy` or `gemini` (owner plan, Nano Banana / Nano Banana Pro):** concept images, mood frames, crowd and prop sheets, a second critique pass. Replaces `meshy_text_to_image` (3 to 9 credits each). **Tested 2026-12-06:** `agy -p` works headless and its image tool used `gemini-3.1-flash-image` (Nano Banana 2); a first call hit a 503 capacity error and retries worked. Wrapper: `tools/art/agy_image.py`. Quota size is not shown by the CLI. Details in `docs/audio-and-agy-runbook.md` (section E).
 - **Cursor:** owner's editor. No automation assumed.
 - **Meshy:** rung 4 only, behind the existing approval rules.
 

@@ -1,0 +1,27 @@
+{
+  "schema": "audio/v1",
+  "style": "Victorian London 1854, fog, gaslight, restrained, instrumental only, no vocals, no modern drums, acoustic and period instruments (harmonium, cello, solo violin, upright piano, concertina, glass harmonica, low brass, church bells), dark warm and slightly eerie, cinematic but not epic",
+  "loudness_lufs": -18,
+  "cues": [
+    {"id": "title_theme", "role": "theme", "mood": "mysterious, wistful, a gaslit city waking", "bpm": 72, "mode": "D dorian", "duration_s": 150, "loop": false, "stems": [], "instruments": "solo violin, upright piano, cello pad, distant bells",
+     "brief": "Main title theme. Slow melodic motif for the heroine, a young woman detective. Builds gently, ends on an unresolved chord."},
+    {"id": "soho_night_explore", "role": "loop", "mood": "calm, damp, watchful", "bpm": 60, "mode": "A aeolian", "duration_s": 120, "loop": true, "stems": ["bed", "motif"], "instruments": "low strings, harmonium bed, sparse piano motif",
+     "brief": "Exploration underscore for Soho streets at night. Must loop cleanly. Quiet enough to sit under ambience."},
+    {"id": "tension", "role": "loop", "mood": "uneasy, someone is following", "bpm": 84, "mode": "E phrygian", "duration_s": 90, "loop": true, "stems": ["bed", "pulse"], "instruments": "bowed cello tremolo, low brass swells, heartbeat-like soft timpani",
+     "brief": "Rising unease, no melody, steady pulse. Loopable."},
+    {"id": "chase", "role": "loop", "mood": "urgent, breathless, alleys and rooftops", "bpm": 138, "mode": "D minor", "duration_s": 90, "loop": true, "stems": ["bed", "drive"], "instruments": "pizzicato and spiccato strings, concertina, snare brush, low piano ostinato",
+     "brief": "Fast pursuit through fog. Period instruments only, rhythmic and driving. Loopable."},
+    {"id": "reveal", "role": "oneshot", "mood": "a hidden truth clicks into place", "bpm": 66, "mode": "B minor", "duration_s": 40, "loop": false, "stems": [], "instruments": "glass harmonica, strings swell, single bell",
+     "brief": "Deduction reveal sting that swells then settles. Ends cleanly."},
+    {"id": "pub_musichall", "role": "loop", "mood": "smoky, cheerful, a little drunk, diegetic", "bpm": 112, "mode": "G major", "duration_s": 90, "loop": true, "stems": [], "instruments": "upright piano, fiddle, concertina, foot stomp",
+     "brief": "Diegetic music-hall tune playing in a pub, as if heard through a wall. Mid fidelity is fine."},
+    {"id": "printshop_quiet", "role": "loop", "mood": "intimate, focused, ink and paper", "bpm": 56, "mode": "F lydian", "duration_s": 100, "loop": true, "stems": [], "instruments": "solo cello, soft piano, faint clock ticks",
+     "brief": "Quiet thinking music for the print shop at night. Loopable."},
+    {"id": "dawn", "role": "loop", "mood": "pearl-grey, relief, tentative hope", "bpm": 64, "mode": "C major", "duration_s": 100, "loop": true, "stems": [], "instruments": "harmonium, solo violin, light bells",
+     "brief": "Early morning haze after a long night. Warm but unsentimental. Loopable."},
+    {"id": "case_solved", "role": "oneshot", "mood": "quiet triumph", "bpm": 76, "mode": "D major", "duration_s": 25, "loop": false, "stems": [], "instruments": "strings, piano, bell",
+     "brief": "Short resolution sting for a solved case."},
+    {"id": "credits", "role": "theme", "mood": "reflective, resolved", "bpm": 70, "mode": "D dorian", "duration_s": 180, "loop": false, "stems": [], "instruments": "solo violin, piano, cello, harmonium",
+     "brief": "End credits, reprise of the title motif in a warmer arrangement."}
+  ]
+}
