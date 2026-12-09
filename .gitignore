@@ -28,3 +28,8 @@ exports/
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
 __pycache__/
+# redundant Meshy exports: kept on disk, same data as the committed GLBs
+assets-src/**/meshy/*_withskin.*
+assets-src/**/meshy/*_rigged.fbx
+assets-src/**/meshy/*_retex4k_textures/
+/out/
