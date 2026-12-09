@@ -1,56 +1,37 @@
 extends "res://scripts/characters/clara_reel.gd"
-## Review render of a Meshy-rigged GLB under the Clara reel lighting setups.
-## User args (after --): --src=<dir with clara_meshy_*.glb> --out=<dir> --size=WxH --setups=lamp,fog,interior
+## Review render of the Meshy Clara playing the shared game clips under the Clara reel lighting setups.
+## User args (after --): --out=<dir> --size=WxH --setups=lamp,fog,interior
 
+## name, game clip ("" = rest pose), time, camera
 const SHOTS: Array = [
-	["idle", "", 0.0, "full"], ["walk", "walk", 0.3, "full"], ["run", "run", 0.2, "full"],
-	["side", "walk", 0.3, "side"], ["back", "", 0.0, "back"], ["face", "", 0.0, "face"], ["upper", "", 0.0, "upper"]]
-
-
-func _load_glb(path: String) -> Node:
-	var doc: GLTFDocument = GLTFDocument.new()
-	var state: GLTFState = GLTFState.new()
-	if doc.append_from_file(path, state) != OK:
-		return null
-	return doc.generate_scene(state)
+	["idle", "Idle", 1.0, "full"], ["walk", "Walk", 0.35, "full"], ["jog", "Jog", 0.3, "full"],
+	["sprint", "Sprint", 0.3, "full"], ["roll", "Roll", 0.45, "full"], ["punch", "Punch_Cross", 0.3, "full"],
+	["crouch", "Crouch_Idle", 0.5, "full"], ["talk", "Talk", 1.0, "upper"], ["side", "Walk", 0.35, "side"],
+	["back", "Idle", 1.0, "back"], ["face", "Idle", 1.0, "face"]]
 
 
 func _run() -> void:
-	var src: String = String(_args.get("src", ""))
 	var out: String = String(_args.get("out", "user://meshy-review"))
 	DirAccess.make_dir_recursive_absolute(out)
 	var size: PackedStringArray = String(_args.get("size", "640x960")).split("x")
 	get_window().size = Vector2i(int(size[0]), int(size[1]))
 	get_viewport().use_debanding = true
 	_build_stage()
-	var model: Node = _load_glb(src + "/clara_meshy_rigged.glb")
+	var model: Node3D = ClaraMeshy.spawn(false)
 	if model == null:
-		_fail("cannot load rigged glb from " + src)
+		_fail("cannot spawn " + ClaraMeshy.MODEL)
 		return
 	add_child(model)
-	var player: AnimationPlayer = AnimationPlayer.new()
-	model.add_child(player)
-	var lib: AnimationLibrary = AnimationLibrary.new()
-	for clip: String in ["walk", "run"]:
-		var donor: Node = _load_glb("%s/clara_meshy_%s_armature.glb" % [src, clip])
-		if donor == null:
-			_fail("cannot load clip " + clip)
-			return
-		var aps: Array[Node] = donor.find_children("*", "AnimationPlayer", true, false)
-		var source: AnimationPlayer = aps[0] as AnimationPlayer
-		lib.add_animation(clip, source.get_animation(source.get_animation_list()[0]))
-		donor.free()
-	player.add_animation_library("", lib)
-	var skel: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var player: AnimationPlayer = model.get_node("AnimationPlayer") as AnimationPlayer
+	var skel: Skeleton3D = CharacterLoader.find_skeleton(model)
 	for setup: String in String(_args.get("setups", "lamp,fog,interior")).split(","):
 		_apply_setup(setup)
 		for shot: Array in SHOTS:
 			player.stop()
 			skel.reset_bone_poses()
-			if shot[1] != "":
-				player.play(shot[1])
-				player.seek(shot[2], true)
-				player.pause()
+			player.play(shot[1])
+			player.seek(shot[2], true)
+			player.pause()
 			_cam_for(shot[3], Vector3.ZERO)
 			for i: int in 8:
 				await get_tree().process_frame

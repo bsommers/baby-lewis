@@ -6,3 +6,9 @@
 | `clips/ual_locomotion.glb` | Idle_Loop, Walk_Loop, Walk_Formal_Loop cut from Quaternius "Universal Animation Library [Standard]" (`tools/chars/extract_clips.py`) | The pack's own `License.txt` says: "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication https://creativecommons.org/publicdomain/zero/1.0/". The pack page and itch.io page also say CC0. Note: quaternius.com/license.html (QAL v1.0, 2026-08-28) is a different licence for later releases and forbids redistributing assets as standalone packs; this pack was obtained with a CC0 notice, and only a 3-clip excerpt is stored. |
 
 Full UAL zip is not stored; fetch with `tools/chars/fetch_ual.sh`.
+
+## Meshy-built Clara
+
+| File | Origin | Licence |
+|---|---|---|
+| `clara_meshy.glb`, `clara_meshy_Image_*` | Meshy image-to-3D, retexture and auto-rig from this project's concept art (`assets-src/characters/clara/meshy/`), cleaned by `tools/chars/meshy_cleanup.py` | Per Meshy's terms for the owner's account plan (not re-checked here; confirm before release). |
