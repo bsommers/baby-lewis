@@ -8,10 +8,10 @@ Goal: prove a deterministic, procedural, rigged, animated humanoid goes from a J
 |---|---|---|
 | Recipe validates | PASS | `character/v1` schema; `tools/chars/validate_recipe.sh`; build script validates before doing anything and exits 2 on bad recipes (tested with a deliberately broken one) |
 | Build is deterministic | PASS | 3 builds, identical sha256 `6c7d988a3f51d5016694d7f8990f3243a90129dfa8f3d1b6edb86ff45af78717` (`tools/chars/check_determinism.sh`). The exporter writes no timestamps, so no normalisation was needed. A different seed (1855) gives a different GLB (`33dd6237...`), so the seed is live (it drives face jitter). |
-| Godot import has no errors | PASS | cold `.godot/` import on om1 and locally: no ERROR lines; full `tools/run_tests.sh` on om1: all suites green incl. characters 6/6, exit 0 |
+| Godot import has no errors | PASS | cold `.godot/` import on the Linux build machine and locally: no ERROR lines; full `tools/run_tests.sh` on the build machine: all suites green incl. characters 6/6, exit 0 |
 | Both clips retarget and play | PASS | Idle and Walk (and Walk_Formal) from Quaternius UAL are retargeted by Godot's importer through BoneMaps (both rigs to SkeletonProfileHumanoid); they play on the MPFB character. Screenshot `tools/chars/preview/walk.png` (RX 7900 XTX via `tools/shot.sh`). |
-| Spring bones move | PASS | With `SpringBoneSimulator3D` the hem bone swings 1.03 rad when the character is moved 1.8 m in 0.5 s; without springs 0.027 rad (animation only). Same numbers on om1 and locally. |
-| Headless test green | PASS | `game/tests/characters/run_characters.gd`, 6 tests, wired into `tools/run_tests.sh` (runner line only). Ran on om1 (reachable, plain ssh) and locally. |
+| Spring bones move | PASS | With `SpringBoneSimulator3D` the hem bone swings 1.03 rad when the character is moved 1.8 m in 0.5 s; without springs 0.027 rad (animation only). Same numbers on the build machine and locally. |
+| Headless test green | PASS | `game/tests/characters/run_characters.gd`, 6 tests, wired into `tools/run_tests.sh` (runner line only). Ran on the build machine and locally. |
 | Licences recorded | PASS | see Licences below |
 
 Measured (crowd_man_01, seed 1854): 11,885 tris (budget 12,000: Body 7,538, Coat 3,455, Hair 412, Hat 480), 31 bones (budget 55; 23 humanoid + 8 spring), height 1.75 m (Y-up, feet at 0), GLB 906 KB, build time about 7 s. Walk clip: lowest toe per frame stays in [-0.004, 0.031] m (rest toe 0.009) over 48 samples; loop seam at hips under 3 cm / 0.1 rad.
