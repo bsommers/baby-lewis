@@ -2,7 +2,7 @@
 
 usage: blender -b --factory-startup -P tools/chars/meshy_cleanup.py -- <rigged.glb> <out.glb>
 
-Shortens the pointed ear tips, paints out texture flecks, patches a hole
+Shortens the pointed ear tips, paints out texture flecks, closes holes
 in the hair, adds the Root bone the humanoid retarget needs, coat spring chains and face shapes,
 drops Meshy's clip (the game's shared clips replace it) and downsizes textures to 2K.
 Positions are in metres, Blender axes (+Z up, face towards -Y); they are specific to this one mesh.
@@ -25,9 +25,8 @@ EAR_Z = (1.462, 1.545)
 EAR_Y = (-0.050, 0.045)
 EAR_X0, EAR_X_KEEP = 0.079, 0.22
 EAR_Y0, EAR_Y_KEEP = -0.008, 0.40
-# Hole in the back of the hair that shows the inside of the face: patched just inside the hair surface.
-GAP_X, GAP_Y, GAP_Z = (-0.080, -0.036), 0.036, (1.503, 1.550)
-GAP_DONOR = (-0.050, 1.538)  # (x, z) on the back view whose texture the patch borrows
+# Holes in the hair: open edge loops this small and this high are gaps (the larger ones outline the eyes).
+HOLE_MIN_Z, HOLE_MAX_EDGES = 1.50, 6
 # Coat spring chains, named as in data/characters/garments/redingote_clara.json. Joint heights in metres.
 COAT_JOINTS = (0.90, 0.74, 0.59, 0.45)
 COAT_TOP, COAT_SHARE = 0.92, 0.75  # weighting starts here; largest part of a vertex given to the chains
@@ -124,29 +123,47 @@ def paint_flecks(obj, base, normal):
         print(f"FLECK {name} texels={len(r)}")
 
 
-def plug_hair_gap(obj):
-    """Add a hair-textured quad behind the hole, using the UVs of the hair triangle beside it."""
-    mesh = obj.data
-    inv = obj.matrix_world.inverted()
-    hit, _loc, _n, face = obj.ray_cast(
-        inv @ mathutils.Vector((GAP_DONOR[0], 2, GAP_DONOR[1])), (inv.to_3x3() @ mathutils.Vector((0, -1, 0))).normalized())
-    if not hit:
-        raise SystemExit("hair gap: donor ray missed")
-    donor = [mesh.uv_layers.active.data[i].uv.copy() for i in mesh.polygons[face].loop_indices]
+def fill_hair_holes(obj):
+    """Close small holes in the hair, texturing each patch from the largest face beside it."""
+    mw = obj.matrix_world
     bm = bmesh.new()
-    bm.from_mesh(mesh)
-    # wound so the normal faces +Y (the back of the head)
-    corners = [(GAP_X[1], GAP_Z[0]), (GAP_X[0], GAP_Z[0]), (GAP_X[0], GAP_Z[1]), (GAP_X[1], GAP_Z[1])]
-    verts = [bm.verts.new(inv @ mathutils.Vector((x, GAP_Y, z))) for x, z in corners]
-    quad = bm.faces.new(verts)
-    uv_layer, deform = bm.loops.layers.uv.active, bm.verts.layers.deform.verify()
-    for loop, uv in zip(quad.loops, (donor[0], donor[1], donor[2], donor[2].lerp(donor[0], 0.5))):
-        loop[uv_layer].uv = uv
-    for v in verts:
-        v[deform][obj.vertex_groups["Head"].index] = 1.0
-    bm.to_mesh(mesh)
+    bm.from_mesh(obj.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)  # glTF splits UV seams; weld to see real holes
+    uv_layer = bm.loops.layers.uv.active
+    todo = {e for e in bm.edges if len(e.link_faces) == 1}
+    holes = []
+    while todo:
+        stack, loop_edges = [todo.pop()], []
+        while stack:
+            edge = stack.pop()
+            loop_edges.append(edge)
+            for v in edge.verts:
+                for other in v.link_edges:
+                    if other in todo:
+                        todo.remove(other)
+                        stack.append(other)
+        if len(loop_edges) <= HOLE_MAX_EDGES and all((mw @ v.co).z > HOLE_MIN_Z for e in loop_edges for v in e.verts):
+            holes.append(loop_edges)
+    head = mathutils.Vector((0, 0, 1.55))
+    for loop_edges in holes:
+        donor = max((e.link_faces[0] for e in loop_edges), key=lambda f: f.calc_area())
+        uvs = [loop[uv_layer].uv.copy() for loop in donor.loops]
+        # walk the loop to get its vertices in order (holes_fill silently skips some of these)
+        ring, left = [loop_edges[0].verts[0]], set(loop_edges)
+        while left:
+            edge = next(e for e in left if ring[-1] in e.verts)
+            left.remove(edge)
+            ring.append(edge.other_vert(ring[-1]))
+        for face in [bm.faces.new(ring[:-1])]:
+            face.normal_update()
+            if face.normal.dot(mw @ face.calc_center_median() - head) < 0:
+                face.normal_flip()
+            for i, loop in enumerate(face.loops):
+                loop[uv_layer].uv = uvs[i % len(uvs)]
+    bm.to_mesh(obj.data)
     bm.free()
-    mesh.update()
+    obj.data.update()
+    print(f"HOLES filled={len(holes)}")
 
 
 def coat_positions(obj, base):
@@ -285,8 +302,8 @@ def main():
     print(f"EARS moved={shorten_ears(body)}")
     base = pixels(base_img)
     normal = pixels(normal_img) if normal_img else None
+    fill_hair_holes(body)
     paint_flecks(body, base, normal)
-    plug_hair_gap(body)
     for image, data in ((base_img, base), (normal_img, normal)):
         if image is not None:
             image.pixels.foreach_set(data.ravel())

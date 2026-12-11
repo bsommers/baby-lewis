@@ -183,6 +183,7 @@ def add_face_shapes(obj, dark_uv):
     obj.shape_key_add(name="Basis", from_mix=False)
     for name, spec in SHAPES.items():
         key = obj.shape_key_add(name=name, from_mix=False)
+        key.value = 0.0  # exported as the default weight
         for i, p in enumerate(base):
             if p.z > 1.40 and p.y < -0.04 and abs(p.x) < 0.08:
                 key.data[i].co = inv @ (p + offset(p, spec, i in low, i in up))

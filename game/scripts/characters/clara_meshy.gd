@@ -12,8 +12,8 @@ const TAIL_DRAG: float = 0.35
 
 
 ## Returns the model with a child "AnimationPlayer" (plus "AnimationTree" when use_tree), a "TailSprings"
-## simulator under the skeleton when use_springs, and the recipe's sockets. null if the GLB is unusable.
-static func spawn(use_tree: bool = true, manual_step: bool = false, use_springs: bool = true) -> Node3D:
+## simulator under the skeleton when use_springs, a "Blink" node when auto_blink, and the recipe's sockets. null if the GLB is unusable.
+static func spawn(use_tree: bool = true, manual_step: bool = false, use_springs: bool = true, auto_blink: bool = true) -> Node3D:
 	var root: Node3D = CharacterLoader.spawn(MODEL, CharacterLoader.CLIPS_GLB, false, manual_step)
 	if root == null:
 		return null
@@ -32,6 +32,11 @@ static func spawn(use_tree: bool = true, manual_step: bool = false, use_springs:
 		if manual_step:
 			skel.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
 	ClaraRig.add_sockets(skel, recipe)
+	if auto_blink:
+		var blink: ClaraBlink = ClaraBlink.new()
+		root.add_child(blink)
+		if manual_step:
+			blink.set_process(false)
 	if use_tree:
 		ClaraRig.build_tree(ap, root).active = true
 	return root

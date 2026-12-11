@@ -123,3 +123,30 @@ func test_face_shapes() -> void:
 	check(FaceShapes.set_viseme(root, "aa", 1.0), "viseme can be set")
 	root.queue_free()
 	await tree.process_frame
+
+
+func test_blinks_by_herself() -> void:
+	var root: Node3D = ClaraMeshy.spawn(false, true, false)
+	tree.root.add_child(root)
+	await tree.process_frame
+	var blink: ClaraBlink = root.get_node("Blink") as ClaraBlink
+	blink.set_process(false)
+	var mesh: MeshInstance3D = FaceShapes.face_meshes(root)[0]
+	var left: int = mesh.find_blend_shape_by_name("blink_l")
+	var starts: Array[float] = []
+	var peak: float = 0.0
+	var shut: bool = false
+	for i: int in 60 * 30:  # half a minute at 60 Hz
+		blink.advance(1.0 / 60.0)
+		var w: float = mesh.get_blend_shape_value(left)
+		peak = maxf(peak, w)
+		if w > 0.0 and not shut:
+			starts.append(i / 60.0)
+		shut = w > 0.0
+	check(peak > 0.99, "eyes close fully: %.2f" % peak)
+	check(starts.size() >= 4 and starts.size() <= 15, "blinks in 30 s: %d" % starts.size())
+	for i: int in range(1, starts.size()):
+		var gap: float = starts[i] - starts[i - 1]
+		check(gap > ClaraBlink.GAP_MIN and gap < ClaraBlink.GAP_MAX + 0.5, "gap between blinks %.2f s" % gap)
+	root.queue_free()
+	await tree.process_frame

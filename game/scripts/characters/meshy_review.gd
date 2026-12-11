@@ -17,7 +17,7 @@ func _run() -> void:
 	get_window().size = Vector2i(int(size[0]), int(size[1]))
 	get_viewport().use_debanding = true
 	_build_stage()
-	var model: Node3D = ClaraMeshy.spawn(false, false, String(_args.get("springs", "1")) != "0")
+	var model: Node3D = ClaraMeshy.spawn(false, false, String(_args.get("springs", "1")) != "0", false)
 	if model == null:
 		_fail("cannot spawn " + ClaraMeshy.MODEL)
 		return

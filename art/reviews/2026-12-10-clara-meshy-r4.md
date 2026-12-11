@@ -14,6 +14,7 @@ Open:
 1. No jump or fall clips; she keeps the locomotion pose in the air.
 2. Mouth interior is flat dark with no teeth; expressions are subtle at gameplay distance.
 3. No finger bones.
-4. Small triangular holes in the top of the hair show in close-up.
-5. Hem edges jagged, braid trim flat, ponytail instead of the concept's bun.
-6. Nothing drives blinking or speech yet.
+4. Hem edges jagged, braid trim flat, ponytail instead of the concept's bun.
+5. Nothing drives speech yet.
+
+Later the same day: the three hair holes are closed and she blinks every 2 to 6 s (`ClaraBlink`). Checked on the local machine (build machine unreachable).
