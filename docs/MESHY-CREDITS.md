@@ -21,3 +21,10 @@ Balance is from `meshy_check_balance` (account-wide pool, shared with other proj
 ## Keeping assets
 
 Download every output in the same session it is created. Task records and signed URLs expire after about 3 days: the 2026-12-06 tasks were already gone on 2026-12-09, so only the files downloaded that day survive.
+
+## Free retries (checked 2026-12-10)
+
+- https://www.meshy.ai/pricing lists "Free retries" per task: Free none, Pro 4, Premium 12, Studio 24, Ultra 40, Enterprise 100.
+- Not documented there, in the API pricing page or the help-center pages checked: which task types qualify, any time window, whether the API can retry.
+- The Meshy MCP tools have no retry call, and the MCP server says API-created tasks do not appear in the web app. So assume every call made from here is charged, including a re-run.
+- To use free retries: create the generation in the web app, retry there, then download the result into `assets-src/`. Confirm the retry button and its terms on screen the first time.
