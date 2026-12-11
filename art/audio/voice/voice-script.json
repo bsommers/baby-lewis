@@ -1,0 +1,544 @@
+{
+  "schema": "voice-script/v1",
+  "cast": {
+    "clara": "Clara Vane, 26. Quick, dry, educated working-class London. Warm under the wit.",
+    "wick": "Mr Wick, 60s. Pompous, flustered, over-articulate House servant. Fast when frightened.",
+    "garrick": "Tom Garrick, 30s. Cheerful Kentish carter, broad vowels, whistles between phrases.",
+    "hannah": "Hannah Penhallow, 30s. Quaker, level and quiet, plain speech (thee, friend), never raised.",
+    "crale": "Augustus Crale, 50. Smooth, pleasant, patient. Menace through courtesy; one brittle edge at the end.",
+    "hale": "Inspector Hale. Clipped, official, tired.",
+    "pharizon": "Dr Pharizon, 48. Dry, tired, decent. Educated, short sentences.",
+    "potts": "Lord Potts, 62. Weak, stubborn, kindly. Peer's drawl, breathless.",
+    "okafor": "Mrs Okafor. Blunt, funny, London-Caribbean pub landlady."
+  },
+  "lines": [
+    {
+      "key": "crale_confrontation.n1",
+      "dialog": "crale_confrontation",
+      "speaker": "crale",
+      "text": "Miss Vane, isn't it? The lady who writes. Do come in, and mind the draught. The firebox does draw so.",
+      "direction": "adjusts_cuffs",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_leave",
+      "dialog": "crale_confrontation",
+      "speaker": "crale",
+      "text": "Do. But do not be long. The boiler is not a patient creature, and nor, I regret to say, am I.",
+      "direction": "turns_to_firebox",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_accuse",
+      "dialog": "crale_confrontation",
+      "speaker": "crale",
+      "text": "A bold charge, with nothing behind it. I am a director of a respectable company, and I am here to see to a boiler.",
+      "direction": "smooths_coat",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_receipt",
+      "dialog": "crale_confrontation",
+      "speaker": "crale",
+      "text": "Six ounces of croton oil, made out to me. For a cattle drench. We keep dairy cows at my country house.",
+      "direction": "smiles_thinly",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_receipt2",
+      "dialog": "crale_confrontation",
+      "speaker": "clara",
+      "text": "Six ounces would purge every cow in Surrey, Mr Crale. And forty-one Members, in one afternoon.",
+      "direction": "steps_forward",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_letter",
+      "dialog": "crale_confrontation",
+      "speaker": "crale",
+      "text": "A friendly letter. Our friend Mr Smith. Smith is a common name.",
+      "direction": "stiffens",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_letter2",
+      "dialog": "crale_confrontation",
+      "speaker": "clara",
+      "text": "It is, and he is an inspector of weights who does not exist, with lambchop whiskers. There is one stuck to your collar, Mr Crale. Gum arabic, I think.",
+      "direction": "points",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_valve",
+      "dialog": "crale_confrontation",
+      "speaker": "crale",
+      "text": "You have been busy. Did you also find the fire I laid for the dawn firing?",
+      "direction": "glances_at_gauge",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_cornered",
+      "dialog": "crale_confrontation",
+      "speaker": "crale",
+      "text": "Very well. A one-vote Bill, to bankrupt honest shareholders over a doctor's map. Forty-one Members were a small price. The House will adjourn for the bad air, and the Bill will not survive the summer.",
+      "direction": "steps_back",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_cornered2",
+      "dialog": "crale_confrontation",
+      "speaker": "crale",
+      "text": "And now I'm afraid the Works will not survive the dawn. The valve is wedged, Miss Vane. The gauge is climbing, and there is nobody to hear it but us.",
+      "direction": "reaches_lever",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_hale",
+      "dialog": "crale_confrontation",
+      "speaker": "hale",
+      "text": "Crale! Step away from that lever. In the Queen's name.",
+      "direction": "draws_whistle",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_run",
+      "dialog": "crale_confrontation",
+      "speaker": "crale",
+      "text": "Inspector. Always a little late. Do mind the roof.",
+      "direction": "bolts_for_stokehole",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_valve_first",
+      "dialog": "crale_confrontation",
+      "speaker": "clara",
+      "text": "Hale! Take him. I'll take the valve, before we all taste the vats.",
+      "direction": "runs_to_gauge",
+      "have_audio": false
+    },
+    {
+      "key": "crale_confrontation.n_crale_first",
+      "dialog": "crale_confrontation",
+      "speaker": "clara",
+      "text": "Stay on the gauge, Hale. I will fetch him. And someone find a bucket.",
+      "direction": "runs_to_stokehole",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n1",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "Mind the churns, miss! Fresh at five, every morning, sealed with my own lead. Two hundred gallon, and not a drop of it short.",
+      "direction": "whistles",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_westminster",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "Westminster? The Members taken bad? Well. That is a thing. I'd thought it was Mr Wick's cooking.",
+      "direction": "scratches_head",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_writer",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "A writer! Put me in, miss. Tom Garrick, milk carter, forty cows by name. Daisy, Duchess, Mrs Gamp...",
+      "direction": "grins",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_tin",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "That's ours. Hannah's milk chocolate, with my milk in it. Best in London, and I'll fight any man who says different.",
+      "direction": "pats_chest",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_hub",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "What else, miss? The cows won't wait.",
+      "direction": "leans_on_churn",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_seals",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "Lead seal on every lid, stamped by me, broken by the foreman at the vat. They were whole this week, every one. I'd stake my cap on it.",
+      "direction": "shows_seal",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_seals_press",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "Whole at the gate, whole at the vat. If anything got in that milk, it got in after my lids came off.",
+      "direction": "narrows_eyes",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_strangers",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "A gent in a good coat, two nights back. Great brown mutton-chop whiskers, like a pair of lambchops. Said he was an inspector of weights. There's no weights here but mine. Nice smile, though.",
+      "direction": "frowns",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_oil",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "Old Pym, the stoker, pins up whatever blows in the yard. There was a chemist's bill for oil on his board, a Mr Crale's name on it. I thought it was for the engine.",
+      "direction": "shrugs",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_watered",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "Watered! My milk! Miss, I have fought a man for less. Ask any cow in Kent.",
+      "direction": "bristles",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_present_milk",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "Then it were never the road, miss. The road's mine, and the road was clean. Somebody's been at the vat.",
+      "direction": "thinks",
+      "have_audio": false
+    },
+    {
+      "key": "garrick_interview.n_bye",
+      "dialog": "garrick_interview",
+      "speaker": "garrick",
+      "text": "Mind the horse. She bites. Not the cows, the horse.",
+      "direction": "tips_cap",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n1",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "Thee has brought one of our tins, friend. Sit. I would rather hear it from thee than from the newspapers.",
+      "direction": "folds_hands",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_theory",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "Dosed. Then that is a wickedness, and not an accident. I would be glad to be told it was an accident.",
+      "direction": "closes_eyes",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_blunt",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "So it has. I have been to my knees about it. Say what thee thinks, and I will answer plainly. I do not know any other way.",
+      "direction": "steady_look",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_label",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "Our batch mark, scratched on the lid. Yes, it is ours. Forty-one, they tell me. I should like to meet every one of them and say sorry.",
+      "direction": "touches_tin",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_hub",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "What would thee ask?",
+      "direction": "waits",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_gate",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "Our book says an inspector of weights came on Tuesday. We have no inspector; the Excise man comes Fridays. I wrote in the margin: large brown whiskers, mutton-chops.",
+      "direction": "opens_book",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_gate_press",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "He asked the foreman to show him the boiling house, and was most interested in the engines. My foreman is a trusting man. I should have been less trusting of the foreman's trust.",
+      "direction": "regrets",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_bill",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "The Water Bill? My father liked a man who spoke of it. Mr Crale, of the Metropolitan Conduit Company. He dined here twice, and asked after the House order both times.",
+      "direction": "remembers",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_bill2",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "He said clean pipes would ruin honest shareholders. My father said clean water was worth a ruin. Mr Crale did not stay for the pudding.",
+      "direction": "small_smile",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_crale_direct",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "He sits on the board of the Conduit Company, and he dined at my father's table. I will not say more than I know. But I would look at the boilers, friend. He was so fond of engines.",
+      "direction": "grave",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_road",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "Tom Garrick seals the churns with lead and would sooner lose a hand than a seal. Ask him. He is in the yard, and he has opinions.",
+      "direction": "almost_smiles",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_denied",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "No, friend. I do not lie. I never have, and it has cost me, and I would not begin now.",
+      "direction": "steady_look",
+      "have_audio": false
+    },
+    {
+      "key": "penhallow_interview.n_bye",
+      "dialog": "penhallow_interview",
+      "speaker": "hannah",
+      "text": "Go carefully. And if thee finds the one who did it, do not hurt him. Bring him to be asked.",
+      "direction": "folds_hands",
+      "have_audio": false
+    },
+    {
+      "key": "pharizon_interview.n1",
+      "dialog": "pharizon_interview",
+      "speaker": "pharizon",
+      "text": "Miss. If it is not a basin, it can wait. If it is a basin, you are a saint.",
+      "direction": "rolls_sleeves",
+      "have_audio": false
+    },
+    {
+      "key": "pharizon_interview.n_hub",
+      "dialog": "pharizon_interview",
+      "speaker": "pharizon",
+      "text": "Forty-one Members, all violently purged, and not a case of cramps among them. I have seen cholera. I buried a brother of mine with it. This is not that.",
+      "direction": "grave",
+      "have_audio": false
+    },
+    {
+      "key": "pharizon_interview.n_press",
+      "dialog": "pharizon_interview",
+      "speaker": "pharizon",
+      "text": "No rice-water. No cold blue skin. No ruin of the voice. A man with cholera is a thing wrung dry. These men are merely furious, and I mean to say so in writing, to anyone who will read it.",
+      "direction": "slaps_notebook",
+      "have_audio": false
+    },
+    {
+      "key": "pharizon_interview.n_common",
+      "dialog": "pharizon_interview",
+      "speaker": "pharizon",
+      "text": "Every one of them took a pastille from the four o'clock tray. I have asked. I wish I had asked sooner.",
+      "direction": "rubs_eyes",
+      "have_audio": false
+    },
+    {
+      "key": "pharizon_interview.n_poison",
+      "dialog": "pharizon_interview",
+      "speaker": "pharizon",
+      "text": "If it is, it is no arsenic. It is a violent purge, quick and thorough. The old apothecaries had a thing for it. I would not like to say what, without the tin.",
+      "direction": "thinks",
+      "have_audio": false
+    },
+    {
+      "key": "pharizon_interview.n_air",
+      "dialog": "pharizon_interview",
+      "speaker": "pharizon",
+      "text": "Gladly. I will tell the Speaker so myself. They have a way of believing a man in a clean cuff.",
+      "direction": "straightens_cuffs",
+      "have_audio": false
+    },
+    {
+      "key": "pharizon_interview.n_bye",
+      "dialog": "pharizon_interview",
+      "speaker": "pharizon",
+      "text": "Mind your skirts, Miss. The yard is not what it was.",
+      "direction": "turns_back",
+      "have_audio": false
+    },
+    {
+      "key": "potts_interview.n1",
+      "dialog": "potts_interview",
+      "speaker": "potts",
+      "text": "Mmm. Who is it? I am a sick man, madam, and I have been a sick man since four o'clock.",
+      "direction": "slumps_in_chair",
+      "have_audio": false
+    },
+    {
+      "key": "potts_interview.n_ill",
+      "dialog": "potts_interview",
+      "speaker": "potts",
+      "text": "Wretched. Fanned like a tray of cakes, and every bench of the House in the same state. But thank you for asking, which nobody has.",
+      "direction": "weak_wave",
+      "have_audio": false
+    },
+    {
+      "key": "potts_interview.n_bill",
+      "dialog": "potts_interview",
+      "speaker": "potts",
+      "text": "The Metropolis Water and Sewers Bill, mine and no other. Clean water, covered sewers. Fifteen years of my life. We divide at nine, by one vote, if the House can stand.",
+      "direction": "raises_fist",
+      "have_audio": false
+    },
+    {
+      "key": "potts_interview.n_hub",
+      "dialog": "potts_interview",
+      "speaker": "potts",
+      "text": "I am told there is talk of adjourning for the bad air. Heavens. It is not the air. It is something in the House that got into the Members, I'd bet my seat on it.",
+      "direction": "clutches_arm",
+      "have_audio": false
+    },
+    {
+      "key": "potts_interview.n_enemies",
+      "dialog": "potts_interview",
+      "speaker": "potts",
+      "text": "The Conduit Company, the Chelsea board, half the shareholders. They all wrote me letters. The Company's Mr Crale wrote the longest, and the most polite.",
+      "direction": "counts_letters",
+      "have_audio": false
+    },
+    {
+      "key": "potts_interview.n_kind",
+      "dialog": "potts_interview",
+      "speaker": "potts",
+      "text": "Mr Crale, as it happens. Sent his own carriage for me, and a hamper, and condolences. A gentleman. I had the cook put the hamper in the cellar, with the other ones.",
+      "direction": "frowns_slowly",
+      "have_audio": false
+    },
+    {
+      "key": "potts_interview.n_bye",
+      "dialog": "potts_interview",
+      "speaker": "potts",
+      "text": "Find who did it, madam. I will vote from a stretcher if I must.",
+      "direction": "fans_himself",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n1",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Madam, you cannot be here. The House is... indisposed. The whole House. Is there something you want?",
+      "direction": "wrings_hands",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_lie",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Detective Branch? Madam, I have served three Speakers. The Branch does not wear a bonnet. Try again.",
+      "direction": "scoff",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_paper",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "The papers! Heaven help me. Very well, but it is the bad air, madam, and you may print that. Westminster has always had a sickly smell.",
+      "direction": "flusters",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_surgeon",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Dr Pharizon? He is within, with a basin. Everyone is within, with a basin. Ask what you like.",
+      "direction": "points_inside",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_tin",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Penhallow's. Every Member's favourite since Lady Day. I said to the Speaker's secretary, that chocolate has done for us. And now I cannot think why I said it.",
+      "direction": "stares_at_tin",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_hub",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "What else would you know? Quickly, I am wanted at the necessary house. We are all wanted at the necessary house.",
+      "direction": "clutches_list",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_tray",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Four o'clock, the chocolate pastilles, as ever. By five I had forty-one Members in forty-one states. Not a man of them stayed to the end of the tray.",
+      "direction": "counts_fingers",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_tray_press",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "The Lords' clerks had the old plain chocolate from the same tray, and not one of them is ill. It was the new milk pastilles that went. Everyone said they were a marvel.",
+      "direction": "lowers_voice",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_bill",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Lord Potts's Metropolis Water and Sewers Bill, to divide at nine. One vote either way, they say. Half the Members are on their backs. There is talk of adjourning for the bad air.",
+      "direction": "reads_paper",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_source",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Penhallow and Daughter, Bermondsey. By appointment to the Refreshment Rooms, it says on the lid. The daughter is a Quaker. They do not even gamble.",
+      "direction": "taps_lid",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_surgeon_more",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Then it is something worse than cholera, madam, or something better. I do not know which I would prefer.",
+      "direction": "sits_heavily",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_not_plague",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Not the air? Then someone put it in the chocolate. That is a hanging matter. Madam, that is a Member's chocolate.",
+      "direction": "gasps",
+      "have_audio": false
+    },
+    {
+      "key": "steward_interview.n_bye",
+      "dialog": "steward_interview",
+      "speaker": "wick",
+      "text": "Mind the steps. The stone is wet, and so, I fear, is everything else.",
+      "direction": "hurries_off",
+      "have_audio": false
+    }
+  ]
+}

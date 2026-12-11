@@ -1,0 +1,44 @@
+{
+  "schema": "character/v1",
+  "id": "dr_pharizon",
+  "seed": 1856,
+  "body": {
+    "age_years": 48,
+    "gender": 1.0,
+    "height_m": 1.76,
+    "build": {
+      "muscle": 0.3,
+      "weight": 0.3,
+      "proportions": 0.55
+    }
+  },
+  "face": {
+    "jitter": 0.1
+  },
+  "skin": {
+    "tone": "#cda98a"
+  },
+  "hair": {
+    "style": "cap",
+    "colour": "#2e2620"
+  },
+  "clothing": [
+    {
+      "garment": "coat_frock",
+      "colour": "#33302b"
+    },
+    {
+      "garment": "hat_bowler",
+      "colour": "#25221f"
+    }
+  ],
+  "rig": {
+    "kind": "game_engine",
+    "fingers": false,
+    "spring_chains": 4
+  },
+  "budgets": {
+    "tris": 12000,
+    "bones": 55
+  }
+}

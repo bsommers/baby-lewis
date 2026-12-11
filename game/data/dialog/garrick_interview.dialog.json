@@ -119,7 +119,7 @@
     },
     "n_strangers": {
       "speaker": "garrick",
-      "text": "A gent in a good coat, two nights back. Said he was an inspector of the weights. I thought, there's no weights here but mine. He had a nice smile, though.",
+      "text": "A gent in a good coat, two nights back. Great brown mutton-chop whiskers, like a pair of lambchops. Said he was an inspector of weights. There's no weights here but mine. Nice smile, though.",
       "anim": "frowns",
       "effects": [
         "flag:garrick_saw_inspector"

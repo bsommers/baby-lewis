@@ -89,9 +89,10 @@
     },
     "n_letter2": {
       "speaker": "clara",
-      "text": "It is, and he is an inspector of weights who does not exist, and he went to the milk vat the same night you wrote.",
+      "text": "It is, and he is an inspector of weights who does not exist, with lambchop whiskers. There is one stuck to your collar, Mr Crale. Gum arabic, I think.",
       "shot": "push_in",
       "anim": "points",
+      "notes": "Mr Smith is Crale in false mutton-chop whiskers (mr_smith recipe, facial_hair.removable).",
       "next": "n_cornered"
     },
     "n_valve": {

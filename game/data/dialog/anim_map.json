@@ -1,0 +1,295 @@
+{
+  "schema": "dialog-anim-map/v1",
+  "notes": "Maps each dialogue `anim` tag to a clip in game/assets/characters/clips/ual_locomotion.glb. That library has no gesture clips beyond Interact and Idle_Talking, so most tags share a clip; unmapped tags fall back to `default`. Replace entries with dedicated clips as they are authored. one-shot clips (loop false) return to the speaker's talk loop when they finish.",
+  "default": {
+    "clip": "Idle_Talking",
+    "loop": true
+  },
+  "rest": "Idle",
+  "tags": {
+    "adjusts_cuffs": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "almost_smiles": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "arms_crossed": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "bolts_for_stokehole": {
+      "clip": "Sprint",
+      "loop": true
+    },
+    "bristles": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "closes_eyes": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "clutches_arm": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "clutches_list": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "counts_fingers": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "counts_letters": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "draws_whistle": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "fans_himself": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "flusters": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "folds_hands": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "frowns": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "frowns_slowly": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "gasps": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "glances_at_gauge": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "grave": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "grins": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "hurries_off": {
+      "clip": "Jog_Fwd",
+      "loop": true
+    },
+    "leans_in": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "leans_on_churn": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "looks_away": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "lowers_voice": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "mimes_satchel": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "narrows_eyes": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "opens_book": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "pats_chest": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "pockets_coin": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "points": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "points_inside": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "raises_fist": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "reaches_lever": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "reads_paper": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "regrets": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "remembers": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "rolls_sleeves": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "rubs_eyes": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "runs_to_gauge": {
+      "clip": "Sprint",
+      "loop": true
+    },
+    "runs_to_stokehole": {
+      "clip": "Sprint",
+      "loop": true
+    },
+    "scoff": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "scratches_head": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "shows_seal": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "shrugs": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "sits_heavily": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "slaps_notebook": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "slumps_in_chair": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "small_smile": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "smiles_thinly": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "smooths_coat": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "sniffs": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "softens": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "stares_at_tin": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "steady_look": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "steps_back": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "steps_forward": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "stiffens": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "straightens_cuffs": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "taps_bar": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "taps_lid": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "thinks": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "tips_cap": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "touches_tin": {
+      "clip": "Interact",
+      "loop": false
+    },
+    "turns_away": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "turns_back": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "turns_to_firebox": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "waits": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "weak_wave": {
+      "clip": "Idle",
+      "loop": true
+    },
+    "whistles": {
+      "clip": "Idle_Talking",
+      "loop": true
+    },
+    "wrings_hands": {
+      "clip": "Interact",
+      "loop": false
+    }
+  }
+}

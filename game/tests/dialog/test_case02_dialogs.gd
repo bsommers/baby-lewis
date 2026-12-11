@@ -2,7 +2,7 @@ extends "res://tests/test_base.gd"
 ## Case 2 dialogues: structure, references against the case file, and clue coverage.
 
 const CASE: String = "res://data/cases/case02_chocolate_factory.json"
-const IDS: Array = ["steward_interview", "garrick_interview", "penhallow_interview", "crale_confrontation"]
+const IDS: Array = ["steward_interview", "garrick_interview", "penhallow_interview", "crale_confrontation", "pharizon_interview", "potts_interview"]
 
 
 func _load(path: String) -> Dictionary:
@@ -101,3 +101,49 @@ func test_dialogs_run_to_the_end() -> void:
 		check(not dr.is_running(), "%s ends (steps %d)" % [did, guard])
 		dr.stop()
 	cb.reset()
+
+
+const STAGE: GDScript = preload("res://scripts/dialog/dialog_stage.gd")
+const LOADER: GDScript = preload("res://scripts/characters/character_loader.gd")
+
+
+func _all_dialog_ids() -> Array:
+	var out: Array = []
+	for f: String in DirAccess.get_files_at("res://data/dialog"):
+		if f.ends_with(".dialog.json"):
+			out.append(f.trim_suffix(".dialog.json"))
+	return out
+
+
+## Every `anim` tag used by any dialogue has a map entry, and every mapped clip exists in the clip library.
+func test_every_anim_tag_is_mapped_to_a_real_clip() -> void:
+	var map: Dictionary = STAGE.load_map()
+	var tags: Dictionary = map.get("tags", {})
+	var lib: AnimationLibrary = LOADER._clip_library("res://assets/characters/clips/ual_locomotion.glb")
+	check(lib.get_animation_list().size() > 0, "clip library loads")
+	for did: String in _all_dialog_ids():
+		var d: Dictionary = _load("res://data/dialog/%s.dialog.json" % did)
+		for nid: String in d["nodes"]:
+			var t: String = String(d["nodes"][nid].get("anim", ""))
+			if t != "":
+				check(tags.has(t), "%s.%s anim '%s' is mapped" % [did, nid, t])
+	for t: String in tags:
+		check(lib.has_animation(String(tags[t]["clip"])), "tag %s clip %s exists" % [t, tags[t]["clip"]])
+	check(lib.has_animation(String(map["rest"])) and lib.has_animation(String(map["default"]["clip"])), "rest and default clips exist")
+
+
+## The stage plays the mapped clip on the registered speaker, and returns to talk after a one-shot.
+func test_stage_plays_tags_and_returns_to_talk() -> void:
+	var stage: Node = STAGE.new()
+	stage.map = STAGE.load_map()
+	var ap: AnimationPlayer = AnimationPlayer.new()
+	ap.add_animation_library("", LOADER._clip_library("res://assets/characters/clips/ual_locomotion.glb"))
+	stage.actors["wick"] = ap
+	check(stage.play_tag("wick", "points"), "one-shot tag plays")
+	check(ap.current_animation == "Interact", "points -> Interact (got %s)" % ap.current_animation)
+	check(stage.play_tag("wick", "waits") and ap.current_animation == "Idle", "waits -> Idle")
+	check(stage.play_tag("wick", "no_such_tag") and ap.current_animation == "Idle_Talking", "unknown tag -> default")
+	check(not stage.play_tag("nobody", "points"), "unregistered speaker is ignored")
+	check(stage.voice_path("a.b") == "res://assets/audio/voice/a.b.ogg", "voice path")
+	ap.free()
+	stage.free()

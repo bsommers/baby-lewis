@@ -1,0 +1,120 @@
+{
+  "schema": "dialog/v1",
+  "id": "pharizon_interview",
+  "title": "Dr Pharizon, the House surgeon",
+  "case": "case02_chocolate_factory",
+  "notes": "Case 2 beat 1. Second route to no_rice_water. Dry, tired, decent; he has buried a brother of his own to cholera, so he will not let the outbreak be used as cover for a crime.",
+  "speakers": {
+    "clara": {
+      "name": "Clara"
+    },
+    "pharizon": {
+      "name": "Dr Pharizon"
+    }
+  },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "speaker": "pharizon",
+      "text": "Miss. If it is not a basin, it can wait. If it is a basin, you are a saint.",
+      "shot": "two_shot",
+      "anim": "rolls_sleeves",
+      "effects": [
+        "flag:met_pharizon"
+      ],
+      "next": "c1"
+    },
+    "c1": {
+      "choices": [
+        {
+          "text": "I'm Clara Vane. I write for the penny papers.",
+          "next": "n_hub"
+        },
+        {
+          "text": "What are you seeing, Doctor?",
+          "next": "n_hub"
+        }
+      ]
+    },
+    "n_hub": {
+      "speaker": "pharizon",
+      "text": "Forty-one Members, all violently purged, and not a case of cramps among them. I have seen cholera. I buried a brother of mine with it. This is not that.",
+      "shot": "push_in",
+      "anim": "grave",
+      "reveals": [
+        "clue:no_rice_water"
+      ],
+      "press": "n_press",
+      "notes": "Second route to no_rice_water (first is the surgeon's note spot).",
+      "next": "c2"
+    },
+    "n_press": {
+      "speaker": "pharizon",
+      "text": "No rice-water. No cold blue skin. No ruin of the voice. A man with cholera is a thing wrung dry. These men are merely furious, and I mean to say so in writing, to anyone who will read it.",
+      "anim": "slaps_notebook",
+      "next": "c2"
+    },
+    "c2": {
+      "choices": [
+        {
+          "text": "What did they have in common?",
+          "next": "n_common"
+        },
+        {
+          "text": "Is it a poison?",
+          "next": "n_poison"
+        },
+        {
+          "text": "Will you say it is not the bad air?",
+          "if": "fact:not_plague",
+          "next": "n_air"
+        },
+        {
+          "text": "Thank you, Doctor.",
+          "next": "n_bye"
+        }
+      ]
+    },
+    "n_common": {
+      "speaker": "pharizon",
+      "text": "Every one of them took a pastille from the four o'clock tray. I have asked. I wish I had asked sooner.",
+      "anim": "rubs_eyes",
+      "effects": [
+        "flag:pharizon_tray"
+      ],
+      "next": "c2"
+    },
+    "n_poison": {
+      "speaker": "pharizon",
+      "text": "If it is, it is no arsenic. It is a violent purge, quick and thorough. The old apothecaries had a thing for it. I would not like to say what, without the tin.",
+      "shot": "two_shot",
+      "anim": "thinks",
+      "next": "c2"
+    },
+    "n_air": {
+      "speaker": "pharizon",
+      "text": "Gladly. I will tell the Speaker so myself. They have a way of believing a man in a clean cuff.",
+      "anim": "straightens_cuffs",
+      "effects": [
+        "flag:pharizon_will_testify"
+      ],
+      "next": "c2"
+    },
+    "n_bye": {
+      "speaker": "pharizon",
+      "text": "Mind your skirts, Miss. The yard is not what it was.",
+      "anim": "turns_back",
+      "next": "end"
+    }
+  },
+  "barks": {
+    "idle": [
+      "Basin. Basin. Where is the basin.",
+      "Not cholera. I'll swear to it.",
+      "Mind the steps."
+    ],
+    "after": [
+      "Find the tin, Miss Vane."
+    ]
+  }
+}

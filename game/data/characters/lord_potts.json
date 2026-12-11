@@ -1,0 +1,48 @@
+{
+  "schema": "character/v1",
+  "id": "lord_potts",
+  "seed": 1855,
+  "body": {
+    "age_years": 62,
+    "gender": 1.0,
+    "height_m": 1.7,
+    "build": {
+      "muscle": 0.3,
+      "weight": 0.7,
+      "proportions": 0.5
+    }
+  },
+  "face": {
+    "targets": {
+      "chin-height": 0.1,
+      "nose-scale-horiz": 0.15
+    },
+    "jitter": 0.08
+  },
+  "skin": {
+    "tone": "#d9b79c"
+  },
+  "hair": {
+    "style": "none",
+    "colour": "#bdb8b0"
+  },
+  "clothing": [
+    {
+      "garment": "coat_frock",
+      "colour": "#2a2a30"
+    }
+  ],
+  "facial_hair": {
+    "style": "side_whiskers",
+    "colour": "#bdb8b0"
+  },
+  "rig": {
+    "kind": "game_engine",
+    "fingers": false,
+    "spring_chains": 4
+  },
+  "budgets": {
+    "tris": 12000,
+    "bones": 55
+  }
+}

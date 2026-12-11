@@ -1,0 +1,49 @@
+{
+  "schema": "character/v1",
+  "id": "mr_smith",
+  "seed": 1857,
+  "body": {
+    "age_years": 44,
+    "gender": 1.0,
+    "height_m": 1.78,
+    "build": {
+      "muscle": 0.4,
+      "weight": 0.4,
+      "proportions": 0.5
+    }
+  },
+  "face": {
+    "jitter": 0.1
+  },
+  "skin": {
+    "tone": "#d3ad90"
+  },
+  "hair": {
+    "style": "cap",
+    "colour": "#4a3524"
+  },
+  "clothing": [
+    {
+      "garment": "coat_frock",
+      "colour": "#3b3630"
+    },
+    {
+      "garment": "hat_bowler",
+      "colour": "#2b2724"
+    }
+  ],
+  "facial_hair": {
+    "style": "mutton_chops",
+    "colour": "#4a3524",
+    "removable": true
+  },
+  "rig": {
+    "kind": "game_engine",
+    "fingers": false,
+    "spring_chains": 4
+  },
+  "budgets": {
+    "tris": 12000,
+    "bones": 55
+  }
+}

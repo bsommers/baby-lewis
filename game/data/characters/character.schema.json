@@ -262,6 +262,34 @@
       "type": "object",
       "description": "clip set used by the Godot AnimationTree",
       "additionalProperties": true
+    },
+    "facial_hair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "style",
+        "colour"
+      ],
+      "description": "optional. Recorded in the recipe and the cast bible; the MPFB builder does not render it yet (face-hair mesh is a backlog item).",
+      "properties": {
+        "style": {
+          "enum": [
+            "none",
+            "mutton_chops",
+            "side_whiskers",
+            "full_beard",
+            "moustache"
+          ]
+        },
+        "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "removable": {
+          "type": "boolean",
+          "description": "true when the hair is false (a disguise piece)"
+        }
+      }
     }
   }
 }

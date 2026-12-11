@@ -1,0 +1,113 @@
+{
+  "schema": "dialog/v1",
+  "id": "potts_interview",
+  "title": "Lord Potts, Palace Yard",
+  "case": "case02_chocolate_factory",
+  "notes": "Case 2 beat 1. Second route to bill_division. Lord Potts sponsors the Metropolis Water and Sewers Bill; he is ill, stubborn and kind. He is also the reason the Bill matters: fifteen years of his life.",
+  "speakers": {
+    "clara": {
+      "name": "Clara"
+    },
+    "potts": {
+      "name": "Lord Potts"
+    }
+  },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "speaker": "potts",
+      "text": "Mmm. Who is it? I am a sick man, madam, and I have been a sick man since four o'clock.",
+      "shot": "two_shot",
+      "anim": "slumps_in_chair",
+      "effects": [
+        "flag:met_potts"
+      ],
+      "next": "c1"
+    },
+    "c1": {
+      "choices": [
+        {
+          "text": "Lord Potts. I understand it is your Bill.",
+          "next": "n_bill"
+        },
+        {
+          "text": "How are you, my lord?",
+          "next": "n_ill"
+        }
+      ]
+    },
+    "n_ill": {
+      "speaker": "potts",
+      "text": "Wretched. Fanned like a tray of cakes, and every bench of the House in the same state. But thank you for asking, which nobody has.",
+      "anim": "weak_wave",
+      "next": "n_hub"
+    },
+    "n_bill": {
+      "speaker": "potts",
+      "text": "The Metropolis Water and Sewers Bill, mine and no other. Clean water, covered sewers. Fifteen years of my life. We divide at nine, by one vote, if the House can stand.",
+      "shot": "push_in",
+      "anim": "raises_fist",
+      "reveals": [
+        "clue:bill_division"
+      ],
+      "notes": "Second route to bill_division (first is the sick-list spot).",
+      "next": "n_hub"
+    },
+    "n_hub": {
+      "speaker": "potts",
+      "text": "I am told there is talk of adjourning for the bad air. Heavens. It is not the air. It is something in the House that got into the Members, I'd bet my seat on it.",
+      "anim": "clutches_arm",
+      "next": "c2"
+    },
+    "c2": {
+      "choices": [
+        {
+          "text": "Who would want the Bill to fail?",
+          "next": "n_enemies"
+        },
+        {
+          "text": "Who has been kind to you today, my lord?",
+          "if": "clue:conduit_shares",
+          "next": "n_kind"
+        },
+        {
+          "text": "Rest, my lord.",
+          "next": "n_bye"
+        }
+      ]
+    },
+    "n_enemies": {
+      "speaker": "potts",
+      "text": "The Conduit Company, the Chelsea board, half the shareholders. They all wrote me letters. The Company's Mr Crale wrote the longest, and the most polite.",
+      "shot": "two_shot",
+      "anim": "counts_letters",
+      "effects": [
+        "flag:potts_names_conduit"
+      ],
+      "next": "c2"
+    },
+    "n_kind": {
+      "speaker": "potts",
+      "text": "Mr Crale, as it happens. Sent his own carriage for me, and a hamper, and condolences. A gentleman. I had the cook put the hamper in the cellar, with the other ones.",
+      "anim": "frowns_slowly",
+      "notes": "Crale sent hampers to the sick; Clara can read this as stagecraft.",
+      "next": "c2"
+    },
+    "n_bye": {
+      "speaker": "potts",
+      "text": "Find who did it, madam. I will vote from a stretcher if I must.",
+      "anim": "fans_himself",
+      "next": "end"
+    }
+  },
+  "barks": {
+    "idle": [
+      "Fan me again, Burrows.",
+      "Clean water. It is not much to ask.",
+      "Mmm."
+    ],
+    "after": [
+      "Do come back. Nobody does."
+    ]
+  }
+}
