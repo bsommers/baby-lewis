@@ -150,3 +150,31 @@ func test_blinks_by_herself() -> void:
 		check(gap > ClaraBlink.GAP_MIN and gap < ClaraBlink.GAP_MAX + 0.5, "gap between blinks %.2f s" % gap)
 	root.queue_free()
 	await tree.process_frame
+
+
+## The skirt has large triangles and no legs under it: a shin weight there drags a corner out into a spike.
+## The very hem is left out: it joins the stockings and has to bend a little with them.
+func test_skirt_does_not_follow_shins() -> void:
+	var root: Node3D = ClaraMeshy.spawn(false, true, false)
+	var mi: MeshInstance3D = root.find_children("*", "MeshInstance3D", true, false)[0]
+	var checked: int = 0
+	var bad: int = 0
+	for s: int in mi.mesh.get_surface_count():
+		var arrays: Array = mi.mesh.surface_get_arrays(s)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+		var per: int = bones.size() / verts.size()
+		for v: int in verts.size():
+			var names: Dictionary = {}
+			for j: int in per:
+				if weights[v * per + j] > 0.05:
+					names[String(mi.skin.get_bind_name(bones[v * per + j]))] = true
+			if not names.keys().any(func(n: String) -> bool: return n.begins_with("coat_tail")) or verts[v].y < 0.40:
+				continue
+			checked += 1
+			if names.keys().any(func(n: String) -> bool: return n.ends_with("LowerLeg") or n.ends_with("Foot")):
+				bad += 1
+	print("INFO meshy skirt: %d cloth vertices, %d follow a shin or foot" % [checked, bad])
+	check(checked > 500 and bad == 0, "%d of %d skirt vertices follow a shin or foot" % [bad, checked])
+	root.free()

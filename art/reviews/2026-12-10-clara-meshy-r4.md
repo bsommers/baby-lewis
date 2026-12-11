@@ -20,3 +20,5 @@ Open:
 Later the same day: the three hair holes are closed and she blinks every 2 to 6 s (`ClaraBlink`). Checked on the local machine (build machine unreachable).
 
 Jump and fall added later: UAL `Jump_Start` (trimmed), `Jump` loop, `Jump_Land` (trimmed); sheet `clara-meshy-r4/jumps.png` (top: standing, bottom: running).
+
+Skirt fix (open item 1): the skirt is one shell of large triangles with no legs under it, so it is now weighted by position (hips, thighs, coat spring chains; no shins above the hem). Sheet `clara-meshy-r4/skirt.png` (top: standing jump, bottom: running). Trade-offs: the coat swings much less than before (spring share 0.75 to 0.25), and a small flat flap of petticoat still shows by the front boot in some running frames. Separate eight-bone skirt springs were tried first and tore the hem into spikes. Checked on the local machine (build machine unreachable).

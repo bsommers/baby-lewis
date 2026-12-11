@@ -3,7 +3,7 @@
 usage: blender -b --factory-startup -P tools/chars/meshy_cleanup.py -- <rigged.glb> <out.glb>
 
 Shortens the pointed ear tips, paints out texture flecks, closes holes
-in the hair, adds the Root bone the humanoid retarget needs, coat spring chains and face shapes,
+in the hair, adds the Root bone the humanoid retarget needs, coat spring chains, smooth skirt weights and face shapes,
 drops Meshy's clip (the game's shared clips replace it) and downsizes textures to 2K.
 Positions are in metres, Blender axes (+Z up, face towards -Y); they are specific to this one mesh.
 """
@@ -30,6 +30,12 @@ HOLE_MIN_Z, HOLE_MAX_EDGES = 1.50, 6
 # Coat spring chains, named as in data/characters/garments/redingote_clara.json. Joint heights in metres.
 COAT_JOINTS = (0.90, 0.74, 0.59, 0.45)
 COAT_TOP, COAT_SHARE = 0.92, 0.75  # weighting starts here; largest part of a vertex given to the chains
+# Skirt weights: how far down the thigh and spring shares reach full strength.
+SKIRT_TOP, THIGH_FULL_Z, STOCKING_Z = 0.92, 0.50, 0.40
+THIGH_SHARE = float(os.environ.get("THIGH_SHARE", 0.55))
+SPRING_SHARE = float(os.environ.get("SPRING_SHARE", 0.25))
+LEG_CLEAR = 0.085  # below STOCKING_Z, closer to a leg bone than this is stocking
+SMOOTH_PASSES = 6
 # (name, screen point on a head render, view, radius m, strength)
 FLECKS = [
     ("hairline", (0.026, 1.628), "front", 0.011, 1.0),
@@ -248,6 +254,103 @@ def add_coat_chains(arm, obj, base):
                     groups[f"{name}_{i}"].add([v.index], w, "REPLACE")
         weighted += 1
     print(f"COAT vertices={weighted}")
+    return key, coat
+
+
+def leg_distance(arm, p):
+    """Distance from a point to the nearest thigh or shin bone."""
+    best = 9.0
+    for side in ("Left", "Right"):
+        for top, end in ((side + "UpLeg", side + "Leg"), (side + "Leg", side + "Foot")):
+            a, b = arm.data.bones[top].head_local, arm.data.bones[end].head_local
+            _at, t = mathutils.geometry.intersect_point_line(p, a, b)
+            best = min(best, (p - a.lerp(b, min(max(t, 0.0), 1.0))).length)
+    return best
+
+
+def skirt_positions(arm, obj, key):
+    """The largest connected shell below the waist, bar arms and hands and the stockings under the hem."""
+    parent = {}
+
+    def find(k):
+        while parent.setdefault(k, k) != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    for e in obj.data.edges:
+        parent[find(key[e.vertices[0]])] = find(key[e.vertices[1]])
+    shells = {}
+    for k in set(key):
+        shells.setdefault(find(k), set()).add(k)
+    arms = {g.index for g in obj.vertex_groups if "Arm" in g.name or "Hand" in g.name}
+    held = {key[v.index] for v in obj.data.vertices if sum(g.weight for g in v.groups if g.group in arms) > 0.5}
+    return {k for k in max(shells.values(), key=len) - held
+            if k[2] < SKIRT_TOP and (k[2] > STOCKING_Z or leg_distance(arm, mathutils.Vector(k)) > LEG_CLEAR)}
+
+
+def weight_skirt(arm, obj, key):
+    """The skirt is one shell of large triangles with no legs under it, so its weights depend only on
+    position: hips, easing towards the thighs and the coat spring chains further down. Never the shins."""
+    cloth = skirt_positions(arm, obj, key)
+    axis = arm.data.bones["Hips"].head_local
+    names = ["Hips", "LeftUpLeg", "RightUpLeg"]
+    names += [f"coat_tail_{q}_{i + 1:02d}" for q in ("fl", "fr", "bl", "br") for i in range(3)]
+    groups = {n: obj.vertex_groups[n] for n in names}
+    mids = [(COAT_JOINTS[i] + COAT_JOINTS[i + 1]) / 2 for i in range(3)]
+    for v in obj.data.vertices:
+        k = key[v.index]
+        if k not in cloth:
+            continue
+        x, y, z = k
+        down = smooth((SKIRT_TOP - z) / (SKIRT_TOP - THIGH_FULL_Z))
+        thigh, spring = THIGH_SHARE * down, SPRING_SHARE * down
+        left, front = smooth((x - axis.x + 0.12) / 0.24), smooth((axis.y - y + 0.10) / 0.20)
+        mix = {"Hips": 1 - thigh - spring, "LeftUpLeg": thigh * left, "RightUpLeg": thigh * (1 - left)}
+        along = np.interp(z, mids[::-1], [2.0, 1.0, 0.0])
+        around = {"fl": left * front, "fr": (1 - left) * front, "bl": left * (1 - front), "br": (1 - left) * (1 - front)}
+        for q, a in around.items():
+            for i in range(3):
+                mix[f"coat_tail_{q}_{i + 1:02d}"] = spring * a * max(0.0, 1.0 - abs(along - i))
+        for g in [g.group for g in v.groups]:
+            obj.vertex_groups[g].remove([v.index])
+        top = sorted(mix.items(), key=lambda nw: -nw[1])[:4]  # glTF keeps four influences
+        total = sum(w for _n, w in top)
+        for n, w in top:
+            groups[n].add([v.index], w / total, "REPLACE")
+    print(f"SKIRT vertices={len(cloth)}")
+    smooth_weights(obj, key, cloth)
+
+
+def smooth_weights(obj, key, cloth):
+    """Average the weights of cloth vertices with their neighbours, so that no vertex is left behind as a spike."""
+    mesh = obj.data
+    verts, near = {}, {}
+    for v in mesh.vertices:
+        verts.setdefault(key[v.index], []).append(v.index)
+    for e in mesh.edges:
+        a, b = key[e.vertices[0]], key[e.vertices[1]]
+        near.setdefault(a, set()).add(b)
+        near.setdefault(b, set()).add(a)
+    weights = {k: {g.group: g.weight for g in mesh.vertices[ids[0]].groups} for k, ids in verts.items()}
+    for _ in range(SMOOTH_PASSES):
+        step = {}
+        for k in cloth:
+            mix = {}
+            around = [weights[n] for n in near.get(k, ())]
+            for source, share in [(weights[k], 0.5)] + [(w, 0.5 / len(around)) for w in around]:
+                for group, w in source.items():
+                    mix[group] = mix.get(group, 0.0) + w * share
+            step[k] = mix
+        weights.update(step)
+    for k in cloth:
+        top = sorted(weights[k].items(), key=lambda gw: -gw[1])[:4]  # glTF keeps four influences
+        total = sum(w for _g, w in top)
+        for i in verts[k]:
+            for g in [g.group for g in mesh.vertices[i].groups]:
+                obj.vertex_groups[g].remove([i])
+            for group, w in top:
+                obj.vertex_groups[group].add([i], w / total, "REPLACE")
 
 
 def uv_at(obj, xz):
@@ -315,7 +418,7 @@ def main():
             image.pack()
 
     add_root_bone(arm)
-    add_coat_chains(arm, body, base)
+    weight_skirt(arm, body, add_coat_chains(arm, body, base)[0])
     add_face_shapes(body, uv_at(body, EYES[1]))  # the pupil is the darkest texel to hand
     body.name = body.data.name = "ClaraBody"
     bpy.ops.export_scene.gltf(filepath=dst, export_format="GLB", export_animations=False, export_yup=True)
