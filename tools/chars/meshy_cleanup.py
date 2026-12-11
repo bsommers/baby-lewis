@@ -3,17 +3,21 @@
 usage: blender -b --factory-startup -P tools/chars/meshy_cleanup.py -- <rigged.glb> <out.glb>
 
 Shortens the pointed ear tips, paints out texture flecks, patches a hole
-in the hair, adds the Root bone the humanoid retarget needs and coat spring chains,
+in the hair, adds the Root bone the humanoid retarget needs, coat spring chains and face shapes,
 drops Meshy's clip (the game's shared clips replace it) and downsizes textures to 2K.
 Positions are in metres, Blender axes (+Z up, face towards -Y); they are specific to this one mesh.
 """
 import colorsys
+import os
 import sys
 
 import bmesh
 import bpy
 import mathutils
 import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from meshy_face import EYES, add_face_shapes  # noqa: E402
 
 TEX_SIZE = 2048
 # Ear box: vertices beyond these planes are pulled back towards them.
@@ -229,6 +233,20 @@ def add_coat_chains(arm, obj, base):
     print(f"COAT vertices={weighted}")
 
 
+def uv_at(obj, xz):
+    """UV of the surface seen from the front at (x, z)."""
+    inv = obj.matrix_world.inverted()
+    hit, loc, _n, face = obj.ray_cast(
+        inv @ mathutils.Vector((xz[0], -2, xz[1])), (inv.to_3x3() @ mathutils.Vector((0, 1, 0))).normalized())
+    if not hit:
+        raise SystemExit("uv_at: ray missed")
+    poly = obj.data.polygons[face]
+    corners = [obj.data.vertices[i].co for i in poly.vertices]
+    uvs = [obj.data.uv_layers.active.data[i].uv for i in poly.loop_indices]
+    mapped = mathutils.geometry.barycentric_transform(loc, *corners[:3], *[mathutils.Vector((u.x, u.y, 0)) for u in uvs[:3]])
+    return (mapped.x, mapped.y)
+
+
 def add_root_bone(arm):
     bpy.context.view_layer.objects.active = arm
     bpy.ops.object.mode_set(mode="EDIT")
@@ -281,6 +299,7 @@ def main():
 
     add_root_bone(arm)
     add_coat_chains(arm, body, base)
+    add_face_shapes(body, uv_at(body, EYES[1]))  # the pupil is the darkest texel to hand
     body.name = body.data.name = "ClaraBody"
     bpy.ops.export_scene.gltf(filepath=dst, export_format="GLB", export_animations=False, export_yup=True)
 

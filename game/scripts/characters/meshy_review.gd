@@ -43,6 +43,24 @@ func _run() -> void:
 			var path: String = "%s/meshy-%s-%s.png" % [out, setup, shot[0]]
 			get_viewport().get_texture().get_image().save_png(path)
 			print("SHOT ", path)
+	if _args.has("faces"):
+		_apply_setup("fog")
+		player.play("Idle")
+		player.seek(1.0, true)
+		player.pause()
+		skel.advance(0.0)
+		await get_tree().process_frame
+		var face: Vector3 = (skel.global_transform * skel.get_bone_global_pose(skel.find_bone("Head"))).origin + Vector3(0, 0.07, 0.08)
+		_cam.position = face + Vector3(0, 0, 0.62)
+		_cam.fov = 18.0
+		_cam.look_at(face)
+		for shape: String in [""] + Array(FaceShapes.VISEMES + FaceShapes.EXPRESSIONS + FaceShapes.BLINKS):
+			for other: String in FaceShapes.VISEMES + FaceShapes.EXPRESSIONS + FaceShapes.BLINKS:
+				FaceShapes.set_shape(model, other, 1.0 if other == shape else 0.0)
+			for i: int in 6:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("%s/face-%s.png" % [out, shape if shape != "" else "0_neutral"])
 	print("REEL_DONE")
 	get_tree().quit(0)
 

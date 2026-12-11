@@ -111,3 +111,15 @@ func test_coat_springs_and_sockets() -> void:
 	var without: float = await _tail_swing(false)
 	print("INFO meshy swing: springs %.3f rad, anim only %.3f rad" % [with_s, without])
 	check(absf(with_s - without) > 0.03, "coat tail swings: %.3f vs %.3f rad" % [with_s, without])
+
+
+func test_face_shapes() -> void:
+	var root: Node3D = ClaraMeshy.spawn(false, true, false)
+	tree.root.add_child(root)
+	await tree.process_frame
+	var names: PackedStringArray = FaceShapes.shape_names(root)
+	for shape: String in FaceShapes.VISEMES + FaceShapes.EXPRESSIONS + FaceShapes.BLINKS:
+		check(shape in names, "face shape " + shape)
+	check(FaceShapes.set_viseme(root, "aa", 1.0), "viseme can be set")
+	root.queue_free()
+	await tree.process_frame

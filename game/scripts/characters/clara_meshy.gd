@@ -1,8 +1,8 @@
 class_name ClaraMeshy
 extends RefCounted
 ## The Meshy-built Clara (res://assets/characters/clara_meshy.glb, made by tools/chars/meshy_cleanup.py)
-## with the same clip names, AnimationTree states, coat springs and sockets as the procedural Clara.
-## Not yet used by the game: it has no face shapes.
+## with the same clip names, AnimationTree states, coat springs, sockets and face shapes (FaceShapes) as the procedural Clara.
+## Not yet used by the game.
 
 const MODEL: String = "res://assets/characters/clara_meshy.glb"
 const RECIPE: String = "res://data/characters/clara_vane.json"
