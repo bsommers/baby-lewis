@@ -1,0 +1,81 @@
+{
+  "schema": "mystery/v1",
+  "id": "case02_chocolate_factory",
+  "title": "Explosion in the Chocolate Factory",
+  "notes": "Case 2. Truth: Augustus Crale, a director of the Metropolitan Conduit Company (the company Slade worked for in Case 1), dosed the milk at Penhallow's Cocoa Works with croton oil. The Works had just launched a new solid milk chocolate, ordered for the Refreshment Rooms of the House of Commons. The Honourable Members were purged within the hour, so the House could not divide on the Metropolis Water and Sewers Bill (a one-vote margin). Crale means the sickness to be read as cholera, and the Bill adjourned for 'the bad air of Westminster'. Tonight he has wedged the boiling-house safety valve so the evidence (the milk vats) goes up at the dawn firing. Every gating fact has two clue routes; see test_casebook_case02.gd. The fiction is the crime; the real 1854 dead stay backdrop (docs/STORY.md rule). Anachronism by design: solid milk chocolate is a 1870s invention, here the Works' fictional first.",
+  "start": "palace_yard",
+  "composure": { "start": 5 },
+  "locations": {
+    "palace_yard": { "name": "Palace Yard, Westminster", "start": true, "scene": "westminster" },
+    "works_gate": { "name": "Penhallow's Cocoa Works: the gate and dairy yard", "scene": "factory" },
+    "boiling_house": { "name": "The boiling house", "scene": "factory" },
+    "boiler_house": { "name": "The boiler house", "scene": "factory" }
+  },
+  "npcs": {
+    "steward": { "name": "Mr Wick, Refreshment Room steward", "location": "palace_yard", "dialog": "steward_interview", "notes": "Frantic, loyal to the House, has served the pastilles for thirty years and is sure it is the bad air." },
+    "dairyman": { "name": "Tom Garrick, milk carter", "location": "works_gate", "dialog": "garrick_interview", "notes": "Cheerful, knows every cow by name, sealed his churns himself." },
+    "penhallow": { "name": "Hannah Penhallow", "location": "works_gate", "dialog": "penhallow_interview", "notes": "Quaker, runs the Works since her father's stroke, will not lie, will not shout." },
+    "crale": { "name": "Mr Crale", "location": "boiler_house", "dialog": "crale_confrontation", "notes": "Accusation scene; Inspector Hale arrives. Crale runs for the stokehole and the valve." }
+  },
+  "items": {
+    "pastille_tin": { "name": "A tin of the House's pastilles", "initial": 0, "notes": "Picked up in Palace Yard. Presenting it opens Miss Penhallow." }
+  },
+  "spots": {
+    "sick_list": { "name": "The division sick-list", "location": "palace_yard", "clues": ["members_same_hour", "bill_division"], "prompt": "Read the sick-list pinned at the door" },
+    "surgeon_note": { "name": "The House surgeon's note", "location": "palace_yard", "clues": ["no_rice_water"], "prompt": "Read the surgeon's note" },
+    "refreshment_table": { "name": "The Refreshment Room table", "location": "palace_yard", "clues": ["only_milk_chocolate", "croton_taste"], "prompt": "Examine the half-eaten tray" },
+    "dropped_tin": { "name": "A dropped pastille tin", "location": "palace_yard", "clues": ["penhallow_label"], "prompt": "Pick up the tin", "item": "pastille_tin" },
+    "cart_seals": { "name": "The milk-cart seals", "location": "works_gate", "clues": ["seals_intact"], "prompt": "Examine the churn seals" },
+    "gate_book": { "name": "The gate book", "location": "works_gate", "clues": ["night_stranger"], "prompt": "Read the gate book" },
+    "milk_vat": { "name": "The milk vat", "location": "boiling_house", "clues": ["brown_bottle"], "prompt": "Look in the vat shadow" },
+    "foreman_desk": { "name": "The foreman's desk", "location": "boiling_house", "clues": ["conduit_shares"], "prompt": "Search the desk" },
+    "pressure_gauge": { "name": "The pressure gauge", "location": "boiler_house", "clues": ["wedged_valve"], "prompt": "Check the gauge" },
+    "stoker_board": { "name": "The stoker's board", "location": "boiler_house", "clues": ["chemist_receipt"], "prompt": "Read what is pinned up" }
+  },
+  "clues": {
+    "members_same_hour": { "name": "Every sick Member ate at four", "text": "Forty-one Members, all taken within the hour after the four o'clock tray. The Lords' side, who skipped it, are well.", "tag": "when", "source": ["spot:sick_list", "dialog:steward_interview"] },
+    "bill_division": { "name": "The Water and Sewers Bill divides tomorrow", "text": "The order paper: the Metropolis Water and Sewers Bill, to divide at nine. One vote in it either way. Half the House is on its back.", "tag": "why", "source": ["spot:sick_list", "dialog:steward_interview"] },
+    "no_rice_water": { "name": "No cramps, no rice-water", "text": "The House surgeon: violent purging, but no cramps, no rice-water, no cold blue skin. 'Whatever this is, it is not the Asiatic cholera.'", "tag": "what", "source": "spot:surgeon_note" },
+    "only_milk_chocolate": { "name": "Only the milk chocolate", "text": "The old plain chocolate was served at the same table and eaten by the Lords' clerks. Nobody who took only that is ill. The new milk pastilles are the difference.", "tag": "how", "source": ["spot:refreshment_table", "dialog:steward_interview"] },
+    "croton_taste": { "name": "A bitter, oily thread under the sweet", "text": "Under the sugar, a hot, acrid oil that catches the back of the throat. Clara knows it from the apothecary's counter: croton.", "tag": "how", "source": "spot:refreshment_table" },
+    "penhallow_label": { "name": "Penhallow's Cocoa Works, Bermondsey", "text": "The tin is stamped PENHALLOW & DAUGHTER, BERMONDSEY, BY APPOINTMENT TO THE REFRESHMENT ROOMS, with the day's batch scratched on the lid.", "tag": "where", "source": ["spot:dropped_tin", "dialog:steward_interview"] },
+    "seals_intact": { "name": "The churn seals were unbroken", "text": "Garrick's lead seals on the milk churns were whole when they reached the Works. Nobody touched the milk on the road.", "tag": "how", "source": ["spot:cart_seals", "dialog:garrick_interview"] },
+    "night_stranger": { "name": "A man in the Works after dark", "text": "The gate book has one name in a good hand: 'A. Smith, inspector of weights', in at ten, out at midnight, two nights before the batch. The Works has no inspector of weights.", "tag": "who", "source": ["spot:gate_book", "dialog:penhallow_interview"] },
+    "brown_bottle": { "name": "An empty brown apothecary bottle", "text": "Behind the milk vat, a stoppered glass bottle, empty, with a chemist's label half scraped off. It smells of the same hot oil.", "tag": "how", "source": "spot:milk_vat" },
+    "conduit_shares": { "name": "A director of the Conduit Company", "text": "A letter in the foreman's drawer, signed A. Crale, director, Metropolitan Conduit Company: 'Our friend Mr Smith will call.' The Bill would force the Company to lay clean pipes at its own cost.", "tag": "why", "source": ["spot:foreman_desk", "dialog:penhallow_interview"] },
+    "chemist_receipt": { "name": "A receipt for croton oil", "text": "Pinned in the stoker's hut: a chemist's receipt for six ounces of croton oil, made out to A. Crale, Esq.", "tag": "who", "source": ["spot:stoker_board", "dialog:garrick_interview"] },
+    "wedged_valve": { "name": "The safety valve is wedged shut", "text": "An iron wedge in the safety valve, fresh file marks, and a fire laid for the dawn firing. When the boiler heats, the boiling house goes up with the evidence in it.", "tag": "how", "source": "spot:pressure_gauge" }
+  },
+  "facts": {
+    "not_plague": { "name": "The Members were purged, not infected" },
+    "works_known": { "name": "The chocolate came from Penhallow's Works" },
+    "tainted_in_works": { "name": "The milk was dosed inside the Works" },
+    "motive": { "name": "The Bill was the target" }
+  },
+  "deductions": [
+    { "id": "d_not_plague_surgeon", "name": "Not cholera (the surgeon)", "text": "A violent purge with no cramps and no rice-water, all within an hour of one tray.", "requires": ["clue:no_rice_water", "clue:members_same_hour"], "yields": "fact:not_plague" },
+    { "id": "d_not_plague_oil", "name": "Not cholera (the oil)", "text": "Cholera does not take a man in an hour, and does not hide in a sweet. This was in the tray, and it is croton.", "requires": ["clue:croton_taste", "clue:only_milk_chocolate"], "yields": "fact:not_plague" },
+    { "id": "d_works_label", "name": "Where the tin came from", "text": "Same hour, same tray, and the lid says Penhallow's Works.", "requires": ["clue:members_same_hour", "clue:penhallow_label"], "yields": "fact:works_known" },
+    { "id": "d_works_milk", "name": "The new milk chocolate", "text": "Only the milk chocolate sickened them, and the milk chocolate is Penhallow's.", "requires": ["clue:only_milk_chocolate", "clue:penhallow_label"], "yields": "fact:works_known" },
+    { "id": "d_inside_seals", "name": "Dosed inside the gates", "text": "Garrick's seals were whole and only the milk chocolate was foul, so the milk was dosed after it came in.", "requires": ["clue:seals_intact", "clue:only_milk_chocolate"], "yields": "fact:tainted_in_works" },
+    { "id": "d_inside_stranger", "name": "The inspector who does not exist", "text": "A false name in the gate book two nights before the batch, and a taste that is croton.", "requires": ["clue:night_stranger", "clue:croton_taste"], "yields": "fact:tainted_in_works" },
+    { "id": "d_motive_bill", "name": "Motive: the division", "text": "A one-vote Bill, a House on its back, and the milk dosed on purpose.", "requires": ["clue:bill_division", "clue:conduit_shares", "fact:tainted_in_works"], "yields": "fact:motive" },
+    { "id": "d_motive_receipt", "name": "Motive: Crale's purchase", "text": "Crale's receipt for croton, his Company's stake in the Bill, and the false inspector.", "requires": ["clue:chemist_receipt", "clue:conduit_shares"], "yields": "fact:motive" }
+  ],
+  "accusations": [
+    { "id": "accuse_crale", "suspect": "crale", "text": "Crale dosed the milk to empty the House and bury the Bill, and rigged the boiler to bury the proof.", "requires": ["fact:not_plague", "fact:motive"], "correct": true },
+    { "id": "accuse_penhallow", "suspect": "penhallow", "text": "Miss Penhallow poisoned her own chocolate.", "requires": ["fact:works_known", "clue:penhallow_label"], "correct": false },
+    { "id": "accuse_garrick", "suspect": "dairyman", "text": "The milk carter watered the milk.", "requires": ["fact:works_known", "clue:seals_intact"], "correct": false }
+  ],
+  "gates": {
+    "locations": {
+      "works_gate": ["fact:works_known"],
+      "boiling_house": ["fact:tainted_in_works"],
+      "boiler_house": ["fact:tainted_in_works"]
+    },
+    "npcs": {
+      "penhallow": ["item:pastille_tin"],
+      "crale": ["fact:motive"]
+    }
+  }
+}
