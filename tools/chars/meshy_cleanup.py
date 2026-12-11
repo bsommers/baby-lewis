@@ -3,10 +3,11 @@
 usage: blender -b --factory-startup -P tools/chars/meshy_cleanup.py -- <rigged.glb> <out.glb>
 
 Shortens the pointed ear tips, paints out texture flecks, patches a hole
-in the hair, adds the Root bone the humanoid retarget needs,
+in the hair, adds the Root bone the humanoid retarget needs and coat spring chains,
 drops Meshy's clip (the game's shared clips replace it) and downsizes textures to 2K.
 Positions are in metres, Blender axes (+Z up, face towards -Y); they are specific to this one mesh.
 """
+import colorsys
 import sys
 
 import bmesh
@@ -23,6 +24,9 @@ EAR_Y0, EAR_Y_KEEP = -0.008, 0.40
 # Hole in the back of the hair that shows the inside of the face: patched just inside the hair surface.
 GAP_X, GAP_Y, GAP_Z = (-0.080, -0.036), 0.036, (1.503, 1.550)
 GAP_DONOR = (-0.050, 1.538)  # (x, z) on the back view whose texture the patch borrows
+# Coat spring chains, named as in data/characters/garments/redingote_clara.json. Joint heights in metres.
+COAT_JOINTS = (0.90, 0.74, 0.59, 0.45)
+COAT_TOP, COAT_SHARE = 0.92, 0.75  # weighting starts here; largest part of a vertex given to the chains
 # (name, screen point on a head render, view, radius m, strength)
 FLECKS = [
     ("hairline", (0.026, 1.628), "front", 0.011, 1.0),
@@ -141,6 +145,90 @@ def plug_hair_gap(obj):
     mesh.update()
 
 
+def coat_positions(obj, base):
+    """Positions of coat vertices below the waist, picked by texture colour (teal cloth, mustard lining),
+    plus the trim they surround. Keyed by rounded position so UV-seam duplicates stay together."""
+    mesh, size = obj.data, base.shape[0]
+    uv = mesh.uv_layers.active.data
+    key = [tuple(np.round(np.array(obj.matrix_world @ v.co), 4)) for v in mesh.vertices]
+    colours = {}
+    for loop in mesh.loops:
+        u, v = uv[loop.index].uv
+        colours.setdefault(key[loop.vertex_index], []).append(base[int(v * size) % size, int(u * size) % size, :3])
+    cloth, other = set(), set()
+    for k, c in colours.items():
+        if k[2] >= COAT_TOP or k[2] < COAT_JOINTS[-1] - 0.05:
+            continue
+        h, s, v = colorsys.rgb_to_hsv(*np.median(c, 0))
+        if (0.42 < h < 0.60 and s > 0.3) or (0.08 < h < 0.16 and s > 0.5 and v > 0.2):
+            cloth.add(k)
+        else:
+            other.add(k)
+    near = {}
+    for e in mesh.edges:
+        a, b = key[e.vertices[0]], key[e.vertices[1]]
+        near.setdefault(a, set()).add(b)
+        near.setdefault(b, set()).add(a)
+    # trim, braid and shaded folds: anything mostly surrounded by coat moves with it
+    for _ in range(4):
+        grown = {k for k in other if len(near.get(k, set()) & cloth) * 2 >= len(near.get(k, ()))}
+        cloth |= grown
+        other -= grown
+    return key, cloth
+
+
+def smooth(t):
+    t = min(max(t, 0.0), 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def add_coat_chains(arm, obj, base):
+    key, coat = coat_positions(obj, base)
+    pts = np.array(sorted(coat))
+    axis = arm.data.bones["Hips"].head_local
+    quads = {"fl": (1, -1), "fr": (-1, -1), "bl": (1, 1), "br": (-1, 1)}  # sign of x, y from the hip axis
+    joints = {}
+    for name, (sx, sy) in quads.items():
+        quad = pts[((pts[:, 0] - axis.x) * sx > 0) & ((pts[:, 1] - axis.y) * sy > 0)]
+        joints[name] = []
+        for z in COAT_JOINTS:
+            band = quad[np.argsort(np.abs(quad[:, 2] - z))[:40]]
+            joints[name].append(mathutils.Vector((float(np.median(band[:, 0])), float(np.median(band[:, 1])), z)))
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    for name, p in joints.items():
+        parent = arm.data.edit_bones["Hips"]
+        for i in range(3):
+            bone = arm.data.edit_bones.new(f"coat_tail_{name}_{i + 1:02d}")
+            bone.head, bone.tail, bone.parent = p[i], p[i + 1], parent
+            parent = bone
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    groups = {f"{n}_{i}": obj.vertex_groups.new(name=f"coat_tail_{n}_{i + 1:02d}") for n in quads for i in range(3)}
+    mids = [(COAT_JOINTS[i] + COAT_JOINTS[i + 1]) / 2 for i in range(3)]
+    weighted = 0
+    for v in obj.data.vertices:
+        k = key[v.index]
+        if k not in coat:
+            continue
+        x, y, z = k
+        share = COAT_SHARE * smooth((COAT_TOP - z) / (COAT_TOP - mids[1]))
+        if share <= 0.0:
+            continue
+        for g in v.groups:
+            g.weight *= 1.0 - share
+        left, front = smooth((x - axis.x + 0.12) / 0.24), smooth((axis.y - y + 0.10) / 0.20)
+        around = {"fl": left * front, "fr": (1 - left) * front, "bl": left * (1 - front), "br": (1 - left) * (1 - front)}
+        down = np.interp(z, mids[::-1], [2.0, 1.0, 0.0])  # fractional chain bone index at this height
+        for name, a in around.items():
+            for i in range(3):
+                w = share * a * max(0.0, 1.0 - abs(down - i))
+                if w > 0.01:
+                    groups[f"{name}_{i}"].add([v.index], w, "REPLACE")
+        weighted += 1
+    print(f"COAT vertices={weighted}")
+
+
 def add_root_bone(arm):
     bpy.context.view_layer.objects.active = arm
     bpy.ops.object.mode_set(mode="EDIT")
@@ -192,6 +280,7 @@ def main():
             image.pack()
 
     add_root_bone(arm)
+    add_coat_chains(arm, body, base)
     body.name = body.data.name = "ClaraBody"
     bpy.ops.export_scene.gltf(filepath=dst, export_format="GLB", export_animations=False, export_yup=True)
 

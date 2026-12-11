@@ -1,6 +1,6 @@
 extends "res://scripts/characters/clara_reel.gd"
 ## Review render of the Meshy Clara playing the shared game clips under the Clara reel lighting setups.
-## User args (after --): --out=<dir> --size=WxH --setups=lamp,fog,interior
+## User args (after --): --out=<dir> --springs=0|1 --size=WxH --setups=lamp,fog,interior
 
 ## name, game clip ("" = rest pose), time, camera
 const SHOTS: Array = [
@@ -17,7 +17,7 @@ func _run() -> void:
 	get_window().size = Vector2i(int(size[0]), int(size[1]))
 	get_viewport().use_debanding = true
 	_build_stage()
-	var model: Node3D = ClaraMeshy.spawn(false)
+	var model: Node3D = ClaraMeshy.spawn(false, false, String(_args.get("springs", "1")) != "0")
 	if model == null:
 		_fail("cannot spawn " + ClaraMeshy.MODEL)
 		return
@@ -33,7 +33,11 @@ func _run() -> void:
 			player.seek(shot[2], true)
 			player.pause()
 			_cam_for(shot[3], Vector3.ZERO)
-			for i: int in 8:
+			# posing is a jump cut: restart the springs from the new pose and let them settle
+			for sim: Node in skel.find_children("*", "SpringBoneSimulator3D", false, false):
+				await get_tree().process_frame
+				(sim as SpringBoneSimulator3D).reset()
+			for i: int in 90:
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			var path: String = "%s/meshy-%s-%s.png" % [out, setup, shot[0]]

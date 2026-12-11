@@ -56,3 +56,58 @@ func test_game_clips_drive_the_rig() -> void:
 		check(absf(y - 0.033) < FEET_TOL, "%s on the floor in Idle: %.3f" % [foot, y])
 	root.queue_free()
 	await tree.process_frame
+
+
+## Largest rotation of a coat tail tip away from its Idle pose while walking forward.
+func _tail_swing(springs: bool) -> float:
+	var root: Node3D = ClaraMeshy.spawn(false, true, springs)
+	tree.root.add_child(root)
+	await tree.process_frame
+	var sk: Skeleton3D = CharacterLoader.find_skeleton(root)
+	var bone: int = sk.find_bone("coat_tail_bl_03")
+	var last: Array = [Quaternion()]
+	var sim: SpringBoneSimulator3D = sk.get_node_or_null("TailSprings") as SpringBoneSimulator3D
+	if sim != null:
+		sim.modification_processed.connect(func() -> void: last[0] = sk.get_bone_global_pose(bone).basis.get_rotation_quaternion())
+	var ap: AnimationPlayer = root.get_node("AnimationPlayer") as AnimationPlayer
+	ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	var ref: Quaternion = Quaternion()
+	var worst: float = 0.0
+	ap.play("Idle")
+	for i: int in 190:
+		if i == 40:
+			ref = last[0]
+			ap.play("Walk")
+		if i >= 40:
+			root.position.z += 1.4 / 60.0
+		ap.advance(1.0 / 60.0)
+		sk.advance(1.0 / 60.0)
+		await tree.process_frame
+		if sim == null:
+			last[0] = sk.get_bone_global_pose(bone).basis.get_rotation_quaternion()
+		if i >= 40:
+			worst = maxf(worst, (last[0] as Quaternion).angle_to(ref))
+	root.queue_free()
+	await tree.process_frame
+	return worst
+
+
+func test_coat_springs_and_sockets() -> void:
+	var root: Node3D = ClaraMeshy.spawn(false, true)
+	tree.root.add_child(root)
+	await tree.process_frame
+	var sk: Skeleton3D = CharacterLoader.find_skeleton(root)
+	var sim: SpringBoneSimulator3D = sk.get_node_or_null("TailSprings") as SpringBoneSimulator3D
+	check(sim != null and sim.setting_count == 4, "four coat spring chains")
+	for socket: String in ["hand_r", "hand_l", "head_top", "back", "hip"]:
+		check(root.find_child(socket, true, false) is Marker3D, "socket " + socket)
+	var head: Marker3D = root.find_child("head_top", true, false) as Marker3D
+	sk.advance(0.0)
+	await tree.process_frame
+	check(head != null and head.global_position.y > 1.45, "head socket is at the head: %s" % (head.global_position if head != null else Vector3.ZERO))
+	root.queue_free()
+	await tree.process_frame
+	var with_s: float = await _tail_swing(true)
+	var without: float = await _tail_swing(false)
+	print("INFO meshy swing: springs %.3f rad, anim only %.3f rad" % [with_s, without])
+	check(absf(with_s - without) > 0.03, "coat tail swings: %.3f vs %.3f rad" % [with_s, without])

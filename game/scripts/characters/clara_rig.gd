@@ -144,6 +144,9 @@ static func add_sockets(skel: Skeleton3D, recipe: Dictionary) -> Dictionary:
 		var att: BoneAttachment3D = BoneAttachment3D.new()
 		att.name = "Attach_" + nm
 		holder.add_child(att)
+		# the parent is the holder, not the skeleton, so the attachment must be pointed at it
+		att.use_external_skeleton = true
+		att.external_skeleton = NodePath("../..")
 		att.bone_name = skeleton_bone(skel, String(d["bone"]))
 		var m: Marker3D = Marker3D.new()
 		m.name = nm

@@ -367,3 +367,13 @@ func test_materials_and_textures() -> void:
 	var hair: Texture2D = load("res://assets/characters/clara/clara_hair_albedo.png") as Texture2D
 	check(body.get_width() == 2048 and head.get_width() == 2048 and hair.get_width() == 1024, "texture sizes 2K body, 2K head, 1K hair")
 	await _free(c)
+
+
+func test_sockets_follow_their_bones() -> void:
+	var c: Clara = _spawn(false)
+	await tree.process_frame
+	c.skeleton.advance(0.0)
+	await tree.process_frame
+	var head: Marker3D = c.sockets.get("head_top") as Marker3D
+	check(head != null and head.global_position.y > 1.45, "head socket is at the head: %s" % (head.global_position if head != null else Vector3.ZERO))
+	await _free(c)
