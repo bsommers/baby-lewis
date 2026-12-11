@@ -194,6 +194,7 @@ static func build_tree(ap: AnimationPlayer, model: Node) -> AnimationTree:
 		if sm.has_node(st):
 			names.append(st)
 	var start: AnimationNodeStateMachineTransition = AnimationNodeStateMachineTransition.new()
+	start.advance_mode = AnimationNodeStateMachineTransition.ADVANCE_MODE_AUTO  # else nothing plays until travel()
 	sm.add_transition("Start", "locomotion", start)
 	for st: String in names:
 		if st == "locomotion":

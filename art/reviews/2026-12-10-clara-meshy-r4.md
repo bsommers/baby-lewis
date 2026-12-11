@@ -1,0 +1,19 @@
+# Clara, Meshy model in the game (round 4, 0 credits)
+
+Sheets in `clara-meshy-r4/`: `clips.png` (shared clips, springs settled), `faces.png`, `in-game.png` (`main.tscn`: idle, side run, sprint, forward).
+
+**Verdict: in the game as the player.** Still short of the concept art.
+
+Done: coat spring chains and sockets; 25 face shapes with a split mouth; wired into `player.tscn` (locomotion blend by speed, roll retimed to the dodge).
+
+Fixed on the way, both also affecting the procedural Clara: sockets never bound to their bones; the AnimationTree never left `Start`, so nothing played until `travel()` was called.
+
+Corrects r2 and r3: they called the procedural Clara the in-game character. The playable scene only had a placeholder capsule.
+
+Open:
+1. No jump or fall clips; she keeps the locomotion pose in the air.
+2. Mouth interior is flat dark with no teeth; expressions are subtle at gameplay distance.
+3. No finger bones.
+4. Small triangular holes in the top of the hair show in close-up.
+5. Hem edges jagged, braid trim flat, ponytail instead of the concept's bun.
+6. Nothing drives blinking or speech yet.

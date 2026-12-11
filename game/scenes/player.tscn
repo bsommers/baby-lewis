@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/locomotion/player_controller.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/characters/clara_player_visual.gd" id="2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 radius = 0.4
@@ -29,3 +30,7 @@ mesh = SubResource("CapsuleMesh_1")
 [node name="Nose" type="MeshInstance3D" parent="Model"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.45)
 mesh = SubResource("BoxMesh_nose")
+
+[node name="Clara" type="Node3D" parent="Model"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+script = ExtResource("2")
