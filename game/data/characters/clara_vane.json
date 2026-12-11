@@ -148,7 +148,10 @@
       "Crouch_Idle",
       "Crouch_Fwd",
       "Idle_Talking",
-      "Interact"
+      "Interact",
+      "Jump_Start",
+      "Jump_Loop",
+      "Jump_Land"
     ]
   }
 }

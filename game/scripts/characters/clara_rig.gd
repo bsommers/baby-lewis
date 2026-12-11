@@ -7,6 +7,10 @@ const GARMENT_DIR: String = "res://data/characters/garments/"
 const SOCKET_ROOT: String = "Sockets"
 ## UAL clip name (after Godot's *_Loop strip) -> our name
 const CLIP_RENAME: Dictionary = {"Sprint": "Sprint", "Jog_Fwd": "Jog", "Crouch_Fwd": "Crouch_Walk", "Idle_Talking": "Talk"}
+## [from, to] seconds kept of one-shot clips whose wind-up or settle is too long for the game
+const CLIP_TRIM: Dictionary = {"Jump_Start": [0.12, 0.45], "Jump_Land": [0.08, 0.85]}
+## seconds each jump one-shot is squeezed into (a jump is airborne for about 0.6 s)
+const JUMP_TIMES: Dictionary = {"jump_start": 0.2, "jump_land": 0.45}
 const AXES: PackedStringArray = ["PLUS_X", "MINUS_X", "PLUS_Y", "MINUS_Y", "PLUS_Z", "MINUS_Z"]
 
 
@@ -57,7 +61,35 @@ static func clip_library(clips_glb: String) -> AnimationLibrary:
 			var a: Animation = lib.get_animation(old)
 			lib.remove_animation(old)
 			lib.add_animation(CLIP_RENAME[old], a)
+	for clip: String in CLIP_TRIM:
+		if lib.has_animation(clip):
+			var cut: Animation = trimmed(lib.get_animation(clip), CLIP_TRIM[clip][0], CLIP_TRIM[clip][1])
+			lib.remove_animation(clip)
+			lib.add_animation(clip, cut)
 	return lib
+
+
+## A copy of the bone tracks of `src` between `from` and `to` seconds, resampled at 30 Hz.
+static func trimmed(src: Animation, from: float, to: float) -> Animation:
+	var out: Animation = Animation.new()
+	out.length = to - from
+	var steps: int = ceili(out.length * 30.0)
+	for t: int in src.get_track_count():
+		var kind: Animation.TrackType = src.track_get_type(t)
+		if kind not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+			continue
+		var j: int = out.add_track(kind)
+		out.track_set_path(j, src.track_get_path(t))
+		for i: int in steps + 1:
+			var at: float = minf(from + i / 30.0, to)
+			match kind:
+				Animation.TYPE_POSITION_3D:
+					out.position_track_insert_key(j, at - from, src.position_track_interpolate(t, at))
+				Animation.TYPE_ROTATION_3D:
+					out.rotation_track_insert_key(j, at - from, src.rotation_track_interpolate(t, at))
+				Animation.TYPE_SCALE_3D:
+					out.scale_track_insert_key(j, at - from, src.scale_track_interpolate(t, at))
+	return out
 
 
 static func add_springs(skel: Skeleton3D, recipe: Dictionary) -> Dictionary:
@@ -188,6 +220,15 @@ static func build_tree(ap: AnimationPlayer, model: Node) -> AnimationTree:
 			var a: AnimationNodeAnimation = AnimationNodeAnimation.new()
 			a.animation = singles[st]
 			sm.add_node(st, a)
+	for e: Array in [["jump_start", "Jump_Start"], ["jump", "Jump"], ["jump_land", "Jump_Land"]]:
+		if ap.has_animation(e[1]):
+			var j: AnimationNodeAnimation = AnimationNodeAnimation.new()
+			j.animation = e[1]
+			if JUMP_TIMES.has(e[0]):
+				j.use_custom_timeline = true
+				j.stretch_time_scale = true
+				j.timeline_length = JUMP_TIMES[e[0]]
+			sm.add_node(e[0], j)
 	var xfade: float = 0.15
 	var names: Array = []
 	for st: String in ["locomotion", "crouch"] + singles.keys():
@@ -208,6 +249,19 @@ static func build_tree(ap: AnimationPlayer, model: Node) -> AnimationTree:
 			t2.advance_mode = AnimationNodeStateMachineTransition.ADVANCE_MODE_AUTO
 			t2.switch_mode = AnimationNodeStateMachineTransition.SWITCH_MODE_AT_END
 		sm.add_transition(st, "locomotion", t2)
+	# [from, to, plays out before switching]
+	for e: Array in [["locomotion", "jump_start", false], ["locomotion", "jump", false], ["jump_start", "jump", true],
+			["jump_start", "jump_land", false], ["jump_start", "locomotion", false], ["jump", "jump_land", false],
+			["jump", "locomotion", false], ["jump_land", "locomotion", true], ["jump_land", "jump_start", false],
+			["jump_land", "roll", false]]:
+		if not (sm.has_node(e[0]) and sm.has_node(e[1])):
+			continue
+		var t: AnimationNodeStateMachineTransition = AnimationNodeStateMachineTransition.new()
+		t.xfade_time = 0.08
+		if e[2]:
+			t.advance_mode = AnimationNodeStateMachineTransition.ADVANCE_MODE_AUTO
+			t.switch_mode = AnimationNodeStateMachineTransition.SWITCH_MODE_AT_END
+		sm.add_transition(e[0], e[1], t)
 	tree.tree_root = sm
 	return tree
 

@@ -5,12 +5,16 @@ extends Node3D
 
 const PLACEHOLDERS: PackedStringArray = ["Visual", "Nose"]
 const ROLL_TAIL: float = 0.15  ## s of roll left after the dodge movement stops, to stand up
+const RUNNING: float = 1.0  ## m/s: faster than this on touchdown she runs on instead of crouching
+const AIR: PackedStringArray = ["jump", "fall"]
 
 var clara: Node3D
 
 var _body: Node
 var _playback: AnimationNodeStateMachinePlayback
 var _rolling: bool = false
+var _airborne: bool = false
+var _landing: bool = false
 
 
 func _ready() -> void:
@@ -43,7 +47,21 @@ func _physics_process(_delta: float) -> void:
 		return
 	var tree: AnimationTree = clara.get_node("AnimationTree") as AnimationTree
 	tree.set("parameters/locomotion/blend_position", float(out["speed"]))
-	var rolling: bool = String(out["locomotionState"]) == "dodge"
+	var state: String = String(out["locomotionState"])
+	var running: bool = float(out["speed"]) > RUNNING
+	var airborne: bool = AIR.has(state)
+	if airborne != _airborne:
+		_airborne = airborne
+		if airborne:
+			_playback.travel("jump_start" if state == "jump" else "jump")  # a walk off a ledge has no take-off
+			_landing = false
+		else:
+			_landing = not running
+			_playback.travel("jump_land" if _landing else "locomotion")
+	elif _landing and running:
+		_landing = false
+		_playback.start("locomotion")  # travel() would wait for the landing to finish
+	var rolling: bool = state == "dodge"
 	if rolling != _rolling:
 		_rolling = rolling
 		if rolling:

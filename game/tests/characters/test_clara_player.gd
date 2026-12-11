@@ -50,5 +50,34 @@ func test_player_is_clara() -> void:
 		await tree.physics_frame
 		await tree.process_frame
 	check(playback.get_current_node() == &"locomotion", "back to locomotion: %s" % playback.get_current_node())
+	# a standing jump goes take-off, air, landing, then back
+	player.set("input_override", Vector2.ZERO)
+	await _step(60)
+	player.set("jump_override", true)
+	var seen: Array[StringName] = await _states_for(playback, 110)
+	check(seen == [&"locomotion", &"jump_start", &"jump", &"jump_land", &"locomotion"] or seen == [&"jump_start", &"jump", &"jump_land", &"locomotion"], "standing jump: %s" % [seen])
+	# a running jump runs on from the touchdown without crouching
+	player.set("input_override", Vector2(0, 1))
+	await _step(60)
+	player.set("jump_override", true)
+	seen = await _states_for(playback, 80)
+	check(&"jump" in seen and &"jump_land" not in seen and seen.back() == &"locomotion", "running jump: %s" % [seen])
 	arena.queue_free()
 	await tree.process_frame
+
+
+func _step(frames: int) -> void:
+	for i: int in frames:
+		await tree.physics_frame
+		await tree.process_frame
+
+
+## The distinct tree states passed through over `frames` frames, in order.
+func _states_for(playback: AnimationNodeStateMachinePlayback, frames: int) -> Array[StringName]:
+	var seen: Array[StringName] = []
+	for i: int in frames:
+		await _step(1)
+		var now: StringName = playback.get_current_node()
+		if seen.is_empty() or seen.back() != now:
+			seen.append(now)
+	return seen

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Download the Quaternius Universal Animation Library [Standard] (free, name-your-own-price $0) from itch.io and
-# cut the locomotion clips into game/assets/characters/clips/ual_locomotion.glb. The full zip is NOT stored in git.
+# cut the clips the game uses into game/assets/characters/clips/ual_locomotion.glb. The full zip is NOT stored in git.
 # usage: tools/chars/fetch_ual.sh <workdir>
 set -eu
 W="${1:?workdir}"; ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -18,5 +18,7 @@ curl -sL -o ual.zip "$(python3 -I -c "import sys,json;print(json.loads(sys.argv[
 mkdir -p x && cd x && unzip -qo ../ual.zip && cd ..
 SRC=$(ls -d x/*Standard*/Unreal-Godot/UAL1_Standard.glb)
 . "$ROOT/tools/chars/env.sh"
-blender -b -P "$ROOT/tools/chars/extract_clips.py" -- "$SRC" "$ROOT/game/assets/characters/clips/ual_locomotion.glb" Idle_Loop Walk_Loop Walk_Formal_Loop
+blender -b -P "$ROOT/tools/chars/extract_clips.py" -- "$SRC" "$ROOT/game/assets/characters/clips/ual_locomotion.glb" \
+  Idle_Loop Walk_Loop Walk_Formal_Loop Sprint_Loop Jog_Fwd_Loop Roll Punch_Jab Punch_Cross \
+  Crouch_Idle_Loop Crouch_Fwd_Loop Idle_Talking_Loop Interact Jump_Start Jump_Loop Jump_Land
 sha256sum ual.zip
