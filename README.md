@@ -4,7 +4,7 @@
 
 A third-person action mystery set in London, 1854 (working repo name `baby-lewis`). You play **Clara Vane**, a print-shop compositor who sells crime columns under a man's name and has to solve the cases first. Fog, gas lamps, wet setts, the Broad Street pump and the Thames riverfront; investigation and deduction first, a brawl or a chase to test the answer. Godot 4.7, scaffolded with game-factory. Every character, name and plot is original.
 
-**Status (early):** Clara is built as a procedural, rigged, animated 3D character; Case 1, "The Water Is Clean", exists as validated data with one of four dialogues written; 10 mood frames are scored (mean 74); props, districts and audio files are planned. Details: [creative brief, section 7](docs/CREATIVE-BRIEF.md#7-what-is-built-and-what-is-planned).
+**Status (early):** Clara is built as a procedural, rigged, animated 3D character; Case 1, "The Water Is Clean", exists as validated data with one of four dialogues written; 10 mood frames are scored (mean 74); a first Broad Street block is playable; hero props, the riverfront and audio files are planned. Details: [creative brief, section 7](docs/CREATIVE-BRIEF.md#7-what-is-built-and-what-is-planned).
 
 <p align="center">
 <img src="art/reviews/shots/moods/01_soho_pump_wide.png" alt="Mood frame: Broad Street pump at night after rain" width="49%">

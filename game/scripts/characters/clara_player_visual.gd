@@ -7,6 +7,7 @@ const PLACEHOLDERS: PackedStringArray = ["Visual", "Nose"]
 const ROLL_TAIL: float = 0.15  ## s of roll left after the dodge movement stops, to stand up
 const RUNNING: float = 1.0  ## m/s: faster than this on touchdown she runs on instead of crouching
 const AIR: PackedStringArray = ["jump", "fall"]
+const FILL_LAYER: int = 1 << 10  ## render layer only Clara is on, for her own fill light
 
 var clara: Node3D
 
@@ -26,6 +27,7 @@ func _ready() -> void:
 		push_error("clara_player_visual: cannot spawn Clara; keeping the placeholder")
 		return
 	add_child(clara)
+	_add_fill()
 	var tree: AnimationTree = clara.get_node("AnimationTree") as AnimationTree
 	_playback = tree.get("parameters/playback") as AnimationNodeStateMachinePlayback
 	# the clip is far longer than a dodge: retime it so the roll ends with the movement
@@ -37,6 +39,21 @@ func _ready() -> void:
 		var p: Node3D = get_parent().get_node_or_null(n) as Node3D
 		if p != null:
 			p.visible = false
+
+
+## Cool rim from above and behind her shoulder (the model faces +Z here), seen by no other mesh.
+func _add_fill() -> void:
+	for n: Node in clara.find_children("*", "VisualInstance3D", true, false):
+		(n as VisualInstance3D).layers |= FILL_LAYER
+	for spec: Array in [[Vector3(0.9, 2.3, -0.9), Color("#8FB4D8"), 1.4], [Vector3(-1.0, 1.7, -1.4), Color("#FFD2A0"), 0.5]]:
+		var fill: OmniLight3D = OmniLight3D.new()
+		fill.position = spec[0]
+		fill.light_color = spec[1]
+		fill.light_energy = spec[2]
+		fill.omni_range = 3.5
+		fill.light_cull_mask = FILL_LAYER
+		fill.light_volumetric_fog_energy = 0.0
+		add_child(fill)
 
 
 func _physics_process(_delta: float) -> void:

@@ -148,7 +148,7 @@ All files carry `"schema": "<name>/v1"`; ids are `snake_case`; cross-file refere
 | `dialog/v1` | `game/data/dialog/*.dialog.json` | speakers, nodes (line or choice), barks; `press`, `present`, `reveals`, `if`, `effects`, `shot`, `anim`, `notes` |
 | `character/v1` | `game/data/characters/*.json` | procedural recipe (see section 4) |
 | `look/v1` | `game/data/look/*.json` | environment, fog, glow, tonemap, grade LUT |
-| `district/v1` | `game/data/districts/*.json` | planned: lots, lamps, fog volumes, props, clue spots |
+| `district/v1` | `game/data/districts/*.json` | street plan (facade segments, courts, lamps, pump, notices, clutter, fog banks), built by `game/scripts/level/district_builder.gd`; clue spots not yet |
 | `props/v1` | `game/assets/props/catalog.json` | 65 planned props with class, budget, method, status |
 | `audio/v1` | `game/data/audio/cues.json` | 10 music cues: mood, tempo, mode, duration, loop, stems |
 | `assets-library/v1` | `assets/library/manifest.json` | the tracking index (section 9) |

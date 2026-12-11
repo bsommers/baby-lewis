@@ -1,0 +1,80 @@
+{
+  "schema": "district/v1",
+  "id": "soho_broad_street",
+  "notes": "One block of Broad Street, 1854 (art/bible/districts/soho.md). The street runs along -Z. Facade lists are ordered from z_start toward -Z. Widths in metres; setback pushes a facade back from the building line.",
+  "seed": 1854,
+  "z_start": 14.0,
+  "z_end": -50.0,
+  "road_half_width": 3.5,
+  "building_line": 5.2,
+  "kerb": 0.1,
+  "spawn": [0.0, 0.0, 6.0],
+  "lamp": { "energy": 3.2, "range": 12.0 },
+  "moon_energy": 0.22,
+  "ambient_energy": 1.5,
+  "exposure": 1.35,
+  "left": [
+    { "width": 7.0, "storeys": 3, "setback": 0.0, "roof": "pitched", "trade": "house" },
+    { "width": 6.5, "storeys": 4, "setback": 0.25, "roof": "parapet", "trade": "shop", "sign": "TALLOW CHANDLER", "paint": "#3E5A46" },
+    { "width": 7.5, "storeys": 3, "setback": 0.0, "roof": "gable", "trade": "shop", "sign": "J. HARBEN  PRINTER & STATIONER", "paint": "#2C3446" },
+    { "width": 2.2, "gap": "court", "depth": 11.0 },
+    { "width": 8.0, "storeys": 4, "setback": 0.1, "roof": "parapet", "trade": "pub", "sign": "THE NEWCASTLE ARMS", "paint": "#5A2A2E" },
+    { "width": 6.0, "storeys": 3, "setback": 0.5, "roof": "pitched", "trade": "shut", "sign": "BAKER", "paint": "#4A4438" },
+    { "width": 7.0, "storeys": 4, "setback": 0.2, "roof": "pitched", "trade": "house" },
+    { "width": 8.0, "storeys": 3, "setback": 0.7, "roof": "parapet", "trade": "shop", "sign": "TAILOR & OUTFITTER", "paint": "#B8903A" },
+    { "width": 11.8, "storeys": 4, "setback": 0.4, "roof": "pitched", "trade": "house" }
+  ],
+  "right": [
+    { "width": 8.0, "storeys": 4, "setback": 0.0, "roof": "parapet", "trade": "house" },
+    { "width": 6.0, "storeys": 3, "setback": 0.4, "roof": "pitched", "trade": "shop", "sign": "GROCER", "paint": "#3E5A46" },
+    { "width": 7.0, "storeys": 3, "setback": 0.15, "roof": "gable", "trade": "house" },
+    { "width": 10.0, "storeys": 3, "setback": 0.0, "roof": "parapet", "trade": "brewery", "sign": "LION BREWERY", "paint": "#3A2620" },
+    { "width": 6.0, "storeys": 4, "setback": 0.3, "roof": "pitched", "trade": "shut", "sign": "SADDLER", "paint": "#4A4438" },
+    { "width": 4.0, "gap": "street", "depth": 14.0 },
+    { "width": 7.0, "storeys": 4, "setback": 0.0, "roof": "parapet", "trade": "shop", "sign": "APOTHECARY", "paint": "#2C3446" },
+    { "width": 8.0, "storeys": 3, "setback": 0.5, "roof": "pitched", "trade": "house" },
+    { "width": 8.0, "storeys": 4, "setback": 0.2, "roof": "gable", "trade": "house" }
+  ],
+  "pump": { "pos": [3.9, 0.1, -24.4], "yaw": -90.0 },
+  "lamps": [
+    { "pos": [-4.1, 0.1, 9.0] },
+    { "pos": [4.1, 0.1, -3.5] },
+    { "pos": [-4.1, 0.1, -9.5], "lit": false },
+    { "pos": [4.5, 0.1, -26.2] },
+    { "pos": [-4.1, 0.1, -31.0] },
+    { "pos": [4.1, 0.1, -44.0] }
+  ],
+  "notices": [
+    { "side": "right", "z": -0.6, "text": "CHOLERA\nVestry of St James\nBoil all water\nSend early for the surgeon" },
+    { "side": "left", "z": 7.9, "text": "TO LET\nTwo rooms\nApply within" },
+    { "side": "right", "z": -15.1, "text": "NOTICE\nBeware of\nbad airs" },
+    { "side": "left", "z": -19.5, "text": "CHOLERA\nDay of humiliation\nand prayer" },
+    { "side": "right", "z": -35.0, "text": "PARISH NOTICE\nRemoval of the sick" },
+    { "side": "left", "z": -39.2, "text": "MISSING\nA brindled dog" }
+  ],
+  "clutter": [
+    { "kind": "barrel", "pos": [-4.7, 0.1, 3.0] },
+    { "kind": "barrel", "pos": [-4.6, 0.1, 2.1] },
+    { "kind": "crate", "pos": [4.8, 0.1, 0.6], "yaw": 14.0 },
+    { "kind": "crate", "pos": [4.9, 0.1, -0.4], "yaw": -8.0 },
+    { "kind": "sack", "pos": [-4.7, 0.1, -6.8] },
+    { "kind": "barrel", "pos": [-4.6, 0.1, -17.5] },
+    { "kind": "barrel", "pos": [-4.8, 0.1, -18.4] },
+    { "kind": "barrel", "pos": [4.7, 0.1, -11.0] },
+    { "kind": "crate", "pos": [-4.8, 0.1, -28.5], "yaw": 25.0 },
+    { "kind": "sack", "pos": [4.8, 0.1, -27.0] },
+    { "kind": "bucket", "pos": [3.4, 0.0, -23.6] },
+    { "kind": "bucket", "pos": [3.35, 0.0, -25.3] },
+    { "kind": "barrow", "pos": [2.9, 0.0, -13.0], "yaw": 12.0 }
+  ],
+  "railings": [
+    { "side": "left", "z_from": 13.5, "z_to": 8.2 },
+    { "side": "right", "z_from": -7.2, "z_to": -9.6 },
+    { "side": "left", "z_from": -33.5, "z_to": -39.0 }
+  ],
+  "fog_banks": [
+    { "pos": [0.0, 1.0, -18.0], "size": [11.0, 2.0, 12.0], "density": 0.05 },
+    { "pos": [0.0, 1.5, -44.0], "size": [14.0, 4.0, 16.0], "density": 0.09 },
+    { "pos": [-10.5, 1.0, -8.1], "size": [11.0, 2.0, 2.4], "density": 0.12 }
+  ]
+}

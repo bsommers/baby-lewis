@@ -8,3 +8,4 @@ shader_parameter/procedural_setts = 1.0
 shader_parameter/albedo_color = Color(0.34, 0.33, 0.32, 1)
 shader_parameter/wetness = 0.7
 shader_parameter/use_vertex_puddles = true
+shader_parameter/puddle_tint = Color(0.22, 0.25, 0.29, 1)

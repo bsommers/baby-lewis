@@ -43,6 +43,11 @@ func _ready() -> void:
 	light.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
 	light.shadow_blur = 1.5
 	light.visible = lit
+	if not lit and glass != null:
+		var cold: StandardMaterial3D = StandardMaterial3D.new()
+		cold.albedo_color = Color(0.10, 0.12, 0.13)
+		cold.roughness = 0.15
+		glass.material_override = cold
 	set_cast_shadow(false)
 	_update(0.0)
 

@@ -56,20 +56,23 @@ void fragment() {
 
 	if (procedural_setts > 0.0) {
 		vec2 p = v_world.xz / sett_size_m;
-		p.x += mod(floor(p.y), 2.0) * 0.5;
+		p += (vec2(vh_noise2(v_world.xz * 3.1), vh_noise2(v_world.xz * 3.7 + 19.0)) - 0.5) * 0.45;  // wandering joints
+		p.x += mod(floor(p.y), 2.0) * 0.5 + vh_hash12(vec2(floor(p.y), 5.0));  // no two courses line up
 		vec2 cell = floor(p);
 		vec2 f = fract(p);
 		vec2 e = min(f, 1.0 - f) * sett_size_m / max(sett_size_m.x, sett_size_m.y);
 		float edge = min(e.x, e.y * 1.6);
 		float stone = smoothstep(0.0, joint_width * 0.5, edge);
-		float tone = 0.75 + 0.5 * vh_hash12(cell);
+		float tone = 0.65 + 0.7 * vh_hash12(cell);
 		vec3 sett = albedo_color.rgb * tone * mix(0.9, 1.1, vh_noise2(v_world.xz * 9.0));
 		vec3 joint = vec3(0.09, 0.08, 0.07);
 		alb = mix(alb, mix(joint, sett, stone), procedural_setts);
 		rough = mix(rough, mix(0.95, rough, stone), procedural_setts);
 		cavity = mix(1.0, mix(0.55, 1.0, stone), procedural_setts);
-		// Domed setts: bend the normal toward the stone centre.
-		vec2 d = (f - 0.5) * 2.0;
+		// Worn setts: each is tilted a little, only the edges dome over, and some hold more shine than others.
+		rough = clamp(rough + (vh_hash12(cell + 31.0) - 0.4) * 0.35, 0.0, 1.0);
+		vec2 d = pow(abs((f - 0.5) * 2.0), vec2(3.0)) * sign(f - 0.5)
+			+ (vec2(vh_hash12(cell + 7.0), vh_hash12(cell + 13.0)) - 0.5) * 0.7;
 		vec3 n_ts = normalize(vec3(-d.x * 0.35 * stone, -d.y * 0.35 * stone, 1.0));
 		nmap = mix(vec3(0.5, 0.5, 1.0), n_ts * 0.5 + 0.5, procedural_setts);
 	} else if (use_normal_map) {
@@ -86,6 +89,8 @@ void fragment() {
 
 	vec3 wet_alb = alb * (1.0 - wet_darkening * w);
 	float wet_rough = mix(rough, wet_roughness, w * mix(0.6, 1.0, cavity));
+	// setts only: stones differ in how wet they look, so lamps do not glint in a regular dot grid
+	wet_rough += procedural_setts * (vh_noise2(v_world.xz * 2.3) * 0.35);
 	ALBEDO = mix(wet_alb, wet_alb * puddle_tint.rgb * 2.0, puddle);
 	ROUGHNESS = mix(wet_rough, puddle_roughness, puddle);
 	METALLIC = 0.0;

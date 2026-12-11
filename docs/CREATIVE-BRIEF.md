@@ -149,7 +149,8 @@ The reel has not yet been scored against the rubric (the gate is 75 or more). **
 | Case 1 data | **Built** (clues, deductions, accusations, gates) | 14 clues, 8 deductions, 3 accusations |
 | Dialogue | **1 of 4 written**: `okafor_interview` | `sister_interview`, `finn_trade`, `slade_confrontation` are referenced but not yet written. **Open: writer opportunity** |
 | Props (65 catalogued) | **Planned**, none generated | Pump, lamps, press, ledger, notice board, and so on |
-| Districts (Soho, riverfront) | **Planned** (district art bibles exist) | Look-dev has first renders and a gap list |
+| Soho: Broad Street block | **First pass playable**, not yet scored | Pump, pub, print shop front, brewery gate, court; no interiors, people or sound |
+| Riverfront | **Planned** (district art bible exists) | Look-dev has first renders and a gap list |
 | Audio | **Planned**: 10 music cues specified, prompts ready, no audio files yet | Songs by hand in Flow Music; generative score as fallback |
 | Combat, chase, stealth, deduction UI | **Engine skeleton and tests exist**; content planned | Phases P4 and P5 |
 

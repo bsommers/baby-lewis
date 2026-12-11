@@ -26,8 +26,18 @@ bottom_radius = 0.14
 height = 0.5
 radial_segments = 12
 
-[sub_resource type="BoxMesh" id="Glass"]
-size = Vector3(0.22, 0.32, 0.22)
+[sub_resource type="CylinderMesh" id="Glass"]
+top_radius = 0.19
+bottom_radius = 0.1
+height = 0.34
+radial_segments = 4
+rings = 0
+
+[sub_resource type="BoxMesh" id="Bar"]
+size = Vector3(0.62, 0.035, 0.035)
+
+[sub_resource type="BoxMesh" id="Strut"]
+size = Vector3(0.018, 0.36, 0.018)
 
 [sub_resource type="CylinderMesh" id="Cap"]
 top_radius = 0.03
@@ -52,6 +62,7 @@ surface_material_override/0 = SubResource("Iron")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 
 [node name="Glass" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 0, 0, 0)
 mesh = SubResource("Glass")
 surface_material_override/0 = SubResource("Flame")
 cast_shadow = 0
@@ -60,6 +71,37 @@ cast_shadow = 0
 transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 0, 0.24, 0)
 mesh = SubResource("Cap")
 surface_material_override/0 = SubResource("Iron")
+cast_shadow = 0
+
+[node name="Strut0" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(0.9699, 0.2433, 0, -0.2433, 0.9699, 0, 0, 0, 1, 0.147, 0, 0.000)
+mesh = SubResource("Strut")
+surface_material_override/0 = SubResource("Iron")
+cast_shadow = 0
+
+[node name="Strut1" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(0.9699, -0.2433, 0, 0.2433, 0.9699, 0, 0, 0, 1, -0.147, 0, 0.000)
+mesh = SubResource("Strut")
+surface_material_override/0 = SubResource("Iron")
+cast_shadow = 0
+
+[node name="Strut2" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 0.9699, -0.2433, 0, 0.2433, 0.9699, 0.000, 0, 0.147)
+mesh = SubResource("Strut")
+surface_material_override/0 = SubResource("Iron")
+cast_shadow = 0
+
+[node name="Strut3" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 0.9699, 0.2433, 0, -0.2433, 0.9699, 0.000, 0, -0.147)
+mesh = SubResource("Strut")
+surface_material_override/0 = SubResource("Iron")
+cast_shadow = 0
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.86, 0)
+mesh = SubResource("Bar")
+surface_material_override/0 = SubResource("Iron")
+cast_shadow = 0
 
 [node name="Light" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
