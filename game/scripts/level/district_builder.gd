@@ -11,6 +11,7 @@ const BRICK: Array[Material] = [
 ]
 const SETTS: Material = preload("res://vfx/materials/victorian/setts_wet.tres")
 const WINDOW: Shader = preload("res://vfx/shaders/victorian/window_interior.gdshader")
+const WORN: Shader = preload("res://vfx/shaders/victorian/worn_surface.gdshader")
 const WET: Shader = preload("res://vfx/shaders/victorian/wet_surface.gdshader")
 
 const GROUND_STOREY: float = 3.4
@@ -172,7 +173,7 @@ func _side(side: String, sx: float) -> void:
 		if gap != "street":
 			var pw: float = back - half
 			var c: Vector3 = Vector3(sx * (half + pw * 0.5), kerb * 0.5, mid)
-			_box(self, c, Vector3(pw, kerb, w), _wet("pavement", Color(0.27, 0.26, 0.25), 0.8))
+			_box(self, c, Vector3(pw, kerb, w), _worn("pavement", 3, Color(0.27, 0.26, 0.25), 0.8, Color(0.1, 0.1, 0.1)))
 			_collide(c, Vector3(pw, kerb, w))
 		if gap == "":
 			var f: Node3D = _facade("%s_%d" % [side, i], Vector3(sx * back, 0.0, mid), -sx * 90.0)
@@ -220,7 +221,7 @@ func _building(f: Node3D, seg: Dictionary, w: float) -> void:
 	var brick: Material = BRICK[_rng.randi() % BRICK.size()]
 	_box(f, Vector3(0, h * 0.5, -DEPTH * 0.5), Vector3(w, h, DEPTH), brick)
 	_collide(f.transform * Vector3(0, h * 0.5, -DEPTH * 0.5), (f.basis * Vector3(w, h, DEPTH)).abs())
-	var stone: Material = _std("stone", Color(0.36, 0.33, 0.28), 0.85)
+	var stone: Material = _worn("stone", 2, Color(0.36, 0.33, 0.28), 0.85, Color(0.2, 0.19, 0.17))
 	# string course over the ground floor
 	_box(f, Vector3(0, GROUND_STOREY, 0.05), Vector3(w, 0.18, 0.14), stone)
 	match String(seg.get("trade", "house")):
@@ -250,7 +251,7 @@ func _building(f: Node3D, seg: Dictionary, w: float) -> void:
 
 func _roof(f: Node3D, kind: String, w: float, h: float, brick: Material) -> void:
 	var slate: Material = _wet("slate", Color(0.11, 0.115, 0.135), 0.55)
-	var stone: Material = _std("stone", Color(0.36, 0.33, 0.28), 0.85)
+	var stone: Material = _worn("stone", 2, Color(0.36, 0.33, 0.28), 0.85, Color(0.2, 0.19, 0.17))
 	var rise: float = _rng.randf_range(1.5, 2.3)
 	match kind:
 		"parapet":
@@ -275,8 +276,8 @@ func _roof(f: Node3D, kind: String, w: float, h: float, brick: Material) -> void
 
 
 func _sash(f: Node3D, at: Vector3, size: Vector2, kind: String) -> void:
-	var stone: Material = _std("stone", Color(0.36, 0.33, 0.28), 0.85)
-	var wood: Material = _std("sash", Color(0.40, 0.38, 0.33), 0.7)
+	var stone: Material = _worn("stone", 2, Color(0.36, 0.33, 0.28), 0.85, Color(0.2, 0.19, 0.17))
+	var wood: Material = _worn("sash", 0, Color(0.40, 0.38, 0.33), 0.7, Color(0.22, 0.17, 0.11))
 	_pane(f, at + Vector3(0, 0, 0.012), size, kind, Vector2(3, 4))
 	_box(f, at + Vector3(0, 0, 0.04), Vector3(size.x, 0.05, 0.05), wood)  # meeting rail
 	_box(f, at + Vector3(0, -size.y * 0.5 - 0.06, 0.07), Vector3(size.x + 0.24, 0.12, 0.18), stone)
@@ -309,8 +310,8 @@ func _pane(f: Node3D, at: Vector3, size: Vector2, kind: String, panes: Vector2) 
 
 
 func _door(f: Node3D, x: float, paint: Color) -> void:
-	var stone: Material = _std("stone", Color(0.36, 0.33, 0.28), 0.85)
-	var wood: Material = _std("door_" + paint.to_html(), paint.darkened(0.25), 0.6)
+	var stone: Material = _worn("stone", 2, Color(0.36, 0.33, 0.28), 0.85, Color(0.2, 0.19, 0.17))
+	var wood: Material = _worn("door_" + paint.to_html(), 0, paint.darkened(0.25), 0.6, Color(0.20, 0.14, 0.09))
 	_box(f, Vector3(x, 1.25, 0.08), Vector3(1.0, 2.3, 0.06), wood)
 	for py: float in [0.75, 1.75]:
 		_box(f, Vector3(x, py, 0.12), Vector3(0.7, 0.75, 0.02), wood)
@@ -322,7 +323,7 @@ func _door(f: Node3D, x: float, paint: Color) -> void:
 
 
 func _house_front(f: Node3D, w: float) -> void:
-	var stucco: Material = _wet("stucco", Color(0.30, 0.28, 0.24), 0.9)
+	var stucco: Material = _worn("stucco", 1, Color(0.30, 0.28, 0.24), 0.9, Color(0.30, 0.15, 0.10))
 	_box(f, Vector3(0, GROUND_STOREY * 0.5, 0.03), Vector3(w, GROUND_STOREY, 0.06), stucco)
 	_box(f, Vector3(0, 0.3, 0.07), Vector3(w, 0.6, 0.04), _std("plinth", Color(0.10, 0.09, 0.08), 0.7))
 	var door_x: float = -w * 0.5 + 1.2
@@ -335,7 +336,7 @@ func _house_front(f: Node3D, w: float) -> void:
 
 func _shopfront(f: Node3D, seg: Dictionary, w: float, pub: bool) -> void:
 	var paint: Color = Color(String(seg.get("paint", "#3E5A46")))
-	var wood: Material = _std("paint_" + paint.to_html(), paint, 0.45)
+	var wood: Material = _worn("paint_" + paint.to_html(), 0, paint, 0.45, Color(0.22, 0.16, 0.10))
 	var door_x: float = -w * 0.5 + 0.95
 	_box(f, Vector3(0, GROUND_STOREY * 0.5, 0.025), Vector3(w, GROUND_STOREY, 0.05), wood)
 	_door(f, door_x, paint)
@@ -384,11 +385,11 @@ func _window_stock(f: Node3D, cx: float, ww: float) -> void:
 
 func _shut_front(f: Node3D, seg: Dictionary, w: float) -> void:
 	var paint: Color = Color(String(seg.get("paint", "#4A4438")))
-	var wood: Material = _std("paint_" + paint.to_html(), paint, 0.8)
+	var wood: Material = _worn("paintd_" + paint.to_html(), 0, paint, 0.8, Color(0.22, 0.16, 0.10), 0.9)
 	_box(f, Vector3(0, GROUND_STOREY * 0.5, 0.025), Vector3(w, GROUND_STOREY, 0.05), wood)
 	_door(f, -w * 0.5 + 0.95, paint)
 	var x: float = -w * 0.5 + 2.0
-	var board: Material = _std("shutter", Color(0.17, 0.13, 0.09), 0.85)
+	var board: Material = _worn("shutter", 0, Color(0.17, 0.13, 0.09), 0.85, Color(0.14, 0.10, 0.07), 0.9)
 	while x < w * 0.5 - 0.3:
 		_box(f, Vector3(x, 1.5, 0.1), Vector3(0.4, 2.3, 0.07), board)
 		x += 0.44
@@ -403,8 +404,8 @@ func _shut_front(f: Node3D, seg: Dictionary, w: float) -> void:
 
 
 func _gates(f: Node3D, seg: Dictionary, w: float) -> void:
-	var stone: Material = _std("stone", Color(0.36, 0.33, 0.28), 0.85)
-	var plank: Material = _std("plank", Color(0.15, 0.10, 0.07), 0.75)
+	var stone: Material = _worn("stone", 2, Color(0.36, 0.33, 0.28), 0.85, Color(0.2, 0.19, 0.17))
+	var plank: Material = _worn("plank", 0, Color(0.15, 0.10, 0.07), 0.75, Color(0.12, 0.08, 0.05), 0.8)
 	var gw: float = minf(4.4, w - 1.5)
 	var n: int = int(gw / 0.3)
 	for i: int in n:
@@ -475,7 +476,7 @@ func _pump(spec: Dictionary) -> void:
 	p.rotation_degrees.y = float(spec.get("yaw", 0.0))
 	add_child(p)
 	var iron: Material = _std("pump", Color(0.09, 0.12, 0.13), 0.3, 0.55)
-	var slab: Material = _wet("pavement", Color(0.27, 0.26, 0.25), 0.8)
+	var slab: Material = _worn("pavement", 3, Color(0.27, 0.26, 0.25), 0.8, Color(0.1, 0.1, 0.1))
 	_box(p, Vector3(0, -0.05, 0.15), Vector3(1.5, 0.1, 1.5), slab)
 	_cyl(p, Vector3(0, 0.14, 0), 0.22, 0.27, 0.28, iron, 8)
 	_cyl(p, Vector3(0, 0.82, 0), 0.14, 0.18, 1.1, iron, 8)
@@ -518,7 +519,7 @@ func _clutter(spec: Dictionary) -> void:
 	n.position = _v3(spec["pos"])
 	n.rotation_degrees.y = float(spec.get("yaw", 0.0))
 	add_child(n)
-	var wood: Material = _std("barrelwood", Color(0.20, 0.13, 0.08), 0.7)
+	var wood: Material = _worn("barrelwood", 0, Color(0.20, 0.13, 0.08), 0.7, Color(0.15, 0.10, 0.06), 0.7)
 	var size: Vector3 = Vector3.ZERO
 	match String(spec["kind"]):
 		"barrel":
@@ -669,6 +670,20 @@ func _std(key: String, col: Color, rough: float, metal: float = 0.0) -> Material
 		m.albedo_color = col
 		m.roughness = rough
 		m.metallic = metal
+		_mats[key] = m
+	return _mats[key]
+
+
+func _worn(key: String, kind: int, col: Color, rough: float, under: Color, wear: float = 0.6) -> Material:
+	if not _mats.has(key):
+		var m: ShaderMaterial = ShaderMaterial.new()
+		m.shader = WORN
+		m.set_shader_parameter(&"kind", kind)
+		m.set_shader_parameter(&"albedo_color", col)
+		m.set_shader_parameter(&"roughness", rough)
+		m.set_shader_parameter(&"under_color", under)
+		m.set_shader_parameter(&"wear", wear)
+		m.set_shader_parameter(&"seed", float(_mats.size() % 17))
 		_mats[key] = m
 	return _mats[key]
 

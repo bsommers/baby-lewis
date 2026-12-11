@@ -11,7 +11,7 @@ Look-dev gaps from the look bible: addressed G1, G2, G4, G5, G6, G8, G11; partly
 Measured: 5.6 ms GPU median, 6.7 ms p95 at 2560x1440 on an RX 7900 XTX; 1,404 draw calls.
 
 Open:
-1. Surfaces are flat colour apart from brick and setts: no wood grain, stucco wear or posters beyond the six notices.
+1. Round 2 (0 credits) added `worn_surface.gdshader`: wood grain, board seams and peeling paint on shopfronts, doors and shutters; stucco with damp, craze and spalling to brick; streaked stone; cracked paving flags on the pavements. Still missing: posters beyond the six notices, and the effect is subtle at street distance.
 2. Shop interiors are uniform amber with silhouette stock.
 3. No people, sound, smoke from chimneys or drizzle.
 4. The pump, barrels and sacks are simple shapes; hero props are phase P2.
