@@ -1,0 +1,173 @@
+{
+  "schema": "dialog/v1",
+  "id": "garrick_interview",
+  "title": "Tom Garrick, the dairy yard",
+  "case": "case02_chocolate_factory",
+  "notes": "Case 2 beat 4. Reveals seals_intact, chemist_receipt (second route). Garrick is the red herring: loud, loyal, lovable.",
+  "speakers": {
+    "clara": {
+      "name": "Clara"
+    },
+    "garrick": {
+      "name": "Tom Garrick"
+    }
+  },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "speaker": "garrick",
+      "text": "Mind the churns, miss! Fresh at five, every morning, sealed with my own lead. Two hundred gallon, and not a drop of it short.",
+      "shot": "two_shot",
+      "anim": "whistles",
+      "effects": [
+        "flag:met_garrick"
+      ],
+      "next": "c1"
+    },
+    "c1": {
+      "choices": [
+        {
+          "text": "I'm looking into the sickness at Westminster.",
+          "next": "n_westminster"
+        },
+        {
+          "text": "Just a writer, looking round.",
+          "next": "n_writer"
+        },
+        {
+          "text": "[Present] The tin.",
+          "present": "clue:penhallow_label",
+          "next": "n_tin"
+        }
+      ]
+    },
+    "n_westminster": {
+      "speaker": "garrick",
+      "text": "Westminster? The Members taken bad? Well. That is a thing. I'd thought it was Mr Wick's cooking.",
+      "anim": "scratches_head",
+      "next": "n_hub"
+    },
+    "n_writer": {
+      "speaker": "garrick",
+      "text": "A writer! Put me in, miss. Tom Garrick, milk carter, forty cows by name. Daisy, Duchess, Mrs Gamp...",
+      "anim": "grins",
+      "next": "n_hub"
+    },
+    "n_tin": {
+      "speaker": "garrick",
+      "text": "That's ours. Hannah's milk chocolate, with my milk in it. Best in London, and I'll fight any man who says different.",
+      "shot": "push_in",
+      "anim": "pats_chest",
+      "next": "n_hub"
+    },
+    "n_hub": {
+      "speaker": "garrick",
+      "text": "What else, miss? The cows won't wait.",
+      "anim": "leans_on_churn",
+      "next": "c2"
+    },
+    "c2": {
+      "choices": [
+        {
+          "text": "Tell me about the seals.",
+          "if": "!clue:seals_intact",
+          "next": "n_seals"
+        },
+        {
+          "text": "Who else has been near the churns?",
+          "next": "n_strangers"
+        },
+        {
+          "text": "Does anyone at the Works buy oil or drugs?",
+          "if": "!clue:chemist_receipt",
+          "next": "n_oil"
+        },
+        {
+          "text": "They say the milk was watered.",
+          "next": "n_watered"
+        },
+        {
+          "text": "[Present] Only the milk chocolate made them ill.",
+          "present": "clue:only_milk_chocolate",
+          "next": "n_present_milk"
+        },
+        {
+          "text": "That's all, Mr Garrick.",
+          "next": "n_bye"
+        }
+      ]
+    },
+    "n_seals": {
+      "speaker": "garrick",
+      "text": "Lead seal on every lid, stamped by me, broken by the foreman at the vat. They were whole this week, every one. I'd stake my cap on it.",
+      "shot": "push_in",
+      "anim": "shows_seal",
+      "reveals": [
+        "clue:seals_intact"
+      ],
+      "press": "n_seals_press",
+      "next": "c2"
+    },
+    "n_seals_press": {
+      "speaker": "garrick",
+      "text": "Whole at the gate, whole at the vat. If anything got in that milk, it got in after my lids came off.",
+      "anim": "narrows_eyes",
+      "effects": [
+        "flag:garrick_sure"
+      ],
+      "next": "c2"
+    },
+    "n_strangers": {
+      "speaker": "garrick",
+      "text": "A gent in a good coat, two nights back. Said he was an inspector of the weights. I thought, there's no weights here but mine. He had a nice smile, though.",
+      "anim": "frowns",
+      "effects": [
+        "flag:garrick_saw_inspector"
+      ],
+      "next": "c2"
+    },
+    "n_oil": {
+      "speaker": "garrick",
+      "text": "Old Pym, the stoker, pins up whatever blows in the yard. There was a chemist's bill for oil on his board, a Mr Crale's name on it. I thought it was for the engine.",
+      "shot": "two_shot",
+      "anim": "shrugs",
+      "reveals": [
+        "clue:chemist_receipt"
+      ],
+      "notes": "Garrick reads the receipt on Pym's board, so this is the second route to chemist_receipt.",
+      "next": "c2"
+    },
+    "n_watered": {
+      "speaker": "garrick",
+      "text": "Watered! My milk! Miss, I have fought a man for less. Ask any cow in Kent.",
+      "shot": "ots_reverse",
+      "anim": "bristles",
+      "notes": "Red herring: accuse_garrick. He is hurt, not guilty.",
+      "next": "c2"
+    },
+    "n_present_milk": {
+      "speaker": "garrick",
+      "text": "Then it were never the road, miss. The road's mine, and the road was clean. Somebody's been at the vat.",
+      "shot": "push_in",
+      "anim": "thinks",
+      "next": "c2"
+    },
+    "n_bye": {
+      "speaker": "garrick",
+      "text": "Mind the horse. She bites. Not the cows, the horse.",
+      "anim": "tips_cap",
+      "next": "end"
+    }
+  },
+  "barks": {
+    "idle": [
+      "Fresh at five!",
+      "Morning, miss. Mind the horse.",
+      "Come on, Duchess."
+    ],
+    "after": [
+      "Find whoever did it, miss. They've made my milk a laughing stock.",
+      "Mind the horse."
+    ]
+  }
+}

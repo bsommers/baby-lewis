@@ -1,0 +1,177 @@
+{
+  "schema": "dialog/v1",
+  "id": "crale_confrontation",
+  "title": "Mr Crale, the boiler house",
+  "case": "case02_chocolate_factory",
+  "notes": "Case 2 beat 7. Gated on fact:motive. Present the receipt, the letter or the valve to corner him; Hale arrives and Crale bolts. The final choice sets chase_valve_first or chase_crale_first for the chase. The accusation itself is made on the deduction board (accuse_crale).",
+  "speakers": {
+    "clara": {
+      "name": "Clara"
+    },
+    "crale": {
+      "name": "Mr Crale"
+    },
+    "hale": {
+      "name": "Inspector Hale"
+    }
+  },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "speaker": "crale",
+      "text": "Miss Vane, isn't it? The lady who writes. Do come in, and mind the draught. The firebox does draw so.",
+      "shot": "two_shot",
+      "anim": "adjusts_cuffs",
+      "effects": [
+        "flag:met_crale"
+      ],
+      "next": "c1"
+    },
+    "c1": {
+      "choices": [
+        {
+          "text": "You dosed the milk, Mr Crale.",
+          "next": "n_accuse"
+        },
+        {
+          "text": "[Present] The receipt for croton oil.",
+          "present": "clue:chemist_receipt",
+          "next": "n_receipt"
+        },
+        {
+          "text": "[Present] Your letter to the foreman.",
+          "present": "clue:conduit_shares",
+          "next": "n_letter"
+        },
+        {
+          "text": "[Present] The wedged valve.",
+          "present": "clue:wedged_valve",
+          "next": "n_valve"
+        },
+        {
+          "text": "I'll come back when I can prove it.",
+          "next": "n_leave"
+        }
+      ]
+    },
+    "n_leave": {
+      "speaker": "crale",
+      "text": "Do. But do not be long. The boiler is not a patient creature, and nor, I regret to say, am I.",
+      "anim": "turns_to_firebox",
+      "next": "end"
+    },
+    "n_accuse": {
+      "speaker": "crale",
+      "text": "A bold charge, with nothing behind it. I am a director of a respectable company, and I am here to see to a boiler.",
+      "shot": "ots_reverse",
+      "anim": "smooths_coat",
+      "notes": "Without presenting evidence, the choice loops. Offer the evidence.",
+      "next": "c1"
+    },
+    "n_receipt": {
+      "speaker": "crale",
+      "text": "Six ounces of croton oil, made out to me. For a cattle drench. We keep dairy cows at my country house.",
+      "shot": "push_in",
+      "anim": "smiles_thinly",
+      "next": "n_receipt2"
+    },
+    "n_receipt2": {
+      "speaker": "clara",
+      "text": "Six ounces would purge every cow in Surrey, Mr Crale. And forty-one Members, in one afternoon.",
+      "anim": "steps_forward",
+      "next": "n_cornered"
+    },
+    "n_letter": {
+      "speaker": "crale",
+      "text": "A friendly letter. Our friend Mr Smith. Smith is a common name.",
+      "anim": "stiffens",
+      "next": "n_letter2"
+    },
+    "n_letter2": {
+      "speaker": "clara",
+      "text": "It is, and he is an inspector of weights who does not exist, and he went to the milk vat the same night you wrote.",
+      "shot": "push_in",
+      "anim": "points",
+      "next": "n_cornered"
+    },
+    "n_valve": {
+      "speaker": "crale",
+      "text": "You have been busy. Did you also find the fire I laid for the dawn firing?",
+      "shot": "push_in",
+      "anim": "glances_at_gauge",
+      "next": "n_cornered"
+    },
+    "n_cornered": {
+      "speaker": "crale",
+      "text": "Very well. A one-vote Bill, to bankrupt honest shareholders over a doctor's map. Forty-one Members were a small price. The House will adjourn for the bad air, and the Bill will not survive the summer.",
+      "shot": "two_shot",
+      "anim": "steps_back",
+      "next": "n_cornered2"
+    },
+    "n_cornered2": {
+      "speaker": "crale",
+      "text": "And now I'm afraid the Works will not survive the dawn. The valve is wedged, Miss Vane. The gauge is climbing, and there is nobody to hear it but us.",
+      "anim": "reaches_lever",
+      "next": "n_hale"
+    },
+    "n_hale": {
+      "speaker": "hale",
+      "text": "Crale! Step away from that lever. In the Queen's name.",
+      "shot": "ots_reverse",
+      "anim": "draws_whistle",
+      "notes": "Hale arrives with a constable or two.",
+      "next": "n_run"
+    },
+    "n_run": {
+      "speaker": "crale",
+      "text": "Inspector. Always a little late. Do mind the roof.",
+      "anim": "bolts_for_stokehole",
+      "effects": [
+        "flag:crale_runs"
+      ],
+      "next": "c_end"
+    },
+    "c_end": {
+      "choices": [
+        {
+          "text": "[Free the valve first] The gauge is the danger.",
+          "effects": [
+            "flag:chase_valve_first"
+          ],
+          "next": "n_valve_first"
+        },
+        {
+          "text": "[Stop Crale first] He is the one who sets the fire.",
+          "effects": [
+            "flag:chase_crale_first"
+          ],
+          "next": "n_crale_first"
+        }
+      ]
+    },
+    "n_valve_first": {
+      "speaker": "clara",
+      "text": "Hale! Take him. I'll take the valve, before we all taste the vats.",
+      "anim": "runs_to_gauge",
+      "notes": "Chase mode: timer on the gauge, Hale pursues Crale. Success ends before the explosion.",
+      "next": "end"
+    },
+    "n_crale_first": {
+      "speaker": "clara",
+      "text": "Stay on the gauge, Hale. I will fetch him. And someone find a bucket.",
+      "anim": "runs_to_stokehole",
+      "notes": "Chase mode: Clara chases Crale across the catwalk; the valve gives way unless freed. The explosion is the fail state.",
+      "next": "end"
+    }
+  },
+  "barks": {
+    "idle": [
+      "Do mind the draught.",
+      "The firebox does draw so.",
+      "A great engine, don't you think?"
+    ],
+    "after": [
+      "You are a very tiresome young woman."
+    ]
+  }
+}

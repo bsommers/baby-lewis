@@ -1,0 +1,176 @@
+{
+  "schema": "dialog/v1",
+  "id": "penhallow_interview",
+  "title": "Hannah Penhallow, the Works office",
+  "case": "case02_chocolate_factory",
+  "notes": "Case 2 beat 4. Reveals night_stranger (second route), conduit_shares. Gated on holding the pastille tin. Hannah uses plain speech (thee, friend) lightly and never lies; she is the moral centre.",
+  "speakers": {
+    "clara": {
+      "name": "Clara"
+    },
+    "hannah": {
+      "name": "Hannah Penhallow"
+    }
+  },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "speaker": "hannah",
+      "text": "Thee has brought one of our tins, friend. Sit. I would rather hear it from thee than from the newspapers.",
+      "shot": "two_shot",
+      "anim": "folds_hands",
+      "effects": [
+        "flag:met_hannah"
+      ],
+      "next": "c1"
+    },
+    "c1": {
+      "choices": [
+        {
+          "text": "Miss Penhallow. I think the milk was dosed.",
+          "next": "n_theory"
+        },
+        {
+          "text": "Your chocolate has sickened Parliament.",
+          "next": "n_blunt"
+        },
+        {
+          "text": "[Present] The label on the tin.",
+          "present": "clue:penhallow_label",
+          "next": "n_label"
+        }
+      ]
+    },
+    "n_theory": {
+      "speaker": "hannah",
+      "text": "Dosed. Then that is a wickedness, and not an accident. I would be glad to be told it was an accident.",
+      "anim": "closes_eyes",
+      "next": "n_hub"
+    },
+    "n_blunt": {
+      "speaker": "hannah",
+      "text": "So it has. I have been to my knees about it. Say what thee thinks, and I will answer plainly. I do not know any other way.",
+      "anim": "steady_look",
+      "next": "n_hub"
+    },
+    "n_label": {
+      "speaker": "hannah",
+      "text": "Our batch mark, scratched on the lid. Yes, it is ours. Forty-one, they tell me. I should like to meet every one of them and say sorry.",
+      "shot": "push_in",
+      "anim": "touches_tin",
+      "next": "n_hub"
+    },
+    "n_hub": {
+      "speaker": "hannah",
+      "text": "What would thee ask?",
+      "anim": "waits",
+      "next": "c2"
+    },
+    "c2": {
+      "choices": [
+        {
+          "text": "Who has been in the Works at night?",
+          "if": "!clue:night_stranger",
+          "next": "n_gate"
+        },
+        {
+          "text": "Who gains if the Water and Sewers Bill fails?",
+          "if": "clue:bill_division",
+          "next": "n_bill"
+        },
+        {
+          "text": "Could the milk have been tampered with on the road?",
+          "next": "n_road"
+        },
+        {
+          "text": "Did you do this?",
+          "next": "n_denied"
+        },
+        {
+          "text": "Mr Crale. Do you know him?",
+          "if": "clue:conduit_shares",
+          "next": "n_crale_direct"
+        },
+        {
+          "text": "That's all, Miss Penhallow.",
+          "next": "n_bye"
+        }
+      ]
+    },
+    "n_gate": {
+      "speaker": "hannah",
+      "text": "Our book says an inspector of weights came and went on Tuesday and again after. We have no inspector. The Excise man comes on Fridays. I wrote it in the margin, and did not think more.",
+      "shot": "two_shot",
+      "anim": "opens_book",
+      "reveals": [
+        "clue:night_stranger"
+      ],
+      "press": "n_gate_press",
+      "notes": "Second route to night_stranger (first is the gate book spot).",
+      "next": "c2"
+    },
+    "n_gate_press": {
+      "speaker": "hannah",
+      "text": "He asked the foreman to show him the boiling house, and was most interested in the engines. My foreman is a trusting man. I should have been less trusting of the foreman's trust.",
+      "shot": "push_in",
+      "anim": "regrets",
+      "next": "c2"
+    },
+    "n_bill": {
+      "speaker": "hannah",
+      "text": "The Water Bill? My father liked a man who spoke of it. Mr Crale, of the Metropolitan Conduit Company. He dined here twice, and asked after the House order both times.",
+      "anim": "remembers",
+      "reveals": [
+        "clue:conduit_shares"
+      ],
+      "next": "n_bill2"
+    },
+    "n_bill2": {
+      "speaker": "hannah",
+      "text": "He said clean pipes would ruin honest shareholders. My father said clean water was worth a ruin. Mr Crale did not stay for the pudding.",
+      "anim": "small_smile",
+      "next": "c2"
+    },
+    "n_crale_direct": {
+      "speaker": "hannah",
+      "text": "He sits on the board of the Conduit Company, and he dined at my father's table. I will not say more than I know. But I would look at the boilers, friend. He was so fond of engines.",
+      "shot": "push_in",
+      "anim": "grave",
+      "effects": [
+        "flag:hannah_points_boilers"
+      ],
+      "next": "c2"
+    },
+    "n_road": {
+      "speaker": "hannah",
+      "text": "Tom Garrick seals the churns with lead and would sooner lose a hand than a seal. Ask him. He is in the yard, and he has opinions.",
+      "anim": "almost_smiles",
+      "next": "c2"
+    },
+    "n_denied": {
+      "speaker": "hannah",
+      "text": "No, friend. I do not lie. I never have, and it has cost me, and I would not begin now.",
+      "shot": "ots_reverse",
+      "anim": "steady_look",
+      "notes": "Red herring: accuse_penhallow.",
+      "next": "c2"
+    },
+    "n_bye": {
+      "speaker": "hannah",
+      "text": "Go carefully. And if thee finds the one who did it, do not hurt him. Bring him to be asked.",
+      "anim": "folds_hands",
+      "next": "end"
+    }
+  },
+  "barks": {
+    "idle": [
+      "Thee should rest, friend.",
+      "Please mind the wet floors.",
+      "We have always made an honest chocolate."
+    ],
+    "after": [
+      "Go carefully.",
+      "I have written it all in the book."
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "dialog/v1",
+  "id": "steward_interview",
+  "title": "Mr Wick, Palace Yard",
+  "case": "case02_chocolate_factory",
+  "notes": "Case 2 beat 1. Reveals members_same_hour, bill_division, only_milk_chocolate (press), penhallow_label. Wick is pompous, loyal and frightened; the joke is that he is never allowed to say what is happening in plain words.",
+  "speakers": {
+    "clara": {
+      "name": "Clara"
+    },
+    "wick": {
+      "name": "Mr Wick"
+    }
+  },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "speaker": "wick",
+      "text": "Madam, you cannot be here. The House is... indisposed. The whole House. Is there something you want?",
+      "shot": "two_shot",
+      "anim": "wrings_hands",
+      "effects": [
+        "flag:met_wick"
+      ],
+      "next": "c1"
+    },
+    "c1": {
+      "choices": [
+        {
+          "text": "I write for the penny papers. What happened at four o'clock?",
+          "next": "n_paper"
+        },
+        {
+          "text": "I'm a friend of the House surgeon.",
+          "next": "n_surgeon"
+        },
+        {
+          "text": "[Present] The pastille tin.",
+          "present": "clue:penhallow_label",
+          "next": "n_tin"
+        },
+        {
+          "text": "Detective Branch.",
+          "if": "!flag:lied_police",
+          "effects": [
+            "flag:lied_police",
+            "composure:-1"
+          ],
+          "notes": "He has met the Detective Branch. They wear better hats. Costs one composure, offered once.",
+          "next": "n_lie"
+        }
+      ]
+    },
+    "n_lie": {
+      "speaker": "wick",
+      "text": "Detective Branch? Madam, I have served three Speakers. The Branch does not wear a bonnet. Try again.",
+      "anim": "scoff",
+      "shot": "ots_reverse",
+      "next": "c1"
+    },
+    "n_paper": {
+      "speaker": "wick",
+      "text": "The papers! Heaven help me. Very well, but it is the bad air, madam, and you may print that. Westminster has always had a sickly smell.",
+      "anim": "flusters",
+      "next": "n_hub"
+    },
+    "n_surgeon": {
+      "speaker": "wick",
+      "text": "Mr Hallam? He is within, with a basin. Everyone is within, with a basin. Ask what you like.",
+      "anim": "points_inside",
+      "next": "n_hub"
+    },
+    "n_tin": {
+      "speaker": "wick",
+      "text": "Penhallow's. Every Member's favourite since Lady Day. I said to the Speaker's secretary, that chocolate has done for us. And now I cannot think why I said it.",
+      "shot": "push_in",
+      "anim": "stares_at_tin",
+      "effects": [
+        "flag:wick_named_tin"
+      ],
+      "next": "n_hub"
+    },
+    "n_hub": {
+      "speaker": "wick",
+      "text": "What else would you know? Quickly, I am wanted at the necessary house. We are all wanted at the necessary house.",
+      "anim": "clutches_list",
+      "next": "c2"
+    },
+    "c2": {
+      "choices": [
+        {
+          "text": "What happened at four o'clock?",
+          "if": "!clue:members_same_hour",
+          "next": "n_tray"
+        },
+        {
+          "text": "Tell me about the four o'clock tray again.",
+          "if": "clue:members_same_hour",
+          "next": "n_tray"
+        },
+        {
+          "text": "What is on the order paper tomorrow?",
+          "if": "!clue:bill_division",
+          "next": "n_bill"
+        },
+        {
+          "text": "Where does the chocolate come from?",
+          "if": "!clue:penhallow_label",
+          "next": "n_source"
+        },
+        {
+          "text": "The surgeon says there's no rice-water, Mr Wick.",
+          "if": "clue:no_rice_water",
+          "next": "n_surgeon_more"
+        },
+        {
+          "text": "It isn't the bad air, Mr Wick.",
+          "if": "fact:not_plague",
+          "next": "n_not_plague"
+        },
+        {
+          "text": "That's all for now.",
+          "next": "n_bye"
+        }
+      ]
+    },
+    "n_tray": {
+      "speaker": "wick",
+      "text": "Four o'clock, the chocolate pastilles, as ever. By five I had forty-one Members in forty-one states. Not a man of them stayed to the end of the tray.",
+      "shot": "two_shot",
+      "anim": "counts_fingers",
+      "reveals": [
+        "clue:members_same_hour"
+      ],
+      "press": "n_tray_press",
+      "notes": "Press for only_milk_chocolate.",
+      "next": "c2"
+    },
+    "n_tray_press": {
+      "speaker": "wick",
+      "text": "The Lords' clerks had the old plain chocolate from the same tray, and not one of them is ill. It was the new milk pastilles that went. Everyone said they were a marvel.",
+      "shot": "push_in",
+      "anim": "lowers_voice",
+      "reveals": [
+        "clue:only_milk_chocolate"
+      ],
+      "next": "c2"
+    },
+    "n_bill": {
+      "speaker": "wick",
+      "text": "The Metropolis Water and Sewers Bill, to divide at nine. One vote either way, they say. Half the Members are on their backs. There is talk of adjourning for the bad air.",
+      "anim": "reads_paper",
+      "reveals": [
+        "clue:bill_division"
+      ],
+      "notes": "Adjourning for the bad air is exactly what the culprit wants.",
+      "next": "c2"
+    },
+    "n_source": {
+      "speaker": "wick",
+      "text": "Penhallow and Daughter, Bermondsey. By appointment to the Refreshment Rooms, it says on the lid. The daughter is a Quaker. They do not even gamble.",
+      "anim": "taps_lid",
+      "reveals": [
+        "clue:penhallow_label"
+      ],
+      "next": "c2"
+    },
+    "n_surgeon_more": {
+      "speaker": "wick",
+      "text": "Then it is something worse than cholera, madam, or something better. I do not know which I would prefer.",
+      "anim": "sits_heavily",
+      "next": "c2"
+    },
+    "n_not_plague": {
+      "speaker": "wick",
+      "text": "Not the air? Then someone put it in the chocolate. That is a hanging matter. Madam, that is a Member's chocolate.",
+      "shot": "push_in",
+      "anim": "gasps",
+      "effects": [
+        "flag:wick_suspects"
+      ],
+      "next": "c2"
+    },
+    "n_bye": {
+      "speaker": "wick",
+      "text": "Mind the steps. The stone is wet, and so, I fear, is everything else.",
+      "anim": "hurries_off",
+      "next": "end"
+    }
+  },
+  "barks": {
+    "idle": [
+      "Stand clear, please. The House is indisposed.",
+      "If you would be so kind. Not that way.",
+      "I have served three Speakers, and never this."
+    ],
+    "after": [
+      "You again. Is there any news from the House surgeon?",
+      "Mind the steps."
+    ]
+  }
+}
