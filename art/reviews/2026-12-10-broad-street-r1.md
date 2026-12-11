@@ -13,6 +13,6 @@ Measured: 5.6 ms GPU median, 6.7 ms p95 at 2560x1440 on an RX 7900 XTX; 1,404 dr
 Open:
 1. Round 2 (0 credits) added `worn_surface.gdshader`: wood grain, board seams and peeling paint on shopfronts, doors and shutters; stucco with damp, craze and spalling to brick; streaked stone; cracked paving flags on the pavements. Still missing: posters beyond the six notices, and the effect is subtle at street distance.
 2. Shop interiors are uniform amber with silhouette stock.
-3. No people, sound, smoke from chimneys or drizzle.
+3. Round 3 (0 credits) added chimney smoke (GPU particles on ~45% of stacks), camera-following drizzle (1,500 streaks) and three more fog banks (street-level at both ends, high haze). Smoke and rain are deliberately faint. Still missing: people, sound. Frame time not re-measured since round 1.
 4. The pump, barrels and sacks are simple shapes; hero props are phase P2.
 5. The ends of the street are blind house fronts.

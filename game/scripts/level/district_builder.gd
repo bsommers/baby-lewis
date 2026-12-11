@@ -4,6 +4,7 @@ extends Node3D
 ## collision for everything the player can walk into. Deterministic for a given file.
 ## A facade is built in its own frame: front on local z = 0 facing +Z, width along X, building toward -Z.
 
+const Atmosphere = preload("res://scripts/level/atmosphere.gd")
 const GAS_LAMP: PackedScene = preload("res://scenes/lookdev/gas_lamp.tscn")
 const BRICK: Array[Material] = [
 	preload("res://vfx/materials/victorian/brick_sooted.tres"),
@@ -31,6 +32,9 @@ var _meshes: Dictionary = {}
 var _mats: Dictionary = {}
 var _windows: Dictionary = {}
 var _budget_timer: float = 0.0
+var _drizzle: GPUParticles3D
+@export var drizzle_enabled: bool = true
+@export var smoke_chance: float = 0.45
 
 
 func _ready() -> void:
@@ -46,6 +50,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_budget_timer -= delta
+	if _drizzle != null:
+		var dc: Camera3D = get_viewport().get_camera_3d()
+		if dc != null:
+			_drizzle.global_position = dc.global_position + Vector3(0.0, 6.0, 0.0)
 	if _budget_timer <= 0.0:
 		_budget_timer = 0.25
 		var cam: Camera3D = get_viewport().get_camera_3d()
@@ -88,6 +96,8 @@ func build() -> void:
 		_railing(r)
 	for f: Dictionary in data.get("fog_banks", []):
 		_fog_bank(f)
+	if drizzle_enabled:
+		_drizzle = Atmosphere.drizzle(self)
 
 
 # --- environment ---------------------------------------------------------------------------------
@@ -271,8 +281,11 @@ func _roof(f: Node3D, kind: String, w: float, h: float, brick: Material) -> void
 		var top: float = h + rise + _rng.randf_range(0.5, 1.2)
 		var c: Vector3 = Vector3(side * (w * 0.5 - 0.3), (h + top) * 0.5, -DEPTH * _rng.randf_range(0.3, 0.6))
 		_box(f, c, Vector3(0.55, top - h, 1.3), brick)
-		for p: int in _rng.randi_range(2, 4):
+		var pots: int = _rng.randi_range(2, 4)
+		for p: int in pots:
 			_cyl(f, Vector3(c.x, top + 0.2, c.z - 0.45 + p * 0.3), 0.08, 0.11, 0.4, pot)
+		if _rng.randf() < smoke_chance:
+			Atmosphere.smoke(f, Vector3(c.x, top + 0.45, c.z - 0.45 + _rng.randi_range(0, pots - 1) * 0.3), _rng.randi())
 
 
 func _sash(f: Node3D, at: Vector3, size: Vector2, kind: String) -> void:
