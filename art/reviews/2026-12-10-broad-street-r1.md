@@ -15,4 +15,4 @@ Open:
 2. Shop interiors are uniform amber with silhouette stock.
 3. Round 3 (0 credits) added chimney smoke (GPU particles on ~45% of stacks), camera-following drizzle (1,500 streaks) and three more fog banks (street-level at both ends, high haze). Smoke and rain are deliberately faint. Still missing: people, sound. Frame time not re-measured since round 1.
 4. The pump, barrels and sacks are simple shapes; hero props are phase P2.
-5. The ends of the street are blind house fronts.
+5. Round 4: the far end is now a lit pub ("THE LAMB") on the corner with a dark lane either side, each closing on a blind house with a lantern (ground extended 10 m for the lanes). The lanes are very dark and not yet walkable for any purpose; the near end (behind the spawn) is still two blind parapet houses.

@@ -130,7 +130,7 @@ func _environment() -> void:
 # --- street plan ---------------------------------------------------------------------------------
 
 func _ground() -> void:
-	var z0: float = float(data["z_end"])
+	var z0: float = float(data["z_end"]) - 10.0  # the lanes beside the far corner run on past the street end
 	var z1: float = float(data["z_start"])
 	var half: float = float(data["road_half_width"])
 	var st: SurfaceTool = SurfaceTool.new()
@@ -205,10 +205,20 @@ func _side(side: String, sx: float) -> void:
 func _ends() -> void:
 	var z0: float = float(data["z_end"])
 	var z1: float = float(data["z_start"])
-	var far_plan: Array = [[-6.5, 7.0, 3, 0.0, "shop"], [0.5, 7.0, 4, -1.2, "house"], [7.0, 6.0, 3, 0.4, "house"]]
+	# The far end is a lit pub on the corner with a dark lane either side, each lane closing on a blind house
+	# with a lantern, so the street reads as joining the rest of Soho instead of hitting a wall.
+	var far_plan: Array = [
+		[-8.7, 7.0, 3, 0.0, "house", "", "", "pitched"],
+		[0.0, 6.0, 3, 0.0, "pub", "THE LAMB", "#5A2A2A", "gable"],
+		[8.7, 7.0, 4, 0.0, "house", "", "", "parapet"],
+	]
 	for p: Array in far_plan:
 		var f: Node3D = _facade("far_%d" % int(p[0]), Vector3(p[0], 0.0, z0 + float(p[3])), 0.0)
-		_building(f, {"storeys": p[2], "roof": "pitched", "trade": p[4], "sign": "COFFEE ROOMS", "paint": "#3E5A46"}, p[1])
+		_building(f, {"storeys": p[2], "roof": p[7], "trade": p[4], "sign": p[5], "paint": p[6]}, p[1])
+	for lx: float in [-4.1, 4.1]:
+		var lane: Node3D = _facade("lane_%d" % int(lx), Vector3(lx, 0.0, z0 - 9.0), 0.0)
+		_building(lane, {"storeys": 3, "roof": "pitched", "trade": "house"}, 2.3)
+		_lantern(lane, Vector3(0.0 if lx < 0.0 else 0.0, 2.6, 0.4), 1.0, 6.0)
 	for x: float in [-4.0, 4.0]:
 		var n: Node3D = _facade("near_%d" % int(x), Vector3(x, 0.0, z1), 180.0)
 		_building(n, {"storeys": 3, "roof": "parapet", "trade": "house"}, 8.0)
