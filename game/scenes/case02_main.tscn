@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/level/case02_director.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scripts/dialog/dialog_ui.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/dialog/dialog_stage.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/level/case02_hud.gd" id="6"]
+
+[node name="Case02" type="Node3D"]
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("1")]
+camera_rig_path = NodePath("../CameraRig")
+
+[node name="CameraRig" parent="." instance=ExtResource("2")]
+target_path = NodePath("../Player")
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("3")
+player_path = NodePath("../Player")
+world_path = NodePath("../World")
+
+[node name="DialogUI" parent="." instance=ExtResource("4")]
+
+[node name="DialogStage" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("6")
+director_path = NodePath("../Director")
