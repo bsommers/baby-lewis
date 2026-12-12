@@ -1,0 +1,53 @@
+{
+  "schema": "room/v1",
+  "id": "boiler_house",
+  "location": "boiler_house",
+  "notes": "Penhallow's boiler house (art/bible/districts/chocolate_works.md): black iron, the red glow of the firebox, and the ticking bomb. A Lancashire boiler lies along x with its firedoors facing west. The PressureGauge on the boiler front reads in the red; the SafetyValve on the shell has a filed iron wedge driven under its lever. West wall door leads to the boiling house, south wall door to the yard. A catwalk crosses over the firing floor.",
+  "size": [14.0, 10.0, 6.5],
+  "wall": { "material": "brick_sooted" },
+  "floor": { "material": "flags", "color": "#34302C" },
+  "ceiling": { "color": "#2E2926", "beam_spacing": 2.5 },
+  "wetness": 0.1,
+  "ambient_energy": 0.5,
+  "exposure": 1.35,
+  "fog": { "density": 0.02, "albedo": "#4A3A32" },
+  "spawn": [-5.0, 0.0, 3.2],
+  "openings": [
+    { "id": "boiling_house", "wall": "west", "pos": 2.5, "width": 1.6, "height": 2.5, "label": "TO THE BOILING HOUSE" },
+    { "id": "works_gate", "wall": "south", "pos": -4.0, "width": 1.6, "height": 2.5, "label": "TO THE YARD" }
+  ],
+  "windows": [
+    { "wall": "north", "pos": -2.5, "y": 4.3, "width": 1.2, "height": 1.5, "kind": "dim" },
+    { "wall": "north", "pos": 2.5, "y": 4.3, "width": 1.2, "height": 1.5, "kind": "dark" }
+  ],
+  "lights": [
+    { "pos": [-6.85, 3.0, 0.4], "energy": 0.8, "range": 6.0 },
+    { "pos": [6.85, 3.0, 3.0], "energy": 0.8, "range": 6.0 },
+    { "pos": [0.0, 3.2, 4.85], "energy": 0.8, "range": 6.0 },
+    { "pos": [3.0, 3.0, -4.85], "energy": 0.8, "range": 6.0 }
+  ],
+  "props": [
+    { "kind": "boiler", "name": "LancashireBoiler", "pos": [0.5, 0.0, -2.0], "length": 8.0, "radius": 1.05, "axis_height": 1.95, "glow_energy": 3.2, "glow_range": 9.0 },
+    { "kind": "gauge", "name": "PressureGauge", "pos": [-3.67, 2.3, -2.0], "yaw": -90.0, "pressure": 63.0, "max": 80.0, "red_from": 55.0, "spot": "pressure_gauge" },
+    { "kind": "safety_valve", "name": "SafetyValve", "pos": [1.5, 3.0, -2.0], "scale": 1.5, "wedged": true },
+    { "kind": "flue", "name": "Flue", "pos": [5.6, 0.0, -2.0], "size": [2.2, 2.0] },
+    { "kind": "coal", "name": "CoalHeap", "pos": [-5.7, 0.0, -3.9], "size": [2.6, 1.0, 2.0] },
+    {
+      "kind": "notice_board", "name": "StokerBoard", "pos": [-6.97, 1.7, -1.0], "yaw": 90.0, "size": [1.4, 1.0], "spot": "stoker_board",
+      "papers": [
+        { "pos": [-0.33, 0.1, 0.0], "size": [0.6, 0.62], "tilt": -1.5, "text": "RECEIVED OF A. CRALE, ESQ.\nSIX OUNCES OIL OF CROTON.\nPAID.\nBOROUGH DRUGGIST." },
+        { "pos": [0.33, 0.12, 0.0], "size": [0.55, 0.6], "tilt": 2.0, "text": "STOKER'S ORDERS\nFIRE TO BE LAID FOR THE DAWN FIRING.\nNONE IN THE BOILER HOUSE BUT THE STOKER." }
+      ]
+    },
+    { "kind": "catwalk", "name": "Catwalk", "pos": [-5.0, 3.6, -2.5], "size": [4.2, 1.1] },
+    { "kind": "pipe", "name": "SteamRiser", "pos": [-0.7, 3.45, -2.0], "to": [-0.7, 5.6, -2.0], "radius": 0.1, "material": "lagged" },
+    { "kind": "pipe", "name": "SteamMain", "pos": [-0.7, 5.6, -2.0], "to": [-6.95, 5.6, -2.0], "radius": 0.1, "material": "lagged" },
+    { "kind": "pipe", "name": "FeedPipe", "pos": [-6.9, 1.3, -4.85], "to": [6.9, 1.3, -4.85], "radius": 0.06, "leak": 0.8, "leak_at": 0.35 },
+    { "kind": "barrel", "name": "WaterBarrel_1", "pos": [6.2, 0.0, 3.8] },
+    { "kind": "barrel", "name": "WaterBarrel_2", "pos": [5.4, 0.0, 4.2] }
+  ],
+  "fog_banks": [
+    { "pos": [-5.0, 1.4, -0.5], "size": [4.0, 2.8, 5.0], "density": 0.1, "color": "#8A4A2A", "shape": "ellipsoid" },
+    { "pos": [0.0, 5.2, 0.0], "size": [13.0, 2.0, 9.0], "density": 0.06, "color": "#2A2624", "shape": "ellipsoid" }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "room/v1",
+  "id": "boiling_house",
+  "location": "boiling_house",
+  "notes": "Penhallow's boiling house (art/bible/districts/chocolate_works.md): the one warm room in the game. Copper vats, belt-driven stirrers off an overhead line shaft, the melangeur, tray trolleys, milk churns by the dairy door. The third vat is the tainted one, with the brown bottle behind it. Centred on x/z = 0; floor top y = 0; south wall faces the dairy yard, east wall the boiler house.",
+  "size": [16.0, 11.0, 5.0],
+  "wall": { "material": "limewash", "color": "#8C7A5E" },
+  "floor": { "material": "flags", "color": "#5A4838" },
+  "ceiling": { "color": "#5A4A3A", "beam_spacing": 2.5 },
+  "wetness": 0.2,
+  "ambient_energy": 1.2,
+  "exposure": 1.3,
+  "fog": { "density": 0.045, "albedo": "#D8C7A5" },
+  "spawn": [-5.0, 0.0, 3.6],
+  "openings": [
+    { "id": "works_gate", "wall": "south", "pos": -5.0, "width": 1.6, "height": 2.5, "label": "TO THE DAIRY YARD" },
+    { "id": "boiler_house", "wall": "east", "pos": 2.0, "width": 1.8, "height": 2.6, "label": "BOILER HOUSE  NO ADMITTANCE" }
+  ],
+  "windows": [
+    { "wall": "north", "pos": -5.0, "y": 3.3, "width": 1.3, "height": 1.2, "kind": "dark" },
+    { "wall": "north", "pos": 0.0, "y": 3.3, "width": 1.3, "height": 1.2, "kind": "dim" },
+    { "wall": "north", "pos": 5.0, "y": 3.3, "width": 1.3, "height": 1.2, "kind": "dark" }
+  ],
+  "lights": [
+    { "pos": [-7.85, 3.0, -2.0], "energy": 1.5, "range": 7.0 },
+    { "pos": [7.85, 3.0, -1.0], "energy": 1.5, "range": 7.0 },
+    { "pos": [0.0, 3.4, 2.5], "energy": 1.6, "range": 8.0 },
+    { "pos": [-3.5, 3.3, -5.4], "energy": 1.2, "range": 6.0 }
+  ],
+  "props": [
+    { "kind": "vat", "name": "CopperVat_1", "pos": [-5.0, 0.0, -2.6], "radius": 1.0, "height": 1.1 },
+    { "kind": "vat", "name": "CopperVat_2", "pos": [-2.0, 0.0, -2.6], "radius": 1.0, "height": 1.1 },
+    { "kind": "tainted_vat", "name": "TaintedVat", "pos": [1.0, 0.0, -2.6], "radius": 1.0, "height": 1.1, "bottle": [0.3, -1.5], "spot": "milk_vat" },
+    { "kind": "line_shaft", "name": "LineShaft", "pos": [0.0, 4.0, -2.6], "length": 15.0, "belts": [[-5.0, 1.45], [-2.0, 1.45], [1.0, 1.45]] },
+    { "kind": "melangeur", "name": "Melangeur", "pos": [5.0, 0.0, -2.6], "radius": 1.1 },
+    { "kind": "trolley", "name": "TrayTrolley_1", "pos": [3.5, 0.0, 3.0], "yaw": 20.0 },
+    { "kind": "trolley", "name": "TrayTrolley_2", "pos": [-1.5, 0.0, 3.2], "yaw": -8.0 },
+    { "kind": "desk", "name": "ForemansDesk", "pos": [7.6, 0.0, 4.3], "yaw": -90.0, "spot": "foreman_desk" },
+    {
+      "kind": "notice_board", "name": "NoticeBoard", "pos": [-7.97, 1.7, 0.5], "yaw": 90.0, "size": [1.6, 1.1],
+      "papers": [
+        { "pos": [-0.38, 0.2, 0.0], "size": [0.62, 0.58], "tilt": 1.5, "text": "WORKS RULES\nHANDS TO BE WASHED.\nNO SPIRITS ON THE PREMISES.\nMILK TO BE SIGNED FOR AT THE GATE." },
+        { "pos": [0.38, 0.15, 0.0], "size": [0.58, 0.6], "tilt": -2.0, "text": "THE NEW MILK CHOCOLATE\nHOUSE OF COMMONS ORDER\nTHREE HUNDRED TRAYS DAILY.\nH. PENHALLOW." },
+        { "pos": [0.0, -0.33, 0.0], "size": [0.9, 0.28], "text": "NO ONE TO ENTER THE BOILER HOUSE WITHOUT LEAVE.", "pixel_size": 0.0011 }
+      ]
+    },
+    { "kind": "churn", "name": "Churn_1", "pos": [-7.2, 0.0, 3.0] },
+    { "kind": "churn", "name": "Churn_2", "pos": [-6.6, 0.0, 3.5] },
+    { "kind": "churn", "name": "Churn_3", "pos": [-7.2, 0.0, 4.0] },
+    { "kind": "churn", "name": "Churn_4", "pos": [-6.6, 0.0, 4.6] },
+    { "kind": "barrel", "name": "Barrel_1", "pos": [7.3, 0.0, -4.6] },
+    { "kind": "barrel", "name": "Barrel_2", "pos": [6.5, 0.0, -4.8] },
+    { "kind": "pipe", "name": "SteamMain", "pos": [7.9, 4.2, -5.2], "to": [-7.9, 4.2, -5.2], "radius": 0.09, "material": "lagged" }
+  ],
+  "fog_banks": [
+    { "pos": [-1.5, 2.4, -2.6], "size": [12.0, 2.6, 4.0], "density": 0.12, "color": "#F0E4CC", "shape": "ellipsoid" }
+  ]
+}
