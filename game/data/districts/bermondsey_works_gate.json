@@ -1,0 +1,84 @@
+{
+  "schema": "district/v1",
+  "id": "bermondsey_works_gate",
+  "notes": "Case 2 location works_gate: the street outside Penhallow & Daughter's Cocoa Works, Bermondsey, a wet night in 1854 (art/bible/districts/chocolate_works.md). Narrow (road 5.2 m, Broad Street is 7 m), riverside warehouses on the left, the long works frontage on the right with the carts' yard gate beside it. Run with look_district river (wetter, denser fog). The street runs along -Z; facade lists are ordered from z_start toward -Z. NOT YET BUILT (builder cannot draw these): the tall works chimney and its smoke column; the dairy yard proper (cobbled yard, cart with churns on it, lead seals readable at 2 m, the gate book hut); steam venting from the boiling house; the tannery's stink (a fog tint or particle); the river and the wharf crane at the far end; a Quaker meeting-house plainness pass on the works door (no gilt, black-on-cream lettering); Garrick and Miss Penhallow. Stand-ins: the yard gap ends in a blind house, its churns are barrels, the milk crates are crates, the milk barrow is a barrow, the haze is a fog bank. The far-end corner pub is hard-coded in the builder as THE LAMB. The builder shrinks the works sign to the gate width (4.4 m), so it reads small.",
+  "seed": 1855,
+  "z_start": 14.0,
+  "z_end": -50.0,
+  "road_half_width": 2.6,
+  "building_line": 3.8,
+  "kerb": 0.1,
+  "spawn": [0.0, 0.0, 8.0],
+  "lamp": { "energy": 2.4, "range": 9.0 },
+  "moon_energy": 0.12,
+  "ambient_energy": 1.2,
+  "exposure": 1.25,
+  "left": [
+    { "width": 7.0, "storeys": 3, "setback": 0.0, "roof": "pitched", "trade": "house" },
+    { "width": 6.0, "storeys": 3, "setback": 0.1, "roof": "gable", "trade": "shop", "sign": "FRESH MILK DAILY", "paint": "#6E6A58" },
+    { "width": 9.0, "storeys": 4, "setback": 0.2, "roof": "parapet", "trade": "brewery", "sign": "GRANT & SON  HOP FACTORS", "paint": "#2A2420" },
+    { "width": 2.2, "gap": "court", "depth": 9.0 },
+    { "width": 8.0, "storeys": 3, "setback": 0.4, "roof": "pitched", "trade": "shut", "sign": "TANNER", "paint": "#3A3428" },
+    { "width": 7.0, "storeys": 4, "setback": 0.0, "roof": "parapet", "trade": "house" },
+    { "width": 9.0, "storeys": 4, "setback": 0.3, "roof": "parapet", "trade": "brewery", "sign": "BONDED STORES", "paint": "#2A2420" },
+    { "width": 8.0, "storeys": 3, "setback": 0.0, "roof": "pitched", "trade": "house" },
+    { "width": 7.8, "storeys": 3, "setback": 0.3, "roof": "gable", "trade": "shop", "sign": "PAWNBROKER", "paint": "#2C3446" }
+  ],
+  "right": [
+    { "width": 6.0, "storeys": 4, "setback": 0.0, "roof": "parapet", "trade": "house" },
+    { "width": 22.0, "storeys": 4, "setback": 0.0, "roof": "parapet", "trade": "brewery", "sign": "PENHALLOW & DAUGHTER  COCOA WORKS", "paint": "#2A2420" },
+    { "width": 4.4, "gap": "street", "depth": 12.0 },
+    { "width": 7.0, "storeys": 3, "setback": 0.1, "roof": "pitched", "trade": "shop", "sign": "COUNTING HOUSE", "paint": "#8A8068" },
+    { "width": 8.0, "storeys": 4, "setback": 0.0, "roof": "parapet", "trade": "house" },
+    { "width": 6.0, "storeys": 3, "setback": 0.3, "roof": "pitched", "trade": "shut", "sign": "COOPER", "paint": "#4A4438" },
+    { "width": 10.6, "storeys": 4, "setback": 0.1, "roof": "gable", "trade": "house" }
+  ],
+  "lamps": [
+    { "pos": [-3.2, 0.1, 10.0] },
+    { "pos": [3.2, 0.1, -0.5] },
+    { "pos": [3.2, 0.1, -6.0] },
+    { "pos": [-3.2, 0.1, -7.0], "lit": false },
+    { "pos": [-3.2, 0.1, -22.0] },
+    { "pos": [3.2, 0.1, -27.0] },
+    { "pos": [-3.2, 0.1, -40.0] }
+  ],
+  "notices": [
+    { "side": "right", "z": 11.0, "text": "CHOLERA\nVestry of St Mary\nMagdalen, Bermondsey\nBoil all water" },
+    { "side": "right", "z": 6.2, "text": "CARTMEN\nChurns to be sealed\nat the dairy yard and\nthe seal entered in\nthe gate book" },
+    { "side": "left", "z": 11.5, "text": "TO LET\nWarehouse floor\nApply on the wharf" },
+    { "side": "left", "z": -13.0, "text": "GENERAL BOARD\nOF HEALTH\nLime-wash your\nprivies and drains" },
+    { "side": "right", "z": -30.0, "text": "WANTED\nA strong lad for\nthe milk round\nApply within" },
+    { "side": "left", "z": -34.0, "text": "LOST\nA black and tan\nterrier" }
+  ],
+  "clutter": [
+    { "kind": "barrel", "pos": [4.6, 0.1, -15.0] },
+    { "kind": "barrel", "pos": [5.5, 0.1, -15.2] },
+    { "kind": "barrel", "pos": [4.7, 0.1, -16.2] },
+    { "kind": "barrel", "pos": [6.4, 0.1, -17.2] },
+    { "kind": "crate", "pos": [4.5, 0.1, -17.7], "yaw": 80.0 },
+    { "kind": "crate", "pos": [5.6, 0.1, -17.9], "yaw": 70.0 },
+    { "kind": "barrow", "pos": [7.5, 0.0, -15.5], "yaw": 90.0 },
+    { "kind": "bucket", "pos": [8.8, 0.0, -16.4] },
+    { "kind": "barrel", "pos": [-3.9, 0.1, 5.0] },
+    { "kind": "barrel", "pos": [-4.0, 0.1, 4.1] },
+    { "kind": "crate", "pos": [-4.0, 0.1, 2.6], "yaw": 6.0 },
+    { "kind": "crate", "pos": [-4.0, 0.1, 1.8], "yaw": -4.0 },
+    { "kind": "sack", "pos": [4.5, 0.1, -10.5] },
+    { "kind": "sack", "pos": [-4.0, 0.1, -17.0] },
+    { "kind": "barrel", "pos": [-4.0, 0.1, -26.0] },
+    { "kind": "barrel", "pos": [-4.1, 0.1, -26.9] },
+    { "kind": "crate", "pos": [4.2, 0.1, -37.5], "yaw": 20.0 },
+    { "kind": "barrow", "pos": [1.6, 0.0, -43.0], "yaw": -15.0 }
+  ],
+  "railings": [
+    { "side": "left", "z_from": 13.5, "z_to": 8.2 }
+  ],
+  "fog_banks": [
+    { "pos": [0.0, 1.0, -14.0], "size": [8.0, 2.0, 14.0], "density": 0.08 },
+    { "pos": [10.0, 1.2, -16.0], "size": [12.0, 3.0, 8.0], "density": 0.10 },
+    { "pos": [0.0, 0.5, 6.0], "size": [8.0, 1.0, 10.0], "density": 0.07 },
+    { "pos": [0.0, 1.5, -44.0], "size": [12.0, 4.0, 16.0], "density": 0.11 },
+    { "pos": [0.0, 0.6, -28.0], "size": [8.0, 1.2, 14.0], "density": 0.09 },
+    { "pos": [0.0, 6.5, -10.0], "size": [14.0, 3.0, 50.0], "density": 0.035 }
+  ]
+}

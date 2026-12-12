@@ -1,0 +1,76 @@
+{
+  "schema": "district/v1",
+  "id": "westminster_palace_yard",
+  "notes": "New Palace Yard, Westminster, a wet night in 1854, Parliament sitting (art/bible/districts/chocolate_works.md, location palace_yard, the Case 2 start). The yard runs along -Z; the Members' entrance is the gated bay on the left near the spawn and Mr Wick's Refreshment Room door is the stone-painted shopfront beside it. Wider road and grander stone paints than Broad Street, few shopfronts. NOT YET BUILT (the builder cannot draw these): (1) the clock tower of the new Houses of Parliament under its scaffold, a dark silhouette at the far end, with the lit dial and the division bell sounding from it; (2) the Thames embankment wall and river stairs beyond the far end, with the lamps along it; (3) Westminster Hall and the Commons front in Portland stone with buttresses, pinnacles and lit tall windows; (4) the cab rank itself (hansoms and growlers, steaming horses, cabmen) and link-boys with torches; (5) the gated carriage arch and railings round the Members' yard; (6) the Refreshment Room table, sick-list and surgeon's note set piece (props); (7) character models (Wick, Dr Pharizon, Lord Potts). The far end is the builder's stock pub (THE LAMB) until the far-end plan becomes data-driven. Facade lists are ordered from z_start toward -Z, widths in metres.",
+  "seed": 1854,
+  "z_start": 14.0,
+  "z_end": -50.0,
+  "road_half_width": 6.0,
+  "building_line": 8.2,
+  "kerb": 0.12,
+  "spawn": [-3.0, 0.0, 3.0],
+  "lamp": { "energy": 3.6, "range": 13.0 },
+  "moon_energy": 0.18,
+  "ambient_energy": 1.35,
+  "exposure": 1.3,
+  "left": [
+    { "width": 8.0, "storeys": 5, "setback": 0.0, "roof": "parapet", "trade": "house" },
+    { "width": 10.0, "storeys": 4, "setback": 0.0, "roof": "parapet", "trade": "brewery", "sign": "MEMBERS ONLY", "paint": "#6F6A5C" },
+    { "width": 7.0, "storeys": 4, "setback": 0.3, "roof": "parapet", "trade": "shop", "sign": "REFRESHMENT ROOMS", "paint": "#8A8270" },
+    { "width": 2.4, "gap": "court", "depth": 10.0 },
+    { "width": 9.0, "storeys": 5, "setback": 0.0, "roof": "parapet", "trade": "house" },
+    { "width": 8.0, "storeys": 4, "setback": 0.2, "roof": "gable", "trade": "pub", "sign": "ST STEPHEN'S TAVERN", "paint": "#2E3B33" },
+    { "width": 10.0, "storeys": 4, "setback": 0.0, "roof": "parapet", "trade": "house" },
+    { "width": 9.6, "storeys": 5, "setback": 0.0, "roof": "parapet", "trade": "house" }
+  ],
+  "right": [
+    { "width": 9.0, "storeys": 5, "setback": 0.0, "roof": "parapet", "trade": "house" },
+    { "width": 8.0, "storeys": 4, "setback": 0.2, "roof": "parapet", "trade": "shop", "sign": "PARLIAMENTARY AGENTS", "paint": "#7C7664" },
+    { "width": 4.0, "gap": "street", "depth": 14.0 },
+    { "width": 12.0, "storeys": 5, "setback": 0.0, "roof": "parapet", "trade": "house" },
+    { "width": 7.0, "storeys": 4, "setback": 0.3, "roof": "parapet", "trade": "shut", "sign": "WINE MERCHANT", "paint": "#5C5A55" },
+    { "width": 10.0, "storeys": 4, "setback": 0.0, "roof": "pitched", "trade": "house" },
+    { "width": 14.0, "storeys": 5, "setback": 0.0, "roof": "parapet", "trade": "house" }
+  ],
+  "lamps": [
+    { "pos": [-6.5, 0.12, 9.0] },
+    { "pos": [6.5, 0.12, 2.0] },
+    { "pos": [-6.5, 0.12, -6.0], "lit": false },
+    { "pos": [6.5, 0.12, -12.0] },
+    { "pos": [-6.5, 0.12, -20.0] },
+    { "pos": [6.5, 0.12, -28.0] },
+    { "pos": [-6.5, 0.12, -38.0] },
+    { "pos": [6.5, 0.12, -45.0] }
+  ],
+  "notices": [
+    { "side": "right", "z": 9.5, "text": "DIVISION BELL\nTHE HOUSE WILL DIVIDE\nON THE METROPOLIS\nWATER AND SEWERS BILL\nMEMBERS WITHIN CALL" },
+    { "side": "left", "z": 11.0, "text": "CHOLERA\nVESTRY OF ST MARGARET\nBOIL ALL WATER\nSEND EARLY FOR THE SURGEON" },
+    { "side": "left", "z": -2.0, "text": "MEMBERS ONLY\nSTRANGERS WILL BE REMOVED\nBY ORDER OF THE SERJEANT AT ARMS" },
+    { "side": "left", "z": -10.2, "text": "MR WICK, STEWARD\nREFRESHMENT ROOMS\nKNOCK AND WAIT" },
+    { "side": "left", "z": -17.0, "text": "LOST\nA SILVER SNUFF BOX\nAPPLY TO THE DOORKEEPER" },
+    { "side": "right", "z": -22.0, "text": "CAB FARES\nSIXPENCE THE MILE\nBY ORDER OF THE COMMISSIONER" },
+    { "side": "right", "z": -31.0, "text": "DAY OF HUMILIATION\nAND PRAYER\nCHOLERA IN THE PARISH" },
+    { "side": "left", "z": -36.0, "text": "HOUSE SURGEON\nDR PHARIZON ATTENDS\nIN THE COMMITTEE CORRIDOR" },
+    { "side": "right", "z": -44.0, "text": "THE HOUSE IS COUNTED OUT\nWHEN FORTY MEMBERS\nARE NOT PRESENT" }
+  ],
+  "clutter": [
+    { "kind": "bucket", "pos": [5.0, 0.0, -9.5] },
+    { "kind": "bucket", "pos": [4.7, 0.0, -10.4] },
+    { "kind": "sack", "pos": [5.2, 0.0, -11.0], "yaw": 30.0 },
+    { "kind": "crate", "pos": [-7.2, 0.12, 6.2], "yaw": 10.0 },
+    { "kind": "barrow", "pos": [-5.0, 0.0, -24.0], "yaw": 70.0 },
+    { "kind": "barrel", "pos": [7.2, 0.12, -39.0] }
+  ],
+  "railings": [
+    { "side": "left", "z_from": 13.5, "z_to": 8.5 },
+    { "side": "right", "z_from": -8.0, "z_to": -17.5 },
+    { "side": "right", "z_from": -37.0, "z_to": -48.5 }
+  ],
+  "fog_banks": [
+    { "pos": [0.0, 1.0, -18.0], "size": [14.0, 2.0, 14.0], "density": 0.06 },
+    { "pos": [0.0, 1.5, -46.0], "size": [18.0, 4.0, 16.0], "density": 0.11 },
+    { "pos": [0.0, 0.5, 6.0], "size": [14.0, 1.0, 10.0], "density": 0.07 },
+    { "pos": [0.0, 0.6, -30.0], "size": [14.0, 1.2, 14.0], "density": 0.09 },
+    { "pos": [0.0, 8.0, -18.0], "size": [24.0, 3.0, 60.0], "density": 0.03 }
+  ]
+}
