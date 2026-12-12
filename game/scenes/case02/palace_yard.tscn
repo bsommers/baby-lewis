@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/case_scene.gd" id="1_case"]
+[ext_resource type="PackedScene" path="res://scenes/districts/palace_yard.tscn" id="2_level"]
+[ext_resource type="Script" path="res://scripts/investigation/clue_spot.gd" id="3_spot"]
+
+[sub_resource type="SphereShape3D" id="Sphere_spot"]
+radius = 0.6
+
+[node name="PalaceYard" type="Node3D"]
+script = ExtResource("1_case")
+location_id = "palace_yard"
+
+[node name="Level" parent="." instance=ExtResource("2_level")]
+
+[node name="Spawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3)
+
+[node name="sick_list" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 1.4, -1.8)
+script = ExtResource("3_spot")
+spot_id = "sick_list"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sick_list"]
+shape = SubResource("Sphere_spot")
+
+[node name="surgeon_note" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 1.4, -15.2)
+script = ExtResource("3_spot")
+spot_id = "surgeon_note"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="surgeon_note"]
+shape = SubResource("Sphere_spot")
+
+[node name="refreshment_table" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.95, -7.8)
+script = ExtResource("3_spot")
+spot_id = "refreshment_table"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="refreshment_table"]
+shape = SubResource("Sphere_spot")
+
+[node name="dropped_tin" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0.2, -9)
+script = ExtResource("3_spot")
+spot_id = "dropped_tin"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="dropped_tin"]
+shape = SubResource("Sphere_spot")
+
+[node name="steward" type="Marker3D" parent="." groups=["npc"]]
+transform = Transform3D(-0.9067, 0, -0.4217, 0, 1, 0, 0.4217, 0, -0.9067, -7, 0.12, -5.6)
+metadata/dialog = "steward_interview"
+
+[node name="pharizon" type="Marker3D" parent="." groups=["npc"]]
+transform = Transform3D(-0.9806, 0, -0.1961, 0, 1, 0, 0.1961, 0, -0.9806, -6.8, 0.12, -16)
+metadata/dialog = "pharizon_interview"
+
+[node name="potts" type="Marker3D" parent="." groups=["npc"]]
+transform = Transform3D(-0.2873, 0, 0.9578, 0, 1, 0, -0.9578, 0, -0.2873, 7, 0.12, 0)
+metadata/dialog = "potts_interview"
