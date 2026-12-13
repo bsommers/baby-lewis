@@ -89,3 +89,61 @@ func test_burst_sets_flag_and_runs_beat() -> void:
 	d.beat.step(d.beat.duration + 1.0)
 	check(fired[0], "explosion beat finishes")
 	await _done(root)
+
+
+## Puts the player 2 m short of a street-end trigger and moves them into it, one physics frame at a time.
+func _walk_link(root: Node, to: String) -> void:
+	var d: Case02Director = _dir(root)
+	var from: String = d.location_id
+	var area: Area3D = d.scene.get_node("Travel_" + to) as Area3D
+	var player: CharacterBody3D = root.get_node("Player") as CharacterBody3D
+	var toward: float = signf(area.global_position.z - player.global_position.z)
+	player.global_position = Vector3(0, 0.2, area.global_position.z - toward * 2.0)
+	await tree.physics_frame
+	for i: int in 20:
+		if d.location_id != from:
+			break
+		player.move_and_collide(Vector3(0, 0, toward * 0.2))
+		await tree.physics_frame
+	# The arrival spawn must not sit in another trigger and bounce the player on.
+	for i: int in 3:
+		await tree.physics_frame
+
+
+func test_street_ends_travel_both_ways_and_respect_gates() -> void:
+	var root: Node = await _boot()
+	var d: Case02Director = _dir(root)
+	await _walk_link(root, "works_gate")
+	check(d.location_id == "palace_yard", "shut gate keeps the player in palace_yard, got %s" % d.location_id)
+	Casebook.set_fact("works_known")
+	root.get_node("Player").global_position = d.scene.call("spawn_position") + Vector3(0, 0.1, 0)
+	await tree.physics_frame
+	await tree.physics_frame
+	await _walk_link(root, "works_gate")
+	check(d.location_id == "works_gate", "far end of the yard leads to works_gate, got %s" % d.location_id)
+	await _walk_link(root, "palace_yard")
+	check(d.location_id == "palace_yard", "near end of the works street leads back, got %s" % d.location_id)
+	Casebook.set_fact("tainted_in_works")
+	d.go("works_gate")
+	await tree.physics_frame
+	await _walk_link(root, "boiling_house")
+	check(d.location_id == "boiling_house", "far end of the works street leads inside, got %s" % d.location_id)
+	await _done(root)
+
+
+func test_street_ends_are_reachable_from_spawn() -> void:
+	var root: Node = await _boot()
+	var d: Case02Director = _dir(root)
+	var player: CharacterBody3D = root.get_node("Player") as CharacterBody3D
+	for id: String in Case02Director.STREET_LINKS:
+		d.go(id, true)
+		await tree.physics_frame
+		await tree.physics_frame
+		var spawn: Vector3 = d.scene.call("spawn_position")
+		for link: Dictionary in Case02Director.STREET_LINKS[id]:
+			# Step to the crown of the road, then straight along it to just short of the trigger.
+			var from: Transform3D = Transform3D(player.global_basis, Vector3(0, 0.3, spawn.z))
+			var run: float = float(link["z"]) - spawn.z
+			run -= signf(run) * 1.5
+			check(not player.test_move(from, Vector3(0, 0, run)), "%s: the road to %s is clear" % [id, link["to"]])
+	await _done(root)

@@ -25,7 +25,8 @@
     { "pos": [-7.85, 3.0, -2.0], "energy": 1.5, "range": 7.0 },
     { "pos": [7.85, 3.0, -1.0], "energy": 1.5, "range": 7.0 },
     { "pos": [0.0, 3.4, 2.5], "energy": 1.6, "range": 8.0 },
-    { "pos": [-3.5, 3.3, -5.4], "energy": 1.2, "range": 6.0 }
+    { "pos": [-3.5, 3.3, -5.4], "energy": 1.2, "range": 6.0 },
+    { "pos": [6.6, 2.7, 3.8], "energy": 1.0, "range": 4.5 }
   ],
   "props": [
     { "kind": "vat", "name": "CopperVat_1", "pos": [-5.0, 0.0, -2.6], "radius": 1.0, "height": 1.1 },
