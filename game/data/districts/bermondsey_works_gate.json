@@ -51,9 +51,6 @@
     { "side": "left", "z": -34.0, "text": "LOST\nA black and tan\nterrier" }
   ],
   "clutter": [
-    { "kind": "barrel", "pos": [4.6, 0.1, -15.0] },
-    { "kind": "barrel", "pos": [5.5, 0.1, -15.2] },
-    { "kind": "barrel", "pos": [4.7, 0.1, -16.2] },
     { "kind": "barrel", "pos": [6.4, 0.1, -17.2] },
     { "kind": "crate", "pos": [4.5, 0.1, -17.7], "yaw": 80.0 },
     { "kind": "crate", "pos": [5.6, 0.1, -17.9], "yaw": 70.0 },

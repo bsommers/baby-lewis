@@ -170,6 +170,53 @@ func talk() -> bool:
 	return DialogRunner.start(String(npc.get_meta("dialog", "")))
 
 
+# ---------- clues ----------
+## The nearest clue spot the player is looking at, or null.
+func focused_spot() -> Node3D:
+	if scene == null or _player == null:
+		return null
+	var best: Node3D = null
+	var best_d: float = INF
+	for n: Node in scene.get_children():
+		if n is Area3D and n.has_method("examine") and bool(n.get("focused")):
+			var d: float = (n as Node3D).global_position.distance_to(_player.global_position)
+			if d < best_d:
+				best_d = d
+				best = n as Node3D
+	return best
+
+
+func examine(spot: Node3D) -> void:
+	var item: String = String(((_case.get("spots", {}) as Dictionary).get(String(spot.name), {}) as Dictionary).get("item", ""))
+	var had: int = Casebook.item_count(item) if item != "" else 0
+	var added: PackedStringArray = spot.call("examine")
+	var lines: PackedStringArray = []
+	if item != "" and Casebook.item_count(item) > had:
+		lines.append("Taken: %s." % String(((_case.get("items", {}) as Dictionary).get(item, {}) as Dictionary).get("name", item)))
+	for id: String in added:
+		var clue: Dictionary = (_case.get("clues", {}) as Dictionary).get(id, {})
+		lines.append("%s. %s" % [String(clue.get("name", id)), String(clue.get("text", ""))])
+	if lines.is_empty():
+		lines.append("Nothing more to learn here.")
+	Events.message.emit("\n".join(lines))
+
+
+## What E does here: an unread clue first, then a person, then re-reading, then the valve.
+func interact() -> bool:
+	if DialogRunner.is_running():
+		return false
+	var spot: Node3D = focused_spot()
+	if spot != null and not bool(spot.get("examined")):
+		examine(spot)
+		return true
+	if talk():
+		return true
+	if spot != null:
+		examine(spot)
+		return true
+	return try_free_valve()
+
+
 # ---------- the boiler ----------
 func _ensure_timer() -> void:
 	if pressure != null:
@@ -216,7 +263,10 @@ func _process(_delta: float) -> void:
 func _prompt() -> String:
 	if scene == null or _player == null or DialogRunner.is_running():
 		return ""
+	var spot: Node3D = focused_spot()
 	var npc: Node3D = nearest_npc()
+	if spot != null and (npc == null or not bool(spot.get("examined"))):
+		return "[E] %s" % String(spot.call("prompt_text"))
 	if npc != null:
 		return "[E] Speak to %s" % String(npc.name).capitalize()
 	if location_id == "boiler_house" and pressure != null and not pressure.freed and not pressure.has_burst \
@@ -228,5 +278,5 @@ func _prompt() -> String:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if InputMap.has_action("interact") and event.is_action_pressed("interact"):
-		if not talk():
-			try_free_valve()
+		if interact():
+			get_viewport().set_input_as_handled()

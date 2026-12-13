@@ -65,6 +65,9 @@ func examine() -> PackedStringArray:
 	for c: String in resolve_clues():
 		if Casebook.add_clue(c, "examine"):
 			added.append(c)
+	var item: String = String((Casebook.case_data.get("spots", {}) as Dictionary).get(spot_id, {}).get("item", ""))
+	if item != "" and not examined and Casebook.item_count(item) == 0:
+		Casebook.add_item(item)
 	examined = true
 	return added
 
@@ -83,9 +86,11 @@ func _physics_process(_delta: float) -> void:
 		set_focused(false)
 		return
 	var p: Node3D = players[0]
-	var fwd: Vector3 = -cam.global_transform.basis.z
-	set_focused(is_available() and is_focused_at(global_position, p.global_position, fwd,
-		focus_radius, keen_radius, keen_eye, look_cos))
+	# Third person: range and facing are judged on the ground plane, or a spot at chest height is never
+	# "looked at" from the player's feet.
+	var flat: Vector3 = Vector3(1.0, 0.0, 1.0)
+	set_focused(is_available() and is_focused_at(global_position * flat, p.global_position * flat,
+		-cam.global_transform.basis.z * flat, focus_radius, keen_radius, keen_eye, look_cos))
 
 
 func _unhandled_input(event: InputEvent) -> void:

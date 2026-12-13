@@ -11,6 +11,9 @@ func _ready() -> void:
 	var spawn: Marker3D = get_node_or_null("Spawn") as Marker3D
 	if level != null and spawn != null and level.has_method("spawn_position"):
 		spawn.position = level.call("spawn_position")
+	for id: String in ClueProp.PLACES:
+		if get_node_or_null(id) != null:
+			add_child(ClueProp.make(id))
 
 
 func spawn_position() -> Vector3:

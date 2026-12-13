@@ -13,9 +13,12 @@ func _ready() -> void:
 	_prompt = _label(Vector2(0.5, 0.82))
 	_message = _label(Vector2(0.5, 0.08))
 	_timer = _label(Vector2(0.9, 0.05))
+	_message.custom_minimum_size.x = 900.0
+	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Events.message.connect(func(t: String) -> void:
 		_message.text = t
-		_msg_left = 5.0)
+		_msg_left = maxf(5.0, t.length() / 25.0))
 
 
 func _label(anchor: Vector2) -> Label:
