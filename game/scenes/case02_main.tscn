@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="2"]
@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://scripts/dialog/dialog_stage.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/level/case02_hud.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/investigation/deduction_screen.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/level/crale_chase.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/level/ending_screen.gd" id="9"]
 
 [node name="Case02" type="Node3D"]
 
@@ -34,3 +36,9 @@ director_path = NodePath("../Director")
 
 [node name="Deduction" type="CanvasLayer" parent="."]
 script = ExtResource("7")
+
+[node name="Chase" type="Node" parent="."]
+script = ExtResource("8")
+
+[node name="Ending" type="CanvasLayer" parent="."]
+script = ExtResource("9")

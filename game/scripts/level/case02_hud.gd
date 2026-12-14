@@ -6,6 +6,7 @@ extends CanvasLayer
 var _prompt: Label
 var _message: Label
 var _timer: Label
+var _objective: Label
 var _msg_left: float = 0.0
 
 
@@ -14,6 +15,7 @@ func _ready() -> void:
 	_message = _label(Vector2(0.5, 0.08))
 	_timer = _label(Vector2(0.9, 0.05))
 	_label(Vector2(0.08, 0.95)).text = "[J] Casebook"
+	_objective = _label(Vector2(0.5, 0.2))
 	_message.custom_minimum_size.x = 900.0
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -45,6 +47,8 @@ func _process(delta: float) -> void:
 	_msg_left -= delta
 	if _msg_left <= 0.0:
 		_message.text = ""
+	var chase: CraleChase = d.get_node_or_null(^"../Chase") as CraleChase
+	_objective.text = chase.objective() if chase != null else ""
 	var p: BoilerPressure = d.pressure
 	if p != null and p.running and not p.freed and not p.has_burst:
 		_timer.text = "BOILER  %d s" % int(ceilf(p.seconds_left()))

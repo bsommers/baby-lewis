@@ -121,6 +121,16 @@ func step(delta: float) -> void:
 		burst.emit()
 
 
+## Moves the needle so the burst is `seconds` away (the last act runs to its own clock).
+func set_seconds_left(seconds: float) -> void:
+	if freed or has_burst:
+		return
+	pressure = clampf(burst_pressure - rise_rate() * seconds, start_pressure, burst_pressure)
+	_warned.clear()
+	_check_band()
+	_update_needle()
+
+
 ## Called when the player completes the valve step. Returns false if the Casebook fact is not yet true,
 ## or the boiler has already burst.
 func free_valve() -> bool:

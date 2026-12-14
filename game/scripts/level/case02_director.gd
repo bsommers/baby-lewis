@@ -130,7 +130,8 @@ func _add_street_links(level: Node) -> void:
 
 
 func _on_travel_body(body: Node3D, to: String) -> void:
-	if body is CharacterBody3D:
+	var chase: CraleChase = get_node_or_null(^"../Chase") as CraleChase
+	if body is CharacterBody3D and not (chase != null and chase.running()):
 		go.call_deferred(to)
 
 

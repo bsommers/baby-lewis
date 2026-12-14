@@ -25,7 +25,7 @@ func _ready() -> void:
 
 
 func open() -> void:
-	if visible or DialogRunner.is_running() or Casebook.case_data.is_empty():
+	if visible or get_tree().paused or DialogRunner.is_running() or Casebook.case_data.is_empty():
 		return
 	board = Board.new()
 	result_label.text = ""
@@ -182,7 +182,8 @@ func _on_accuse(id: String) -> void:
 	if board.call("accuse", id):
 		var boiler: String = "" if Casebook.has_fact("valve_freed") or Casebook.flags.get("exploded", false) \
 				or get_tree().get_first_node_in_group("boiler") == null else " But the boiler is still climbing."
-		result_label.text = "Case solved. %s%s" % [String(Casebook.find_accusation(id).get("text", "")), boiler]
+		var face: String = "" if Casebook.flags.get("crale_runs", false) else " Now face him in the boiler house."
+		result_label.text = "Case solved. %s%s%s" % [String(Casebook.find_accusation(id).get("text", "")), face, boiler]
 	else:
 		result_label.text = "The charge does not hold. You lose a little composure."
 	_refresh()
