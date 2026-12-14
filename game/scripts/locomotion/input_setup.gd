@@ -1,7 +1,7 @@
 extends RefCounted
 ## Registers the third-person input actions at runtime (no project.godot edits needed). Safe to call repeatedly;
 ## actions that already exist (e.g. move_* and jump from project.godot) are left untouched.
-## Actions: interact, move_forward/back/left/right, jump, sprint, dodge, aim, look_left/right/up/down (gamepad right stick).
+## Actions: interact, casebook, move_forward/back/left/right, jump, sprint, dodge, aim, look_left/right/up/down (gamepad right stick).
 
 static func _key(code: Key) -> InputEventKey:
 	var e := InputEventKey.new()
@@ -38,6 +38,7 @@ static func ensure() -> void:
 		"sprint": [_key(KEY_SHIFT), _btn(JOY_BUTTON_LEFT_STICK)],
 		"dodge": [_key(KEY_CTRL), _key(KEY_C), _btn(JOY_BUTTON_B)],
 		"interact": [_key(KEY_E), _btn(JOY_BUTTON_X)],
+		"casebook": [_key(KEY_J), _btn(JOY_BUTTON_BACK)],
 		"aim": [_mouse(MOUSE_BUTTON_RIGHT), _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],
 		"look_left": [_axis(JOY_AXIS_RIGHT_X, -1.0)],
 		"look_right": [_axis(JOY_AXIS_RIGHT_X, 1.0)],

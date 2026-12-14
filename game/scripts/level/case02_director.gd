@@ -223,6 +223,7 @@ func _ensure_timer() -> void:
 		return
 	pressure = BoilerPressure.new()
 	pressure.name = "BoilerPressure"
+	pressure.add_to_group("boiler")
 	add_child(pressure)
 	beat = ExplosionBeat.new()
 	beat.name = "ExplosionBeat"

@@ -13,6 +13,7 @@ func _ready() -> void:
 	_prompt = _label(Vector2(0.5, 0.82))
 	_message = _label(Vector2(0.5, 0.08))
 	_timer = _label(Vector2(0.9, 0.05))
+	_label(Vector2(0.08, 0.95)).text = "[J] Casebook"
 	_message.custom_minimum_size.x = 900.0
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
