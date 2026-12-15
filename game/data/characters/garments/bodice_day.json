@@ -1,0 +1,9 @@
+{
+ "schema": "garment/v1",
+ "id": "bodice_day",
+ "kind": "coat",
+ "offset_m": 0.012,
+ "hem_height_frac": 0.54,
+ "tri_share": 0.28,
+ "note": "Close bodice with long sleeves, worn over skirt_plain."
+}

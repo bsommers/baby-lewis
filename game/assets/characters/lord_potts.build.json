@@ -1,0 +1,29 @@
+{
+ "bones": 31,
+ "height_m": 1.7,
+ "id": "lord_potts",
+ "seed": 1855,
+ "spring_bones": [
+  "coat_hem_fl_01",
+  "coat_hem_fl_02",
+  "coat_hem_fr_01",
+  "coat_hem_fr_02",
+  "coat_hem_bl_01",
+  "coat_hem_bl_02",
+  "coat_hem_br_01",
+  "coat_hem_br_02"
+ ],
+ "tris": {
+  "Body": 6212,
+  "Boots": 532,
+  "Coat": 4500,
+  "Eye0": 80,
+  "Eye1": 80,
+  "Iris0": 80,
+  "Iris1": 80,
+  "Tails": 640,
+  "Trousers": 2100,
+  "Whiskers": 600
+ },
+ "tris_total": 14904
+}

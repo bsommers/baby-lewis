@@ -166,7 +166,9 @@ func talk() -> bool:
 		return false
 	var missing: PackedStringArray = npc_gate_missing(String(npc.name))
 	if not missing.is_empty():
-		Events.message.emit("They will not talk to you yet.")
+		var accuse_first: bool = missing == PackedStringArray(["flag:case_solved"])
+		Events.message.emit("Be sure of your charge first: accuse him in your casebook (J)." if accuse_first \
+				else "They will not talk to you yet.")
 		return false
 	return DialogRunner.start(String(npc.get_meta("dialog", "")))
 

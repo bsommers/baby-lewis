@@ -1,0 +1,21 @@
+{
+ "bones": 23,
+ "height_m": 1.68,
+ "id": "mr_wick",
+ "seed": 1860,
+ "spring_bones": [],
+ "tris": {
+  "Body": 6126,
+  "Boots": 500,
+  "Coat": 4200,
+  "Eye0": 80,
+  "Eye1": 80,
+  "Hair": 420,
+  "Iris0": 80,
+  "Iris1": 80,
+  "Tails": 640,
+  "Trousers": 2100,
+  "Whiskers": 600
+ },
+ "tris_total": 14906
+}

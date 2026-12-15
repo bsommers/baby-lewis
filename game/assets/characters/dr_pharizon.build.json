@@ -1,0 +1,30 @@
+{
+ "bones": 31,
+ "height_m": 1.76,
+ "id": "dr_pharizon",
+ "seed": 1856,
+ "spring_bones": [
+  "coat_hem_fl_01",
+  "coat_hem_fl_02",
+  "coat_hem_fr_01",
+  "coat_hem_fr_02",
+  "coat_hem_bl_01",
+  "coat_hem_bl_02",
+  "coat_hem_br_01",
+  "coat_hem_br_02"
+ ],
+ "tris": {
+  "Body": 6150,
+  "Boots": 512,
+  "Coat": 4356,
+  "Eye0": 80,
+  "Eye1": 80,
+  "Hair": 416,
+  "Hat": 480,
+  "Iris0": 80,
+  "Iris1": 80,
+  "Tails": 640,
+  "Trousers": 2031
+ },
+ "tris_total": 14905
+}

@@ -3,7 +3,7 @@
   "id": "crale_confrontation",
   "title": "Mr Crale, the boiler house",
   "case": "case02_chocolate_factory",
-  "notes": "Case 2 beat 7. Gated on fact:motive. Present the receipt, the letter or the valve to corner him; Hale arrives and Crale bolts. The final choice sets chase_valve_first or chase_crale_first for the chase. The accusation itself is made on the deduction board (accuse_crale).",
+  "notes": "Case 2 beat 7. Gated on fact:motive and on the accusation (flag:case_solved). Present the receipt, the letter or the valve to corner him; Hale arrives and Crale bolts. The final choice sets chase_valve_first or chase_crale_first for the chase. The accusation is made on the deduction board (accuse_crale) before he can be confronted.",
   "speakers": {
     "clara": {
       "name": "Clara"

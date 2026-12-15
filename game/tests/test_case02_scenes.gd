@@ -29,14 +29,21 @@ func _space() -> PhysicsDirectSpaceState3D:
 	return (tree.root as Window).world_3d.direct_space_state
 
 
-func _solid_at(p: Vector3) -> bool:
+func _solid_at(p: Vector3, ignore: Node = null) -> bool:
 	var q: PhysicsPointQueryParameters3D = PhysicsPointQueryParameters3D.new()
 	q.position = p
+	if ignore is CollisionObject3D:
+		q.exclude = [(ignore as CollisionObject3D).get_rid()]
 	return not _space().intersect_point(q, 1).is_empty()
 
 
-func _standable(x: float, z: float) -> bool:
-	var hit: Dictionary = _space().intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x, 2.0, z), Vector3(x, -1.0, z)))
+func _standable(x: float, z: float, ignore: Node = null) -> bool:
+	var skip: Array[RID] = []
+	if ignore is CollisionObject3D:
+		skip.append((ignore as CollisionObject3D).get_rid())
+	var down: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(Vector3(x, 2.0, z), Vector3(x, -1.0, z))
+	down.exclude = skip
+	var hit: Dictionary = _space().intersect_ray(down)
 	if hit.is_empty() or (hit["position"] as Vector3).y > 0.2:
 		return false
 	var cap: CapsuleShape3D = CapsuleShape3D.new()
@@ -45,6 +52,7 @@ func _standable(x: float, z: float) -> bool:
 	var q: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
 	q.shape = cap
 	q.transform = Transform3D(Basis.IDENTITY, Vector3(x, (hit["position"] as Vector3).y + 0.9, z))
+	q.exclude = skip
 	return _space().intersect_shape(q, 1).is_empty()
 
 
@@ -146,8 +154,8 @@ func test_npc_markers_carry_their_dialog() -> void:
 			var flat: Vector3 = Vector3(spawn.x - m.global_position.x, 0.0, spawn.z - m.global_position.z).normalized()
 			var fwd: Vector3 = -m.global_transform.basis.z
 			check(fwd.dot(flat) > 0.98, "%s: %s faces the spawn" % [loc, id])
-			check(not _solid_at(m.global_position + Vector3(0, 0.9, 0)), "%s: %s stands in open space" % [loc, id])
-			check(_standable(m.global_position.x, m.global_position.z), "%s: %s has room to stand" % [loc, id])
+			check(not _solid_at(m.global_position + Vector3(0, 0.9, 0), m.get_node_or_null("Solid")), "%s: %s stands in open space" % [loc, id])
+			check(_standable(m.global_position.x, m.global_position.z, m.get_node_or_null("Solid")), "%s: %s has room to stand" % [loc, id])
 			seen += 1
 		await _free(scene)
 	check(seen == npcs.size(), "every case NPC is placed: %d of %d" % [seen, npcs.size()])

@@ -18,6 +18,9 @@ recipe (`game/data/characters/<id>.json`, schema `character.schema.json`, `chara
     tools/shot.sh res://scenes/characters/char_test.tscn out.png --size 800x800 --frames 100
 
 ## Notes
+- Every MPFB character's `.glb.import` needs `"retarget/rest_fixer/fix_silhouette/enable": true` beside the BoneMap.
+  MPFB rests in an A-pose and the clips expect a T-pose; without it, idle and walk come out wide-legged with arms forward.
+- Lower-body garments are all cut before anything deletes body faces (coat, trousers, skirt share them).
 - Bones added by the script: `coat_hem_<fl|fr|bl|br>_<01|02>` (spring chains, parent `pelvis`). `CharacterLoader.setup_springs()`
   turns them into `SpringBoneSimulator3D` settings.
 - Godot side: `game/assets/characters/*.glb.import` carry the retarget BoneMap

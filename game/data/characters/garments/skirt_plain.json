@@ -1,0 +1,11 @@
+{
+ "schema": "garment/v1",
+ "id": "skirt_plain",
+ "kind": "skirt",
+ "waist_frac": 0.61,
+ "hem_z": 0.07,
+ "hem_rx_m": 0.36,
+ "hem_ry_m": 0.33,
+ "note": "Plain full skirt, no springs: for standing and walking figures.",
+ "spring": null
+}

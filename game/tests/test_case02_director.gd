@@ -54,10 +54,13 @@ func test_room_door_travels_and_npc_talk_gates() -> void:
 	check(d.location_id == "boiler_house", "door leads to boiler_house, got %s" % d.location_id)
 	var crale: Node3D = d.scene.get_node("crale")
 	root.get_node("Player").global_position = crale.global_position
-	check(d.npc_gate_missing("crale").size() == 1, "crale is gated on fact motive")
+	check(d.npc_gate_missing("crale").size() == 2, "crale needs the motive and the accusation")
 	check(not d.talk(), "cannot talk to crale before motive")
 	Casebook.set_fact("motive")
-	check(d.talk(), "can talk to crale with motive")
+	check(not d.talk(), "the motive alone is not enough")
+	Casebook.set_fact("not_plague")
+	check(Casebook.accuse("accuse_crale", PackedStringArray()), "accuse Crale")
+	check(d.talk(), "can talk to crale once he is accused")
 	DialogRunner.stop()
 	await _done(root)
 

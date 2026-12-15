@@ -22,6 +22,9 @@ DATA = os.path.join(REPO, "game", "data", "characters")
 FINGER_PREFIXES = ("index_", "middle_", "pinky_", "ring_", "thumb_")
 COAT_BONES = {"pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r",
               "upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "thigh_l", "thigh_r"}
+TRUNK_BONES = {"pelvis", "spine_01", "spine_02"}
+LEG_BONES = {"pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r"}
+FOOT_BONES = {"calf_l", "calf_r", "foot_l", "foot_r", "ball_l", "ball_r"}
 JITTER_TARGETS = ["nose-scale-horiz", "nose-scale-depth", "chin-height", "chin-width",
                   "mouth-scale-horiz", "head-fat", "forehead-scale-vert"]
 
@@ -191,6 +194,101 @@ def group_extent(obj, group, min_w=0.5):
     return lo, hi
 
 
+def facial_region(style, x, z, front):
+    """x: offset from the head's midline in head widths; z: height in the head, 0 chin to 1 crown."""
+    side = abs(x) > 0.27 and 0.14 < z < 0.56
+    if style == "side_whiskers":
+        return side
+    if style == "mutton_chops":
+        return (abs(x) > 0.20 and 0.10 < z < 0.34) or side
+    if style == "moustache":
+        return front and abs(x) < 0.18 and 0.22 < z < 0.29
+    return (front and z < 0.24) or side  # full_beard
+
+
+def make_boots(body, rig, predicate, offset, material):
+    """A convex shell round each foot (no toes), weighted between foot and toe bones."""
+    cut = extract_faces(body, "BootCut", predicate, 0.0, material)
+    pts = [v.co.copy() for v in cut.data.vertices]
+    bpy.data.objects.remove(cut)
+    bm = bmesh.new()
+    for side in (1.0, -1.0):
+        verts = [bm.verts.new(p) for p in pts if p.x * side > 0]
+        out = bmesh.ops.convex_hull(bm, input=verts)
+        bmesh.ops.delete(bm, geom=[e for e in out["geom_interior"] if isinstance(e, bmesh.types.BMVert)], context="VERTS")
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
+    for v in bm.verts:
+        v.co += v.normal * offset
+    me = bpy.data.meshes.new("Boots")
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new("Boots", me)
+    bpy.context.collection.objects.link(obj)
+    me.materials.append(material)
+    per = []
+    for v in me.vertices:
+        x = "l" if v.co.x * rig.data.bones["foot_l"].head_local.x > 0 else "r"
+        ball = rig.data.bones["ball_" + x].head_local.y
+        toe = smoothstep((ball - v.co.y) / 0.05)  # the figure faces -Y
+        per.append({"foot_" + x: 1.0 - toe, "ball_" + x: toe})
+    set_weights(obj, per)
+    return obj
+
+
+def make_ball(name, at, radius, material):
+    """A small sphere weighted to the head."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=radius, matrix=Matrix.Translation(at))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(obj)
+    me.materials.append(material)
+    obj.vertex_groups.new(name="head").add(list(range(len(me.vertices))), 1.0, "REPLACE")
+    return obj
+
+
+def make_skirt(body, g, height, material):
+    """A bell from the waist to near the ground. It hangs from the pelvis and leans with the thighs lower down."""
+    top = g["waist_frac"] * height
+    hem = g["hem_frac"] * height if "hem_frac" in g else g["hem_z"]
+    ring = [v.co for v in body.data.vertices if abs(v.co.z - top) < 0.03
+            and any(n.startswith(("pelvis", "spine")) and w > 0.3 for n, w in vg_weights(body, v).items())]
+    cy = (min(p.y for p in ring) + max(p.y for p in ring)) / 2
+    rx0 = max(abs(p.x) for p in ring) + g.get("clearance_m", 0.03)
+    ry0 = (max(p.y for p in ring) - min(p.y for p in ring)) / 2 + g.get("clearance_m", 0.03)
+    seg, rows = 32, 10
+    bm = bmesh.new()
+    rings = []
+    for j in range(rows + 1):
+        t = j / rows
+        bell = t ** 0.8
+        rx, ry = rx0 + (g["hem_rx_m"] - rx0) * bell, ry0 + (g["hem_ry_m"] - ry0) * bell
+        rings.append([bm.verts.new(Vector((
+            math.cos(2 * math.pi * s / seg) * rx * (1.0 + 0.035 * t * (s % 2)),
+            cy + math.sin(2 * math.pi * s / seg) * ry * (1.0 + 0.035 * t * (s % 2)),
+            top + (hem - top) * t))) for s in range(seg)])
+    for r0, r1 in zip(rings, rings[1:]):
+        for s in range(seg):
+            bm.faces.new((r0[s], r1[s], r1[(s + 1) % seg], r0[(s + 1) % seg]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new("Skirt")
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(g["kind"], me)
+    bpy.context.collection.objects.link(obj)
+    me.materials.append(material)
+    per = []
+    for v in me.vertices:
+        t = g.get("leg_follow", 0.6) * smoothstep((top - v.co.z) / (top - hem))
+        left = smoothstep(0.5 + v.co.x / 0.24)
+        per.append({"pelvis": 1.0 - t, "thigh_l": t * left, "thigh_r": t * (1.0 - left)})
+    set_weights(obj, per)
+    return obj
+
+
 # ---------------------------------------------------------------- main
 def main():
     args = parse_args()
@@ -279,6 +377,13 @@ def main():
             "lm_eye_l": lm_raw["helper-l-eye"], "lm_eye_r": lm_raw["helper-r-eye"]})
         return
 
+    eye_pts = []
+    if recipe.get("eyes"):
+        for n in ("helper-l-eye", "helper-r-eye"):
+            gi = body.vertex_groups[n].index
+            pts = [v.co.copy() for v in body.data.vertices if any(g.group == gi and g.weight > 0 for g in v.groups)]
+            eye_pts.append(sum(pts, Vector()) / len(pts))
+
     # drop helper geometry (keep only the 'body' group), then non-deform groups
     bm = bmesh.new()
     bm.from_mesh(body.data)
@@ -347,6 +452,35 @@ def main():
             body, "Hair", lambda c, dom: dom in ("head",) and (c.z > (zb_front if c.y < cy else zb_back)),
             0.006, make_material("mat_hair", hair["colour"], 0.6))
 
+    H = b["height_m"]
+    facial = recipe.get("facial_hair", {"style": "none"})
+    if facial["style"] != "none":
+        lo, hi = group_extent(body, "head")
+        hw, hh = hi.x - lo.x, hi.z - lo.z
+        cx, cy = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2
+        parts["Whiskers"] = extract_faces(
+            body, "Whiskers", lambda c, dom: dom == "head" and facial_region(
+                facial["style"], (c.x - cx) / hw, (c.z - lo.z) / hh, c.y < cy),
+            0.005, make_material("mat_whiskers", facial["colour"], 0.8))
+
+    if "trousers" in garments:
+        g, col = garments["trousers"]
+        pred = lambda c, dom: dom in LEG_BONES and c.z >= 0.06 * H  # noqa: E731
+        parts["Trousers"] = extract_faces(body, "Trousers", pred, g["offset_m"], make_material("mat_trousers", col, 0.95))
+    if "boots" in garments:
+        g, col = garments["boots"]
+        pred_b = lambda c, dom: dom in FOOT_BONES and c.z < 0.085 * H  # noqa: E731
+        parts["Boots"] = make_boots(body, rig, pred_b, g["offset_m"], make_material("mat_boots", col, 0.5))
+
+    if "skirt" in garments:
+        g, col = garments["skirt"]
+        parts["Skirt"] = make_skirt(body, g, H, make_material("mat_skirt", col, 0.95))
+
+    # measured at the waist, so before the coat takes those faces
+    if "tails" in garments:
+        g, col = garments["tails"]
+        parts["Tails"] = make_skirt(body, g, H, make_material("mat_tails", col, 0.95))
+
     # coat
     chain_info = []
     if "coat" in garments:
@@ -356,6 +490,16 @@ def main():
         coat = extract_faces(body, "Coat", pred, g["offset_m"], make_material("mat_coat", col, 0.95))
         delete_faces_like(body, pred)
         parts["Coat"] = coat
+
+    # the legs and feet go only now: the coat is cut from the same thigh faces
+    if "boots" in garments:
+        delete_faces_like(body, pred_b)
+    if "trousers" in garments:
+        delete_faces_like(body, pred)
+
+    if "skirt" in garments:
+        waist = garments["skirt"][0]["waist_frac"] * H
+        delete_faces_like(body, lambda c, dom: dom in LEG_BONES | TRUNK_BONES and c.z < waist - 0.02)
 
     # hat (lathe)
     if "hat" in garments:
@@ -397,6 +541,11 @@ def main():
         hv.add(list(range(len(me.vertices))), 1.0, "REPLACE")
         parts["Hat"] = hat
 
+    for i, p in enumerate(eye_pts):
+        at = (p - Vector((0, 0, zmin))) * k
+        for name, r, fwd, col in (("Eye", 0.0115, 0.0, "#b9b2a8"), ("Iris", 0.0055, 0.0085, "#2a1d14")):
+            parts[f"{name}{i}"] = make_ball(f"{name}{i}", at + Vector((0, -fwd, 0)), r, make_material(f"mat_{name}{i}", col, 0.3))
+
     # triangle budget allocation ------------------------------------
     budget = recipe["budgets"]["tris"]
     used = tri_count(parts["Hat"]) if "Hat" in parts else 0
@@ -407,7 +556,10 @@ def main():
         decimate_to(parts["Coat"], int(avail * share_coat))
     if "Hair" in parts:
         decimate_to(parts["Hair"], int(avail * share_hair))
-    other = sum(tri_count(parts[n]) for n in ("Coat", "Hair") if n in parts)
+    for n, share in (("Trousers", 0.14), ("Boots", 0.10), ("Whiskers", 0.04)):
+        if n in parts:
+            decimate_to(parts[n], int(avail * share))
+    other = sum(tri_count(o) for n, o in parts.items() if n != "Hat")
     decimate_to(body, int((budget - used - other) * 0.985))
     for o in [body] + list(parts.values()):
         for m in list(o.modifiers):
@@ -477,7 +629,7 @@ def main():
 
     # finalise meshes -------------------------------------------------
     for name, o in [("Body", body)] + list(parts.items()):
-        smooth = name in ("Body", "Hair")
+        smooth = name in ("Body", "Hair", "Whiskers", "Trousers", "Boots") or name.startswith(("Eye", "Iris"))
         o.data.polygons.foreach_set("use_smooth", [smooth] * len(o.data.polygons))
         o.data.update()
         add_armature_mod(o, rig)

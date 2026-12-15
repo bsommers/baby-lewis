@@ -9,7 +9,7 @@ signal chase_over(caught: bool)
 signal case_ended(caught: bool, saved: bool)
 
 const DIALOG: String = "crale_confrontation"
-const BODY_GLB: String = "res://assets/characters/crowd_man_01.glb"
+const BODY_GLB: String = "res://assets/characters/mr_crale.glb"
 ## The Works street: Clara comes out of the works at CLARA_Z; he sets off from START_Z for the gate at END_Z.
 const CLARA_Z: float = -42.0
 const START_Z: float = -36.0
@@ -79,8 +79,7 @@ func begin(choice: String) -> void:
 	started = true
 	first = choice
 	elapsed = 0.0
-	# He has confessed, and told her about the valve.
-	Casebook.flags["case_solved"] = true
+	# He has confessed, and told her about the valve. The case was solved by her accusation, which came first.
 	Casebook.add_clue("wedged_valve", "dialog")
 	var boiler: BoilerPressure = _director.pressure
 	if boiler != null:
@@ -198,24 +197,8 @@ func _spawn_body(at: Vector3, clip: String) -> void:
 	_play(clip)
 
 
-## The stand-in figure has no shoes, and the street is dark: give him boots, and a light at his back to chase.
+## The street is dark: give him a light at his back to chase.
 func _dress() -> void:
-	var leather: StandardMaterial3D = StandardMaterial3D.new()
-	leather.albedo_color = Color(0.04, 0.03, 0.025)
-	leather.roughness = 0.45
-	var shape: CapsuleMesh = CapsuleMesh.new()
-	shape.radius = 0.068
-	shape.height = 0.3
-	shape.material = leather
-	for bone: String in ["LeftFoot", "RightFoot"]:
-		var foot: BoneAttachment3D = BoneAttachment3D.new()
-		foot.name = "Boot" + bone
-		foot.bone_name = bone
-		CharacterLoader.find_skeleton(body).add_child(foot)
-		var boot: MeshInstance3D = MeshInstance3D.new()
-		boot.mesh = shape
-		boot.position = Vector3(0, 0.08, 0)
-		foot.add_child(boot)
 	var rim: OmniLight3D = OmniLight3D.new()
 	rim.position = Vector3(0.3, 2.1, -0.8)
 	rim.light_color = Color("#FFC98A")

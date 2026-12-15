@@ -1,0 +1,53 @@
+{
+ "schema": "character/v1",
+ "id": "hannah_penhallow",
+ "seed": 1862,
+ "body": {
+  "age_years": 34,
+  "gender": 0.0,
+  "height_m": 1.66,
+  "build": {
+   "muscle": 0.35,
+   "weight": 0.45,
+   "proportions": 0.5
+  }
+ },
+ "face": {
+  "jitter": 0.12
+ },
+ "skin": {
+  "tone": "#d9b49b"
+ },
+ "hair": {
+  "style": "cap",
+  "colour": "#4a3020"
+ },
+ "clothing": [
+  {
+   "garment": "bodice_day",
+   "colour": "#55545a"
+  },
+  {
+   "garment": "skirt_plain",
+   "colour": "#4c4b52"
+  },
+  {
+   "garment": "boots_ankle",
+   "colour": "#15100d"
+  },
+  {
+   "garment": "cap_plain",
+   "colour": "#d8d4c8"
+  }
+ ],
+ "eyes": true,
+ "rig": {
+  "kind": "game_engine",
+  "fingers": false,
+  "spring_chains": 0
+ },
+ "budgets": {
+  "tris": 14000,
+  "bones": 55
+ }
+}

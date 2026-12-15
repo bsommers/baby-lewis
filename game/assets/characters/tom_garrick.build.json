@@ -1,0 +1,20 @@
+{
+ "bones": 23,
+ "height_m": 1.8,
+ "id": "tom_garrick",
+ "seed": 1861,
+ "spring_bones": [],
+ "tris": {
+  "Body": 6532,
+  "Boots": 512,
+  "Coat": 3785,
+  "Eye0": 80,
+  "Eye1": 80,
+  "Hair": 380,
+  "Hat": 480,
+  "Iris0": 80,
+  "Iris1": 80,
+  "Trousers": 1891
+ },
+ "tris_total": 13900
+}

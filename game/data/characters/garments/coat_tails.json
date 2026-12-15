@@ -1,0 +1,13 @@
+{
+ "schema": "garment/v1",
+ "id": "coat_tails",
+ "kind": "tails",
+ "waist_frac": 0.6,
+ "hem_frac": 0.33,
+ "hem_rx_m": 0.28,
+ "hem_ry_m": 0.24,
+ "clearance_m": 0.06,
+ "leg_follow": 0.85,
+ "note": "Skirt of a frock coat: a short bell from the waist to the knee, over coat_frock and trousers.",
+ "spring": null
+}

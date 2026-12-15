@@ -34,6 +34,8 @@ func _confront(root: Node, choice: String) -> void:
 	var d: Case02Director = _dir(root)
 	for f: String in ["works_known", "tainted_in_works", "motive"]:
 		Casebook.set_fact(f)
+	Casebook.set_fact("not_plague")
+	check(Casebook.accuse("accuse_crale", PackedStringArray()), "accuse him first")
 	Casebook.add_clue("chemist_receipt", "examine")
 	d.go("boiler_house")
 	await _frames(2)
@@ -90,7 +92,6 @@ func test_chase_him_first_catch_then_valve() -> void:
 	var c: CraleChase = _chase(root)
 	var d: Case02Director = _dir(root)
 	check(c.started and c.first == "crale", "the chase is on")
-	check(bool(Casebook.flags.get("case_solved", false)), "his confession solves the case")
 	check(d.nearest_npc() == null, "nobody left to talk to")
 	check(is_equal_approx(d.pressure.seconds_left(), CraleChase.BOILER_CHASE_FIRST), "boiler clock reset")
 	d.scene.get_node("Level").emit_signal("exit_requested", "works_gate")
@@ -168,4 +169,21 @@ func test_his_way_out_is_clear() -> void:
 	await _frames(3)
 	var street: Transform3D = Transform3D(Basis.IDENTITY, Vector3(0, 0.3, CraleChase.CLARA_Z))
 	check(not player.test_move(street, Vector3(0, 0, CraleChase.END_Z - CraleChase.CLARA_Z - 0.5)), "the street is clear")
+	await _done(root)
+
+
+func test_everyone_to_talk_to_has_a_body() -> void:
+	var root: Node = await _boot()
+	var d: Case02Director = _dir(root)
+	var seen: int = 0
+	for place: String in ["palace_yard", "works_gate", "boiler_house"]:
+		d.go(place, true)
+		await _frames(2)
+		for n: Node in tree.get_nodes_in_group("npc"):
+			if not d.scene.is_ancestor_of(n):
+				continue
+			seen += 1
+			var figure: Node = _chase(root).body if n.name == "crale" else n.get_node_or_null("Figure")
+			check(figure != null and CharacterLoader.find_skeleton(figure) != null, "%s has a body" % n.name)
+	check(seen == 6, "six people to talk to, saw %d" % seen)
 	await _done(root)

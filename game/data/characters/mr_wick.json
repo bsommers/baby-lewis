@@ -1,0 +1,57 @@
+{
+ "schema": "character/v1",
+ "id": "mr_wick",
+ "seed": 1860,
+ "body": {
+  "age_years": 58,
+  "gender": 1.0,
+  "height_m": 1.68,
+  "build": {
+   "muscle": 0.3,
+   "weight": 0.55,
+   "proportions": 0.5
+  }
+ },
+ "face": {
+  "jitter": 0.12
+ },
+ "skin": {
+  "tone": "#d2a98c"
+ },
+ "hair": {
+  "style": "cap",
+  "colour": "#8d8880"
+ },
+ "clothing": [
+  {
+   "garment": "jacket_short",
+   "colour": "#1d1c20"
+  },
+  {
+   "garment": "trousers_plain",
+   "colour": "#4a474d"
+  },
+  {
+   "garment": "boots_ankle",
+   "colour": "#100d0b"
+  },
+  {
+   "garment": "coat_tails",
+   "colour": "#1d1c20"
+  }
+ ],
+ "eyes": true,
+ "rig": {
+  "kind": "game_engine",
+  "fingers": false,
+  "spring_chains": 0
+ },
+ "budgets": {
+  "tris": 15000,
+  "bones": 55
+ },
+ "facial_hair": {
+  "style": "side_whiskers",
+  "colour": "#8d8880"
+ }
+}

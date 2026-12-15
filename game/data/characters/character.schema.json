@@ -263,6 +263,10 @@
       "description": "clip set used by the Godot AnimationTree",
       "additionalProperties": true
     },
+    "eyes": {
+      "type": "boolean",
+      "description": "add simple eyeballs (the base mesh has empty sockets once the helpers are dropped)"
+    },
     "facial_hair": {
       "type": "object",
       "additionalProperties": false,
@@ -270,7 +274,7 @@
         "style",
         "colour"
       ],
-      "description": "optional. Recorded in the recipe and the cast bible; the MPFB builder does not render it yet (face-hair mesh is a backlog item).",
+      "description": "optional. Recorded in the recipe and the cast bible; the MPFB builder renders it as a shell over the face.",
       "properties": {
         "style": {
           "enum": [

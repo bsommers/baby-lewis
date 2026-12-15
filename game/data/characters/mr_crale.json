@@ -1,0 +1,61 @@
+{
+ "schema": "character/v1",
+ "id": "mr_crale",
+ "seed": 1863,
+ "body": {
+  "age_years": 46,
+  "gender": 1.0,
+  "height_m": 1.82,
+  "build": {
+   "muscle": 0.45,
+   "weight": 0.35,
+   "proportions": 0.5
+  }
+ },
+ "face": {
+  "jitter": 0.12
+ },
+ "skin": {
+  "tone": "#cdab91"
+ },
+ "hair": {
+  "style": "cap",
+  "colour": "#15100c"
+ },
+ "clothing": [
+  {
+   "garment": "coat_frock",
+   "colour": "#17181d"
+  },
+  {
+   "garment": "trousers_plain",
+   "colour": "#56565e"
+  },
+  {
+   "garment": "boots_ankle",
+   "colour": "#0c0a09"
+  },
+  {
+   "garment": "hat_bowler",
+   "colour": "#121116"
+  },
+  {
+   "garment": "coat_tails",
+   "colour": "#17181d"
+  }
+ ],
+ "eyes": true,
+ "rig": {
+  "kind": "game_engine",
+  "fingers": false,
+  "spring_chains": 4
+ },
+ "budgets": {
+  "tris": 15000,
+  "bones": 55
+ },
+ "facial_hair": {
+  "style": "moustache",
+  "colour": "#15100c"
+ }
+}

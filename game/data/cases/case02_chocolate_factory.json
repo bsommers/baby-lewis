@@ -404,7 +404,7 @@
         "item:pastille_tin"
       ],
       "crale": [
-        "fact:motive"
+        "fact:motive", "flag:case_solved"
       ]
     }
   }

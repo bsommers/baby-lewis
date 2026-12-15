@@ -139,8 +139,7 @@ func test_case_is_winnable_as_far_as_the_explosion() -> void:
 	s.call("close")
 	check(Casebook.has_fact("motive"), "motive found")
 	root.get_node("Player").global_position = (d.scene.get_node("crale") as Node3D).global_position
-	check(d.talk(), "Crale will talk")
-	DialogRunner.stop()
+	check(not d.talk(), "Crale waits for the accusation")
 	s.call("open")
 	_link(s, ["clue:members_same_hour", "clue:no_rice_water"])
 	_accuse(s, "accuse_crale")
@@ -149,6 +148,8 @@ func test_case_is_winnable_as_far_as_the_explosion() -> void:
 	check("boiler" in (s.get("result_label") as Label).text, "it warns that the boiler is still climbing")
 	check(s.call("accuse_button", "accuse_crale") == null, "nothing left to accuse")
 	s.call("close")
+	check(d.talk(), "Crale will talk once accused")
+	DialogRunner.stop()
 	d.pressure.step(d.pressure.duration + 1.0)
 	check(bool(Casebook.flags.get("exploded", false)), "the boiler goes up")
 	await _done(root)

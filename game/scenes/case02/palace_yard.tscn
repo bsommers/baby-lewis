@@ -51,11 +51,14 @@ shape = SubResource("Sphere_spot")
 [node name="steward" type="Marker3D" parent="." groups=["npc"]]
 transform = Transform3D(-0.9067, 0, -0.4217, 0, 1, 0, 0.4217, 0, -0.9067, -7, 0.12, -5.6)
 metadata/dialog = "steward_interview"
+metadata/body = "mr_wick"
 
 [node name="pharizon" type="Marker3D" parent="." groups=["npc"]]
 transform = Transform3D(-0.9806, 0, -0.1961, 0, 1, 0, 0.1961, 0, -0.9806, -6.8, 0.12, -16)
 metadata/dialog = "pharizon_interview"
+metadata/body = "dr_pharizon"
 
 [node name="potts" type="Marker3D" parent="." groups=["npc"]]
 transform = Transform3D(-0.2873, 0, 0.9578, 0, 1, 0, -0.9578, 0, -0.2873, 7, 0.12, 0)
 metadata/dialog = "potts_interview"
+metadata/body = "lord_potts"

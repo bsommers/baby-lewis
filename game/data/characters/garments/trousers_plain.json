@@ -1,0 +1,8 @@
+{
+ "schema": "garment/v1",
+ "id": "trousers_plain",
+ "kind": "trousers",
+ "offset_m": 0.007,
+ "note": "Offset shell cut from hips and legs, down to the ankle.",
+ "spring": null
+}
