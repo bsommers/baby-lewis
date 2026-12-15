@@ -13,6 +13,8 @@ const CASE_ID: String = "case02_chocolate_factory"
 const SCENE_DIR: String = "res://scenes/case02"
 const TALK_RANGE: float = 2.6
 const VALVE_RANGE: float = 2.6
+## Anyone below this has left the world by some hole, and is put back.
+const FALL_LIMIT: float = -4.0
 ## Gauge dial max and burst pressure, so the needle sits in the red when the timer is.
 const GAUGE_MAX: float = 80.0
 ## Street-end travel: location -> [{to, z}] (z along the street; a trigger spans the road).
@@ -254,6 +256,13 @@ func try_free_valve() -> bool:
 		return false
 	Casebook.set_fact("valve_freed")
 	return true
+
+
+func _physics_process(_delta: float) -> void:
+	if scene != null and _player != null and _player.global_position.y < FALL_LIMIT:
+		_player.global_position = scene.call("spawn_position") + Vector3(0, 0.1, 0)
+		if "velocity" in _player:
+			_player.set("velocity", Vector3.ZERO)
 
 
 func _process(_delta: float) -> void:

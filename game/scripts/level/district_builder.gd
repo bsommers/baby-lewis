@@ -193,6 +193,9 @@ func _side(side: String, sx: float) -> void:
 			var depth: float = float(seg["depth"])
 			var f2: Node3D = _facade("%s_%s" % [side, gap], Vector3(sx * (line + depth), 0.0, mid), -sx * 90.0)
 			_building(f2, {"storeys": 3, "roof": "pitched", "trade": "house"}, w + 0.6)
+			# the neighbours are shallower than the gap: close its sides so nobody gets round behind them
+			for edge: float in [z + 0.1, z - w - 0.1]:
+				_fence(Vector2(sx * line, edge), Vector2(sx * (line + depth), edge))
 			if gap == "court":
 				_laundry(sx, mid, w, line)
 				# an open door at the end of the court, spilling light on the setts
@@ -222,6 +225,20 @@ func _ends() -> void:
 	for x: float in [-4.0, 4.0]:
 		var n: Node3D = _facade("near_%d" % int(x), Vector3(x, 0.0, z1), 180.0)
 		_building(n, {"storeys": 3, "roof": "parapet", "trade": "house"}, 8.0)
+	# the far lanes, and last the edge of the ground itself
+	for x: float in [-5.3, -2.9, 2.9, 5.3]:
+		_fence(Vector2(x, z0), Vector2(x, z0 - 10.0))
+	for x: float in [-20.0, 20.0]:
+		_fence(Vector2(x, z0 - 10.0), Vector2(x, z1))
+	for z: float in [z0 - 10.0, z1]:
+		_fence(Vector2(-20.0, z), Vector2(20.0, z))
+
+
+## An unseen wall between two ground points (x, z), along one axis.
+func _fence(a: Vector2, b: Vector2) -> void:
+	var mid: Vector2 = (a + b) * 0.5
+	var run: Vector2 = (b - a).abs()
+	_collide(Vector3(mid.x, 3.0, mid.y), Vector3(maxf(run.x, 0.2), 6.0, maxf(run.y, 0.2)))
 
 
 func _facade(id: String, pos: Vector3, yaw_deg: float) -> Node3D:

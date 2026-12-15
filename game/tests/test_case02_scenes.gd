@@ -159,3 +159,55 @@ func test_npc_markers_carry_their_dialog() -> void:
 			seen += 1
 		await _free(scene)
 	check(seen == npcs.size(), "every case NPC is placed: %d of %d" % [seen, npcs.size()])
+
+
+## Floods out from the spawn with a walker-sized capsule: nowhere it can get to may lack ground, and it may not
+## get behind the buildings.
+func test_nobody_can_walk_off_the_world() -> void:
+	const CELL: float = 0.4
+	for loc: String in LOCATIONS:
+		var scene: Node3D = await _load(loc)
+		var cap: CapsuleShape3D = CapsuleShape3D.new()
+		cap.radius = 0.25
+		cap.height = 1.4
+		var q: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
+		q.shape = cap
+		var start: Vector3 = (scene.get_node("Spawn") as Marker3D).global_position
+		var first: Vector2i = Vector2i(roundi(start.x / CELL), roundi(start.z / CELL))
+		var seen: Dictionary = {first: true}
+		var open: Array[Vector2i] = [first]
+		var leak: String = ""
+		while not open.is_empty() and leak == "":
+			var at: Vector2i = open.pop_back()
+			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var to: Vector2i = at + step
+				if seen.has(to):
+					continue
+				seen[to] = true
+				var p: Vector3 = Vector3(to.x * CELL, 1.1, to.y * CELL)
+				q.transform = Transform3D(Basis.IDENTITY, p)
+				if not _space().intersect_shape(q, 1).is_empty():
+					continue
+				var down: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(p, p + Vector3.DOWN * 3.0)
+				var behind: bool = false
+				var level: Node = scene.get_node("Level")
+				if "data" in level and (level.get("data") as Dictionary).has("building_line"):
+					var d: Dictionary = level.get("data")
+					# Past the building line is only allowed inside a court or side street.
+					behind = p.z >= float(d["z_end"]) and absf(p.x) > float(d["building_line"]) + 0.5 and not _in_gap(d, p)
+				if _space().intersect_ray(down).is_empty() or behind:
+					leak = "(%.1f, %.1f)" % [p.x, p.z]
+					break
+				open.append(to)
+		check(leak == "", "%s: the walker gets out at %s" % [loc, leak])
+		await _free(scene)
+
+
+func _in_gap(d: Dictionary, p: Vector3) -> bool:
+	var z: float = float(d["z_start"])
+	for seg: Dictionary in d["left" if p.x < 0.0 else "right"]:
+		var w: float = float(seg["width"])
+		if p.z <= z and p.z >= z - w:
+			return String(seg.get("gap", "")) != ""
+		z -= w
+	return false

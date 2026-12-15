@@ -150,3 +150,14 @@ func test_street_ends_are_reachable_from_spawn() -> void:
 			run -= signf(run) * 1.5
 			check(not player.test_move(from, Vector3(0, 0, run)), "%s: the road to %s is clear" % [id, link["to"]])
 	await _done(root)
+
+
+func test_a_fall_puts_the_player_back() -> void:
+	var root: Node = await _boot()
+	var d: Case02Director = _dir(root)
+	var player: Node3D = root.get_node("Player") as Node3D
+	player.global_position = Vector3(0, -30, 0)
+	await tree.physics_frame
+	await tree.physics_frame
+	check(player.global_position.distance_to(d.scene.call("spawn_position")) < 1.0, "back at the spawn")
+	await _done(root)
