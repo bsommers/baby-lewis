@@ -14,6 +14,8 @@ from mathutils import Vector, Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import menswear  # noqa: E402
+import neckwear  # noqa: E402
 import schema_validate  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -463,10 +465,17 @@ def main():
                 facial["style"], (c.x - cx) / hw, (c.z - lo.z) / hh, c.y < cy),
             0.005, make_material("mat_whiskers", facial["colour"], 0.8))
 
-    if "trousers" in garments:
+    men = "trousers" in garments  # loose trousers, and coats that stop at the hips (tails hang below)
+    if men:
         g, col = garments["trousers"]
         pred = lambda c, dom: dom in LEG_BONES and c.z >= 0.06 * H  # noqa: E731
-        parts["Trousers"] = extract_faces(body, "Trousers", pred, g["offset_m"], make_material("mat_trousers", col, 0.95))
+        mat_tr = make_material("mat_trousers", col, 0.95)
+        parts["Trousers"] = menswear.trousers(neckwear.snapshot(body), H, mat_tr, set_weights)
+        parts["Seat"] = extract_faces(
+            body, "Seat", lambda c, dom: dom in LEG_BONES | TRUNK_BONES and 0.46 * H <= c.z < 0.60 * H,
+            g["offset_m"], mat_tr)
+        for n in ("Trousers", "Seat"):
+            menswear.flatten_front(parts[n], neckwear.snapshot(body), H)
     if "boots" in garments:
         g, col = garments["boots"]
         pred_b = lambda c, dom: dom in FOOT_BONES and c.z < 0.085 * H  # noqa: E731
@@ -476,10 +485,10 @@ def main():
         g, col = garments["skirt"]
         parts["Skirt"] = make_skirt(body, g, H, make_material("mat_skirt", col, 0.95))
 
-    # measured at the waist, so before the coat takes those faces
-    if "tails" in garments:
-        g, col = garments["tails"]
-        parts["Tails"] = make_skirt(body, g, H, make_material("mat_tails", col, 0.95))
+    # neckline and the untouched figure, for the collar and neckwear
+    wear = recipe.get("neckwear") if "coat" in garments else None
+    line = neckwear.Neckline(rig) if wear else None
+    body_snap = neckwear.snapshot(body) if wear else None
 
     # coat
     chain_info = []
@@ -487,15 +496,25 @@ def main():
         g, col = garments["coat"]
         hem_z = g["hem_height_frac"] * H
         pred = lambda c, dom: dom in COAT_BONES and c.z >= hem_z  # noqa: E731
-        coat = extract_faces(body, "Coat", pred, g["offset_m"], make_material("mat_coat", col, 0.95))
-        delete_faces_like(body, pred)
+        if men:  # the hem applies to the trunk only: sleeves reach below it
+            arms = ("clavicle", "upperarm", "lowerarm")
+            pred = lambda c, dom: dom in COAT_BONES and (c.z >= hem_z or dom.startswith(arms))  # noqa: E731
+        cut, under = pred, pred
+        if men:  # cut a little low; trim_hem levels the edge after decimation
+            cut = lambda c, dom: pred(c, dom) or (dom in COAT_BONES and c.z >= hem_z - 0.03)  # noqa: E731
+        if line:  # the coat takes the neck faces too and is trimmed smooth later; the body keeps a rim under it
+            base = cut
+            cut = lambda c, dom: base(c, dom) or (dom == "neck_01" and c.z >= hem_z)  # noqa: E731
+            under = lambda c, dom: pred(c, dom) and not line.above(c, 0.035)  # noqa: E731
+        coat = extract_faces(body, "Coat", cut, g["offset_m"], make_material("mat_coat", col, 0.95))
+        delete_faces_like(body, under)
         parts["Coat"] = coat
 
     # the legs and feet go only now: the coat is cut from the same thigh faces
-    if "boots" in garments:
-        delete_faces_like(body, pred_b)
-    if "trousers" in garments:
-        delete_faces_like(body, pred)
+    if "boots" in garments:  # men keep the soles inside the boots, so the body still stands on the floor
+        delete_faces_like(body, (lambda c, dom: pred_b(c, dom) and c.z > 0.022) if men else pred_b)
+    if men:
+        delete_faces_like(body, lambda c, dom: dom in LEG_BONES and c.z >= 0.06 * H)
 
     if "skirt" in garments:
         waist = garments["skirt"][0]["waist_frac"] * H
@@ -556,9 +575,20 @@ def main():
         decimate_to(parts["Coat"], int(avail * share_coat))
     if "Hair" in parts:
         decimate_to(parts["Hair"], int(avail * share_hair))
-    for n, share in (("Trousers", 0.14), ("Boots", 0.10), ("Whiskers", 0.04)):
+    for n, share in (("Seat", 0.04), ("Boots", 0.10), ("Whiskers", 0.04)):
         if n in parts:
             decimate_to(parts[n], int(avail * share))
+    if men and "Coat" in parts:
+        hem_coat = garments["coat"][0]["hem_height_frac"] * H
+        menswear.trim_hem(parts["Coat"], hem_coat)
+        if "tails" in garments:
+            g, col = garments["tails"]
+            parts["Tails"] = menswear.tails(g, neckwear.snapshot(parts["Coat"]), hem_coat, H,
+                                            make_material("mat_tails", col, 0.95), set_weights, smoothstep)
+    if wear:
+        line.trim(parts["Coat"])
+        parts["Neckwear"] = neckwear.build(wear, line, body_snap, neckwear.snapshot(parts["Coat"]),
+                                           make_material, set_weights)
     other = sum(tri_count(o) for n, o in parts.items() if n != "Hat")
     decimate_to(body, int((budget - used - other) * 0.985))
     for o in [body] + list(parts.values()):
@@ -568,9 +598,10 @@ def main():
     # spring chains on the coat hem ----------------------------------
     n_chains = recipe["rig"].get("spring_chains", 0) if "Coat" in parts else 0
     if n_chains:
-        coat = parts["Coat"]
-        g = garments["coat"][0]
-        hem_z = g["hem_height_frac"] * H
+        if "Tails" in parts:
+            coat, hem_z = parts["Tails"], garments["tails"][0]["hem_frac"] * H
+        else:
+            coat, hem_z = parts["Coat"], garments["coat"][0]["hem_height_frac"] * H
         pelvis_head = rig.data.bones["pelvis"].head_local
         z_start = 0.50 * H
         cx, cy = pelvis_head.x, pelvis_head.y
@@ -629,7 +660,7 @@ def main():
 
     # finalise meshes -------------------------------------------------
     for name, o in [("Body", body)] + list(parts.items()):
-        smooth = name in ("Body", "Hair", "Whiskers", "Trousers", "Boots") or name.startswith(("Eye", "Iris"))
+        smooth = name in ("Body", "Hair", "Whiskers", "Trousers", "Seat", "Boots") or name.startswith(("Eye", "Iris"))
         o.data.polygons.foreach_set("use_smooth", [smooth] * len(o.data.polygons))
         o.data.update()
         add_armature_mod(o, rig)

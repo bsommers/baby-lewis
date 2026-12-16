@@ -14,10 +14,15 @@
   "coat_hem_br_02"
  ],
  "tris": {
-  "Body": 7538,
-  "Coat": 3455,
+  "Body": 3546,
+  "Boots": 500,
+  "Coat": 3339,
   "Hair": 412,
-  "Hat": 480
+  "Hat": 480,
+  "Neckwear": 1232,
+  "Seat": 459,
+  "Tails": 616,
+  "Trousers": 1360
  },
- "tris_total": 11885
+ "tris_total": 11944
 }

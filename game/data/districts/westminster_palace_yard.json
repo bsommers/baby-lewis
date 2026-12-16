@@ -66,6 +66,9 @@
     { "side": "right", "z_from": -8.0, "z_to": -17.5 },
     { "side": "right", "z_from": -37.0, "z_to": -48.5 }
   ],
+  "models": [
+    {"name": "HansomCab", "path": "res://assets/props/vehicles/horse_and_cab.glb", "pos": [3.8, 0.0, -33.0]}
+  ],
   "fog_banks": [
     { "pos": [0.0, 1.0, -18.0], "size": [14.0, 2.0, 14.0], "density": 0.06 },
     { "pos": [0.0, 1.5, -46.0], "size": [18.0, 4.0, 16.0], "density": 0.11 },

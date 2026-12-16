@@ -15,9 +15,13 @@
   "skin": {"tone": "#c79a7b"},
   "hair": {"style": "cap", "colour": "#3b2a1e"},
   "clothing": [
-    {"garment": "coat_frock", "colour": "#4a4742"},
-    {"garment": "hat_bowler", "colour": "#2b2724"}
+    {"garment": "coat_frock", "colour": "#5a5346"},
+    {"garment": "hat_bowler", "colour": "#2b2724"},
+    {"garment": "trousers_plain", "colour": "#3f4658"},
+    {"garment": "boots_ankle", "colour": "#1a1410"},
+    {"garment": "coat_tails", "colour": "#5a5346"}
   ],
+  "neckwear": {"style": "four_in_hand", "colour": "#27477a", "colour2": "#d9cfae", "waistcoat": "#7d6f55"},
   "rig": {"kind": "game_engine", "fingers": false, "spring_chains": 4},
   "budgets": {"tris": 12000, "bones": 55}
 }

@@ -5,16 +5,18 @@
  "seed": 1861,
  "spring_bones": [],
  "tris": {
-  "Body": 6532,
+  "Body": 5669,
   "Boots": 512,
-  "Coat": 3785,
+  "Coat": 3619,
   "Eye0": 80,
   "Eye1": 80,
   "Hair": 380,
   "Hat": 480,
   "Iris0": 80,
   "Iris1": 80,
-  "Trousers": 1891
+  "Neckwear": 1032,
+  "Seat": 540,
+  "Trousers": 1360
  },
- "tris_total": 13900
+ "tris_total": 13912
 }

@@ -25,11 +25,11 @@
  "clothing": [
   {
    "garment": "bodice_day",
-   "colour": "#55545a"
+   "colour": "#7a3456"
   },
   {
    "garment": "skirt_plain",
-   "colour": "#4c4b52"
+   "colour": "#6f2d4d"
   },
   {
    "garment": "boots_ankle",
@@ -41,6 +41,7 @@
   }
  ],
  "eyes": true,
+ "neckwear": {"style": "flat_collar", "colour": "#2c1d22"},
  "rig": {
   "kind": "game_engine",
   "fingers": false,

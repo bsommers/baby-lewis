@@ -8,47 +8,47 @@ Machine view: [manifest.json](manifest.json). Statuses: concept, approved, built
 | type | entries | concept | approved | built | planned | size |
 |---|---:|---:|---:|---:|---:|---:|
 | [agent-config](#agent-config) | 2 | 0 | 0 | 2 | 0 | 6.0 KB |
-| [animation-clip](#animation-clip) | 1 | 0 | 0 | 1 | 0 | 768.6 KB |
+| [animation-clip](#animation-clip) | 1 | 0 | 0 | 1 | 0 | 964.6 KB |
 | [audio-cue](#audio-cue) | 10 | 0 | 0 | 0 | 10 | 0 B |
-| [audio-manifest](#audio-manifest) | 1 | 0 | 0 | 1 | 0 | 3.5 KB |
+| [audio-manifest](#audio-manifest) | 2 | 0 | 0 | 2 | 0 | 6.4 KB |
 | [audio-prompt](#audio-prompt) | 1 | 0 | 0 | 1 | 0 | 7.9 KB |
-| [bible](#bible) | 11 | 10 | 1 | 0 | 0 | 50.9 KB |
-| [bonemap](#bonemap) | 2 | 0 | 0 | 2 | 0 | 4.5 KB |
+| [bible](#bible) | 13 | 12 | 1 | 0 | 0 | 56.6 KB |
+| [bonemap](#bonemap) | 3 | 0 | 0 | 3 | 0 | 6.5 KB |
 | [brand-graphic](#brand-graphic) | 29 | 0 | 0 | 29 | 0 | 357.4 KB |
-| [build-record](#build-record) | 2 | 0 | 0 | 2 | 0 | 1.7 KB |
-| [case-data](#case-data) | 2 | 0 | 0 | 2 | 0 | 8.4 KB |
+| [build-record](#build-record) | 8 | 0 | 0 | 8 | 0 | 3.7 KB |
+| [case-data](#case-data) | 3 | 0 | 0 | 3 | 0 | 21.5 KB |
 | [catalogue](#catalogue) | 1 | 0 | 0 | 0 | 1 | 25.3 KB |
-| [character-glb](#character-glb) | 2 | 0 | 0 | 2 | 0 | 2.7 MB |
-| [character-recipe](#character-recipe) | 2 | 0 | 0 | 2 | 0 | 3.1 KB |
+| [character-glb](#character-glb) | 9 | 0 | 0 | 9 | 0 | 21.5 MB |
+| [character-recipe](#character-recipe) | 9 | 0 | 0 | 9 | 0 | 9.7 KB |
 | [concept-image](#concept-image) | 2 | 2 | 0 | 0 | 0 | 1.6 MB |
 | [concept-meta](#concept-meta) | 1 | 1 | 0 | 0 | 0 | 653 B |
 | [diagram](#diagram) | 10 | 0 | 0 | 10 | 0 | 459.1 KB |
-| [dialog-data](#dialog-data) | 2 | 0 | 0 | 2 | 0 | 4.5 KB |
-| [doc](#doc) | 15 | 0 | 0 | 15 | 0 | 129.1 KB |
-| [game-code](#game-code) | 41 | 0 | 0 | 41 | 0 | 352.4 KB |
-| [game-config](#game-config) | 4 | 0 | 0 | 4 | 0 | 9.8 KB |
-| [garment-recipe](#garment-recipe) | 7 | 0 | 0 | 7 | 0 | 4.8 KB |
-| [licence-record](#licence-record) | 1 | 0 | 0 | 1 | 0 | 1.2 KB |
+| [dialog-data](#dialog-data) | 9 | 0 | 0 | 9 | 0 | 39.5 KB |
+| [doc](#doc) | 16 | 0 | 0 | 16 | 0 | 131.7 KB |
+| [game-code](#game-code) | 59 | 0 | 0 | 59 | 0 | 523.9 KB |
+| [game-config](#game-config) | 94 | 0 | 0 | 94 | 0 | 7.1 MB |
+| [garment-recipe](#garment-recipe) | 13 | 0 | 0 | 13 | 0 | 6.3 KB |
+| [licence-record](#licence-record) | 1 | 0 | 0 | 1 | 0 | 1.8 KB |
 | [look-preset](#look-preset) | 3 | 0 | 0 | 3 | 0 | 132.5 KB |
 | [lookdev-shot](#lookdev-shot) | 4 | 0 | 0 | 4 | 0 | 9.9 MB |
 | [mood-frame](#mood-frame) | 14 | 5 | 9 | 0 | 0 | 17.5 MB |
-| [other](#other) | 4 | 0 | 0 | 4 | 0 | 2.9 MB |
+| [other](#other) | 31 | 0 | 0 | 31 | 0 | 138.6 MB |
 | [prompt-character](#prompt-character) | 8 | 0 | 0 | 0 | 8 | 37.4 KB |
 | [prompt-look](#prompt-look) | 11 | 0 | 0 | 11 | 0 | 11.3 KB |
 | [prompt-prop](#prompt-prop) | 9 | 0 | 0 | 0 | 9 | 8.5 KB |
 | [prop](#prop) | 65 | 0 | 0 | 0 | 65 | 0 B |
 | [reel-frame](#reel-frame) | 31 | 0 | 0 | 31 | 0 | 23.6 MB |
-| [review](#review) | 2 | 0 | 0 | 2 | 0 | 12.5 KB |
-| [scene](#scene) | 10 | 0 | 0 | 10 | 0 | 21.3 KB |
-| [schema](#schema) | 1 | 0 | 0 | 1 | 0 | 6.2 KB |
+| [review](#review) | 6 | 0 | 0 | 6 | 0 | 18.4 KB |
+| [scene](#scene) | 21 | 0 | 0 | 21 | 0 | 32.3 KB |
+| [schema](#schema) | 1 | 0 | 0 | 1 | 0 | 7.9 KB |
 | [spec](#spec) | 17 | 17 | 0 | 0 | 0 | 100.7 KB |
-| [test](#test) | 37 | 0 | 0 | 37 | 0 | 142.1 KB |
-| [texture](#texture) | 11 | 0 | 0 | 11 | 0 | 8.1 MB |
-| [tool](#tool) | 40 | 0 | 0 | 40 | 0 | 553.7 KB |
+| [test](#test) | 53 | 0 | 0 | 53 | 0 | 234.4 KB |
+| [texture](#texture) | 13 | 0 | 0 | 13 | 0 | 17.1 MB |
+| [tool](#tool) | 47 | 0 | 0 | 47 | 0 | 620.3 KB |
 | [tool-group](#tool-group) | 1 | 0 | 0 | 1 | 0 | 398.4 KB |
-| [vfx](#vfx) | 32 | 0 | 0 | 32 | 0 | 45.4 KB |
+| [vfx](#vfx) | 33 | 0 | 0 | 33 | 0 | 54.0 KB |
 
-Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood frames: 42 (spec/16 records 42 spent in all, the rest are outside the repo).
+Total: 664 entries, 241.0 MB of referenced files. Meshy credits traced to mood frames: 42 (spec/16 records 42 spent in all, the rest are outside the repo).
 
 ## agent-config
 
@@ -61,7 +61,7 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
-| [game/assets/characters/clips/ual_locomotion.glb](../../game/assets/characters/clips/ual_locomotion.glb) | built | tools/chars/extract_clips.py (CC0 Quaternius UAL) | 0 |  | yes | 768.6 KB | `a56d8c0fd86f` |
+| [game/assets/characters/clips/ual_locomotion.glb](../../game/assets/characters/clips/ual_locomotion.glb) | built | tools/chars/extract_clips.py (CC0 Quaternius UAL) | 0 |  | yes | 964.6 KB | `e0764795a781` |
 
 ## audio-cue
 
@@ -83,6 +83,7 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
 | [game/data/audio/cues.json](../../game/data/audio/cues.json) | built | hand-authored audio/v1 |  |  | yes | 3.5 KB | `285c37b2366f` |
+| [game/data/audio/voices.json](../../game/data/audio/voices.json) | built | hand-authored audio/v1 |  |  | no | 2.8 KB | `03b688413925` |
 
 ## audio-prompt
 
@@ -95,6 +96,7 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
 | [art/bible/characters/README.md](../../art/bible/characters/README.md) | concept | Claude (character/district bible) |  |  | yes | 3.5 KB | `1ae7f9b665cc` |
+| [art/bible/characters/case02_cast.md](../../art/bible/characters/case02_cast.md) | concept | Claude (character/district bible) |  |  | yes | 1.8 KB | `ccaee98216b6` |
 | [art/bible/characters/clara.md](../../art/bible/characters/clara.md) | concept | Claude (character/district bible) |  |  | yes | 11.0 KB | `3a5692a6d6b6` |
 | [art/bible/characters/crowd.md](../../art/bible/characters/crowd.md) | concept | Claude (character/district bible) |  |  | yes | 2.0 KB | `2891f83ce025` |
 | [art/bible/characters/finn.md](../../art/bible/characters/finn.md) | concept | Claude (character/district bible) |  |  | yes | 2.5 KB | `2fe7fd8e7e4f` |
@@ -102,6 +104,7 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | [art/bible/characters/mrs_okafor.md](../../art/bible/characters/mrs_okafor.md) | concept | Claude (character/district bible) |  |  | yes | 2.7 KB | `958ad61c6438` |
 | [art/bible/characters/slade.md](../../art/bible/characters/slade.md) | concept | Claude (character/district bible) |  |  | yes | 2.5 KB | `6a19489e7afa` |
 | [art/bible/characters/thugs.md](../../art/bible/characters/thugs.md) | concept | Claude (character/district bible) |  |  | yes | 2.6 KB | `ced1586a2fea` |
+| [art/bible/districts/chocolate_works.md](../../art/bible/districts/chocolate_works.md) | concept | Claude (character/district bible) |  |  | yes | 3.9 KB | `23ef92af694e` |
 | [art/bible/districts/riverfront.md](../../art/bible/districts/riverfront.md) | concept | Claude (character/district bible) |  |  | yes | 2.0 KB | `a3298d50f555` |
 | [art/bible/districts/soho.md](../../art/bible/districts/soho.md) | concept | Claude (character/district bible) |  |  | yes | 2.2 KB | `1d6115468def` |
 | [art/bible/look-bible.md](../../art/bible/look-bible.md) | approved | Claude (look-bible); owner approved D1+D3 |  |  | yes | 17.1 KB | `607a2c4cf07d` |
@@ -110,6 +113,7 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
+| [game/data/characters/meshy.bonemap.tres](../../game/data/characters/meshy.bonemap.tres) | built | game/scripts/characters/bone_maps.gd |  |  | yes | 2.0 KB | `3021fae3d2ea` |
 | [game/data/characters/mpfb_game_engine.bonemap.tres](../../game/data/characters/mpfb_game_engine.bonemap.tres) | built | game/scripts/characters/bone_maps.gd |  |  | yes | 2.3 KB | `37105c632412` |
 | [game/data/characters/ual.bonemap.tres](../../game/data/characters/ual.bonemap.tres) | built | game/scripts/characters/bone_maps.gd |  |  | yes | 2.3 KB | `9e2d93cc701f` |
 
@@ -152,7 +156,13 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
 | [game/assets/characters/clara_vane.build.json](../../game/assets/characters/clara_vane.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 1.4 KB | `4487a8144e47` |
-| [game/assets/characters/crowd_man_01.build.json](../../game/assets/characters/crowd_man_01.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 352 B | `94f38f1d8005` |
+| [game/assets/characters/crowd_man_01.build.json](../../game/assets/characters/crowd_man_01.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 439 B | `965d1bca1ed4` |
+| [game/assets/characters/dr_pharizon.build.json](../../game/assets/characters/dr_pharizon.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 334 B | `5af7c1b74299` |
+| [game/assets/characters/hannah_penhallow.build.json](../../game/assets/characters/hannah_penhallow.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 304 B | `5dda5fb9edf5` |
+| [game/assets/characters/lord_potts.build.json](../../game/assets/characters/lord_potts.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 323 B | `e314fadc5e10` |
+| [game/assets/characters/mr_crale.build.json](../../game/assets/characters/mr_crale.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 351 B | `e7dc45b54db7` |
+| [game/assets/characters/mr_wick.build.json](../../game/assets/characters/mr_wick.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 336 B | `46571eb351cb` |
+| [game/assets/characters/tom_garrick.build.json](../../game/assets/characters/tom_garrick.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 318 B | `5f3b7a46f2a8` |
 
 ## case-data
 
@@ -160,6 +170,7 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 |---|---|---|---:|---:|:-:|---:|---|
 | [game/data/cases/.gitkeep](../../game/data/cases/.gitkeep) | built | hand-authored mystery/v1 |  |  | yes | 0 B | `e3b0c44298fc` |
 | [game/data/cases/case01_water_is_clean.json](../../game/data/cases/case01_water_is_clean.json) | built | hand-authored mystery/v1 |  |  | yes | 8.4 KB | `5d4aea8f3203` |
+| [game/data/cases/case02_chocolate_factory.json](../../game/data/cases/case02_chocolate_factory.json) | built | hand-authored mystery/v1 |  |  | yes | 13.1 KB | `d21230c06117` |
 
 ## catalogue
 
@@ -171,15 +182,29 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
+| [game/assets/characters/clara_meshy.glb](../../game/assets/characters/clara_meshy.glb) <br><sub>review score not recorded in repo</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 12.2 MB | `ac1cd87ffdd9` |
 | [game/assets/characters/clara_vane.glb](../../game/assets/characters/clara_vane.glb) <br><sub>review score not recorded in repo</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.8 MB | `b26bd0c24a89` |
-| [game/assets/characters/crowd_man_01.glb](../../game/assets/characters/crowd_man_01.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 884.3 KB | `6c7d988a3f51` |
+| [game/assets/characters/crowd_man_01.glb](../../game/assets/characters/crowd_man_01.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 978.7 KB | `799b24b3ea36` |
+| [game/assets/characters/dr_pharizon.glb](../../game/assets/characters/dr_pharizon.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.1 MB | `fc091973b114` |
+| [game/assets/characters/hannah_penhallow.glb](../../game/assets/characters/hannah_penhallow.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1007.6 KB | `88ea7a249ca9` |
+| [game/assets/characters/lord_potts.glb](../../game/assets/characters/lord_potts.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.1 MB | `7a683f5f045a` |
+| [game/assets/characters/mr_crale.glb](../../game/assets/characters/mr_crale.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.2 MB | `547e6ba31f28` |
+| [game/assets/characters/mr_wick.glb](../../game/assets/characters/mr_wick.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.1 MB | `b305661e2a9a` |
+| [game/assets/characters/tom_garrick.glb](../../game/assets/characters/tom_garrick.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.0 MB | `0c594197b7e1` |
 
 ## character-recipe
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
-| [game/data/characters/clara_vane.json](../../game/data/characters/clara_vane.json) | built | hand-authored character/v1 |  |  | yes | 2.4 KB | `311416171d27` |
-| [game/data/characters/crowd_man_01.json](../../game/data/characters/crowd_man_01.json) | built | hand-authored character/v1 |  |  | yes | 659 B | `d434a6d26eee` |
+| [game/data/characters/clara_vane.json](../../game/data/characters/clara_vane.json) | built | hand-authored character/v1 |  |  | yes | 2.5 KB | `af9aab4c48a2` |
+| [game/data/characters/crowd_man_01.json](../../game/data/characters/crowd_man_01.json) | built | hand-authored character/v1 |  |  | yes | 928 B | `b912f4ea210a` |
+| [game/data/characters/dr_pharizon.json](../../game/data/characters/dr_pharizon.json) | built | hand-authored character/v1 |  |  | yes | 902 B | `3a0f16d7e717` |
+| [game/data/characters/hannah_penhallow.json](../../game/data/characters/hannah_penhallow.json) | built | hand-authored character/v1 |  |  | yes | 805 B | `27efc294d17f` |
+| [game/data/characters/lord_potts.json](../../game/data/characters/lord_potts.json) | built | hand-authored character/v1 |  |  | yes | 985 B | `7a25e7f842ea` |
+| [game/data/characters/mr_crale.json](../../game/data/characters/mr_crale.json) | built | hand-authored character/v1 |  |  | yes | 969 B | `0da3859d2be7` |
+| [game/data/characters/mr_smith.json](../../game/data/characters/mr_smith.json) | built | hand-authored character/v1 |  |  | yes | 1.0 KB | `50cbf8e9d192` |
+| [game/data/characters/mr_wick.json](../../game/data/characters/mr_wick.json) | built | hand-authored character/v1 |  |  | yes | 915 B | `1e9b4aec97ff` |
+| [game/data/characters/tom_garrick.json](../../game/data/characters/tom_garrick.json) | built | hand-authored character/v1 |  |  | yes | 825 B | `ac7e586b5e3d` |
 
 ## concept-image
 
@@ -214,26 +239,34 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
 | [game/data/dialog/.gitkeep](../../game/data/dialog/.gitkeep) | built | hand-authored dialog/v1 |  |  | yes | 0 B | `e3b0c44298fc` |
+| [game/data/dialog/anim_map.json](../../game/data/dialog/anim_map.json) | built | hand-authored dialog/v1 |  |  | yes | 5.5 KB | `7b71a95b7260` |
+| [game/data/dialog/crale_confrontation.dialog.json](../../game/data/dialog/crale_confrontation.dialog.json) | built | hand-authored dialog/v1 |  |  | yes | 5.8 KB | `2021a6b7b59f` |
+| [game/data/dialog/garrick_interview.dialog.json](../../game/data/dialog/garrick_interview.dialog.json) | built | hand-authored dialog/v1 |  |  | yes | 5.1 KB | `5b4c0297b9ec` |
 | [game/data/dialog/okafor_interview.dialog.json](../../game/data/dialog/okafor_interview.dialog.json) | built | hand-authored dialog/v1 |  |  | yes | 4.5 KB | `3344b3a004dd` |
+| [game/data/dialog/penhallow_interview.dialog.json](../../game/data/dialog/penhallow_interview.dialog.json) | built | hand-authored dialog/v1 |  |  | yes | 5.5 KB | `f768acfbe8d4` |
+| [game/data/dialog/pharizon_interview.dialog.json](../../game/data/dialog/pharizon_interview.dialog.json) | built | hand-authored dialog/v1 |  |  | yes | 3.4 KB | `3f4b88c8e8f2` |
+| [game/data/dialog/potts_interview.dialog.json](../../game/data/dialog/potts_interview.dialog.json) | built | hand-authored dialog/v1 |  |  | yes | 3.4 KB | `b94e22517e42` |
+| [game/data/dialog/steward_interview.dialog.json](../../game/data/dialog/steward_interview.dialog.json) | built | hand-authored dialog/v1 |  |  | yes | 6.3 KB | `155588253163` |
 
 ## doc
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
-| [.gitignore](../../.gitignore) | built | documentation |  |  | yes | 360 B | `7085964693bb` |
-| [ARCHITECTURE.md](../../ARCHITECTURE.md) | built | documentation |  |  | yes | 24.9 KB | `a52ecc746616` |
-| [README.md](../../README.md) | built | documentation |  |  | yes | 4.0 KB | `b30d4e819ffc` |
-| [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) | built | documentation |  |  | yes | 15.0 KB | `9577338f44e3` |
-| [docs/CREATIVE-BRIEF.md](../../docs/CREATIVE-BRIEF.md) | built | documentation |  |  | yes | 20.9 KB | `85b1792aab31` |
+| [.gitignore](../../.gitignore) | built | documentation |  |  | yes | 599 B | `54fc0bf21258` |
+| [ARCHITECTURE.md](../../ARCHITECTURE.md) | built | documentation |  |  | yes | 24.9 KB | `511668c5285a` |
+| [README.md](../../README.md) | built | documentation |  |  | yes | 4.0 KB | `d43f14efe1ee` |
+| [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) | built | documentation |  |  | yes | 15.1 KB | `bbc249deb9e8` |
+| [docs/CREATIVE-BRIEF.md](../../docs/CREATIVE-BRIEF.md) | built | documentation |  |  | yes | 21.1 KB | `e54fd882f83b` |
 | [docs/GAME-FACTORY-UPSTREAM.md](../../docs/GAME-FACTORY-UPSTREAM.md) | built | documentation |  |  | yes | 8.9 KB | `560456a7099d` |
 | [docs/HOWTO.md](../../docs/HOWTO.md) | built | documentation |  |  | yes | 8.8 KB | `7b6e58885e5b` |
 | [docs/LEARNINGS.md](../../docs/LEARNINGS.md) | built | documentation |  |  | yes | 578 B | `38566393502c` |
+| [docs/MESHY-CREDITS.md](../../docs/MESHY-CREDITS.md) | built | documentation |  |  | yes | 2.1 KB | `bf5ad9b69be7` |
 | [docs/PLAYBOOK.md](../../docs/PLAYBOOK.md) | built | documentation |  |  | yes | 6.6 KB | `4d91448a559d` |
 | [docs/PURPOSE.md](../../docs/PURPOSE.md) | built | documentation |  |  | yes | 5.3 KB | `bd1b667fce4e` |
 | [docs/README.md](../../docs/README.md) | built | documentation |  |  | yes | 2.9 KB | `d3f9e9273896` |
 | [docs/STORY.md](../../docs/STORY.md) | built | documentation |  |  | yes | 9.4 KB | `44e330ff4133` |
 | [docs/audio-and-agy-runbook.md](../../docs/audio-and-agy-runbook.md) | built | documentation |  |  | yes | 5.3 KB | `72cf4c03b0ee` |
-| [docs/p1a-log.md](../../docs/p1a-log.md) | built | documentation |  |  | yes | 11.9 KB | `975d30a4aaf8` |
+| [docs/p1a-log.md](../../docs/p1a-log.md) | built | documentation |  |  | yes | 12.0 KB | `5e59964fc443` |
 | [docs/swarm/SWARM.md](../../docs/swarm/SWARM.md) | built | documentation |  |  | yes | 4.2 KB | `6f77579e1372` |
 
 ## game-code
@@ -246,7 +279,7 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | [game/autoload/events.gd](../../game/autoload/events.gd) | built | GDScript |  |  | yes | 3.7 KB | `b6a0f301c7fc` |
 | [game/autoload/game.gd](../../game/autoload/game.gd) | built | GDScript |  |  | yes | 9.2 KB | `694e75a14ade` |
 | [game/autoload/look_manager.gd](../../game/autoload/look_manager.gd) | built | GDScript |  |  | yes | 16.5 KB | `d0a601cf15f0` |
-| [game/autoload/settings.gd](../../game/autoload/settings.gd) | built | GDScript |  |  | yes | 8.7 KB | `d4d60029222b` |
+| [game/autoload/settings.gd](../../game/autoload/settings.gd) | built | GDScript |  |  | yes | 8.8 KB | `7b4bd2ddba9e` |
 | [game/scripts/ai3d/ai3d_core.gd](../../game/scripts/ai3d/ai3d_core.gd) | built | GDScript |  |  | yes | 35.1 KB | `403932d03a7e` |
 | [game/scripts/ai3d/ai3d_nav.gd](../../game/scripts/ai3d/ai3d_nav.gd) | built | GDScript |  |  | yes | 8.8 KB | `72c4ccef09d0` |
 | [game/scripts/animgraph/animgraph_adapter.gd](../../game/scripts/animgraph/animgraph_adapter.gd) | built | GDScript |  |  | yes | 12.2 KB | `d3af7e2f4e7a` |
@@ -259,22 +292,40 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | [game/scripts/characters/char_test.gd](../../game/scripts/characters/char_test.gd) | built | GDScript |  |  | yes | 2.4 KB | `2626bbde9319` |
 | [game/scripts/characters/character_loader.gd](../../game/scripts/characters/character_loader.gd) | built | GDScript |  |  | yes | 3.7 KB | `d56982539491` |
 | [game/scripts/characters/clara.gd](../../game/scripts/characters/clara.gd) | built | GDScript |  |  | yes | 1.5 KB | `598a113c5602` |
+| [game/scripts/characters/clara_blink.gd](../../game/scripts/characters/clara_blink.gd) | built | GDScript |  |  | yes | 1.6 KB | `4a94af9b9be2` |
 | [game/scripts/characters/clara_materials.gd](../../game/scripts/characters/clara_materials.gd) | built | GDScript |  |  | yes | 4.0 KB | `1fd0fb752259` |
+| [game/scripts/characters/clara_meshy.gd](../../game/scripts/characters/clara_meshy.gd) | built | GDScript |  |  | yes | 2.1 KB | `99154797dec6` |
+| [game/scripts/characters/clara_player_visual.gd](../../game/scripts/characters/clara_player_visual.gd) | built | GDScript |  |  | yes | 3.4 KB | `dbaeeef8a849` |
 | [game/scripts/characters/clara_reel.gd](../../game/scripts/characters/clara_reel.gd) | built | GDScript |  |  | yes | 11.2 KB | `2251a7eb94a8` |
-| [game/scripts/characters/clara_rig.gd](../../game/scripts/characters/clara_rig.gd) | built | GDScript |  |  | yes | 9.1 KB | `8e9c76a6958a` |
+| [game/scripts/characters/clara_rig.gd](../../game/scripts/characters/clara_rig.gd) | built | GDScript |  |  | yes | 12.0 KB | `bd38d0ac9d8f` |
 | [game/scripts/characters/face_shapes.gd](../../game/scripts/characters/face_shapes.gd) | built | GDScript |  |  | yes | 2.2 KB | `f2a0d36851b4` |
+| [game/scripts/characters/meshy_review.gd](../../game/scripts/characters/meshy_review.gd) | built | GDScript |  |  | yes | 3.1 KB | `3e4d6d2e8ad1` |
 | [game/scripts/combat/collision3d.gd](../../game/scripts/combat/collision3d.gd) | built | GDScript |  |  | yes | 4.7 KB | `f86a3cf4a011` |
 | [game/scripts/combat/combat3d.gd](../../game/scripts/combat/combat3d.gd) | built | GDScript |  |  | yes | 32.7 KB | `bfea9eb2268a` |
 | [game/scripts/combat/fdlibm.gd](../../game/scripts/combat/fdlibm.gd) | built | GDScript |  |  | yes | 9.3 KB | `9b871e17ba73` |
 | [game/scripts/combat/js_compat.gd](../../game/scripts/combat/js_compat.gd) | built | GDScript |  |  | yes | 6.3 KB | `1be3bc42a159` |
 | [game/scripts/combat/parity_dump.gd](../../game/scripts/combat/parity_dump.gd) | built | GDScript |  |  | yes | 2.9 KB | `91127d3fe400` |
+| [game/scripts/dialog/dialog_stage.gd](../../game/scripts/dialog/dialog_stage.gd) | built | GDScript |  |  | yes | 3.6 KB | `ba9d112a722d` |
 | [game/scripts/dialog/dialog_ui.gd](../../game/scripts/dialog/dialog_ui.gd) | built | GDScript |  |  | yes | 3.4 KB | `c4bcc04c7c6c` |
 | [game/scripts/dialog/dialog_ui.tscn](../../game/scripts/dialog/dialog_ui.tscn) | built | GDScript |  |  | yes | 1.1 KB | `b866391008df` |
-| [game/scripts/investigation/clue_spot.gd](../../game/scripts/investigation/clue_spot.gd) | built | GDScript |  |  | yes | 3.3 KB | `4f51b22c9ee4` |
+| [game/scripts/investigation/clue_spot.gd](../../game/scripts/investigation/clue_spot.gd) | built | GDScript |  |  | yes | 3.7 KB | `c4d5ccd56af6` |
 | [game/scripts/investigation/deduction_board.gd](../../game/scripts/investigation/deduction_board.gd) | built | GDScript |  |  | yes | 4.5 KB | `9780bd4d0654` |
+| [game/scripts/investigation/deduction_screen.gd](../../game/scripts/investigation/deduction_screen.gd) | built | GDScript |  |  | yes | 7.5 KB | `1d1b2ed0da09` |
+| [game/scripts/level/atmosphere.gd](../../game/scripts/level/atmosphere.gd) | built | GDScript |  |  | yes | 3.5 KB | `a5ecb8e9d74a` |
+| [game/scripts/level/boiler_pressure.gd](../../game/scripts/level/boiler_pressure.gd) | built | GDScript |  |  | yes | 5.6 KB | `937851c9ac38` |
+| [game/scripts/level/business_front.gd](../../game/scripts/level/business_front.gd) | built | GDScript |  |  | no | 34.2 KB | `5aae29ab5539` |
+| [game/scripts/level/case02_director.gd](../../game/scripts/level/case02_director.gd) | built | GDScript |  |  | yes | 10.2 KB | `16c7db51fd7b` |
+| [game/scripts/level/case02_hud.gd](../../game/scripts/level/case02_hud.gd) | built | GDScript |  |  | yes | 1.7 KB | `8e6574151cfd` |
+| [game/scripts/level/case_scene.gd](../../game/scripts/level/case_scene.gd) | built | GDScript |  |  | yes | 1.8 KB | `8676000edf34` |
+| [game/scripts/level/clue_prop.gd](../../game/scripts/level/clue_prop.gd) | built | GDScript |  |  | yes | 7.0 KB | `af8dbfc86bb3` |
+| [game/scripts/level/crale_chase.gd](../../game/scripts/level/crale_chase.gd) | built | GDScript |  |  | yes | 6.8 KB | `fb3d11e6af99` |
+| [game/scripts/level/district_builder.gd](../../game/scripts/level/district_builder.gd) | built | GDScript |  |  | yes | 33.6 KB | `63e60f7d5485` |
+| [game/scripts/level/ending_screen.gd](../../game/scripts/level/ending_screen.gd) | built | GDScript |  |  | yes | 3.0 KB | `bc03b4e82941` |
+| [game/scripts/level/explosion_beat.gd](../../game/scripts/level/explosion_beat.gd) | built | GDScript |  |  | yes | 4.0 KB | `7dff1d404024` |
 | [game/scripts/level/level_loader.gd](../../game/scripts/level/level_loader.gd) | built | GDScript |  |  | yes | 8.1 KB | `4bd3aaf4a218` |
+| [game/scripts/level/room_builder.gd](../../game/scripts/level/room_builder.gd) | built | GDScript |  |  | yes | 35.2 KB | `01e7e75933ad` |
 | [game/scripts/limb/limb_core.gd](../../game/scripts/limb/limb_core.gd) | built | GDScript |  |  | yes | 16.9 KB | `549c726396c3` |
-| [game/scripts/locomotion/input_setup.gd](../../game/scripts/locomotion/input_setup.gd) | built | GDScript |  |  | yes | 1.8 KB | `6df95c6dd504` |
+| [game/scripts/locomotion/input_setup.gd](../../game/scripts/locomotion/input_setup.gd) | built | GDScript |  |  | yes | 1.9 KB | `9d65f00ec949` |
 | [game/scripts/locomotion/locomotion_core.gd](../../game/scripts/locomotion/locomotion_core.gd) | built | GDScript |  |  | yes | 15.5 KB | `f480521048b5` |
 | [game/scripts/locomotion/player_controller.gd](../../game/scripts/locomotion/player_controller.gd) | built | GDScript |  |  | yes | 4.1 KB | `bc34ece05632` |
 | [game/scripts/player.gd](../../game/scripts/player.gd) | built | GDScript |  |  | yes | 1.2 KB | `e79bf7441fa3` |
@@ -287,27 +338,123 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
 | [game/assets/README.md](../../game/assets/README.md) | built | Godot project |  |  | yes | 427 B | `6f042c3c18a4` |
+| [game/assets/audio/provenance.json](../../game/assets/audio/provenance.json) | built | Godot project |  |  | no | 74.6 KB | `e915e5e656c2` |
+| [game/assets/audio/voice/crale_confrontation.n1.ogg](../../game/assets/audio/voice/crale_confrontation.n1.ogg) | built | Godot project |  |  | no | 45.8 KB | `d8a06e6a693d` |
+| [game/assets/audio/voice/crale_confrontation.n_accuse.ogg](../../game/assets/audio/voice/crale_confrontation.n_accuse.ogg) | built | Godot project |  |  | no | 50.2 KB | `42709e444982` |
+| [game/assets/audio/voice/crale_confrontation.n_cornered.ogg](../../game/assets/audio/voice/crale_confrontation.n_cornered.ogg) | built | Godot project |  |  | no | 80.5 KB | `e4488a29ea19` |
+| [game/assets/audio/voice/crale_confrontation.n_cornered2.ogg](../../game/assets/audio/voice/crale_confrontation.n_cornered2.ogg) | built | Godot project |  |  | no | 59.6 KB | `936e5b810b1a` |
+| [game/assets/audio/voice/crale_confrontation.n_crale_first.ogg](../../game/assets/audio/voice/crale_confrontation.n_crale_first.ogg) | built | Godot project |  |  | no | 27.1 KB | `05f06939588b` |
+| [game/assets/audio/voice/crale_confrontation.n_hale.ogg](../../game/assets/audio/voice/crale_confrontation.n_hale.ogg) | built | Godot project |  |  | no | 26.6 KB | `179445459094` |
+| [game/assets/audio/voice/crale_confrontation.n_leave.ogg](../../game/assets/audio/voice/crale_confrontation.n_leave.ogg) | built | Godot project |  |  | no | 39.8 KB | `0731fd551859` |
+| [game/assets/audio/voice/crale_confrontation.n_letter.ogg](../../game/assets/audio/voice/crale_confrontation.n_letter.ogg) | built | Godot project |  |  | no | 32.3 KB | `4445ce65fd81` |
+| [game/assets/audio/voice/crale_confrontation.n_letter2.ogg](../../game/assets/audio/voice/crale_confrontation.n_letter2.ogg) | built | Godot project |  |  | no | 56.3 KB | `82d25b9025ac` |
+| [game/assets/audio/voice/crale_confrontation.n_receipt.ogg](../../game/assets/audio/voice/crale_confrontation.n_receipt.ogg) | built | Godot project |  |  | no | 46.0 KB | `9201238a72a7` |
+| [game/assets/audio/voice/crale_confrontation.n_receipt2.ogg](../../game/assets/audio/voice/crale_confrontation.n_receipt2.ogg) | built | Godot project |  |  | no | 38.4 KB | `5e11f3ba9b1a` |
+| [game/assets/audio/voice/crale_confrontation.n_run.ogg](../../game/assets/audio/voice/crale_confrontation.n_run.ogg) | built | Godot project |  |  | no | 24.5 KB | `122059ec0448` |
+| [game/assets/audio/voice/crale_confrontation.n_valve.ogg](../../game/assets/audio/voice/crale_confrontation.n_valve.ogg) | built | Godot project |  |  | no | 31.2 KB | `4ec4ac62e02f` |
+| [game/assets/audio/voice/crale_confrontation.n_valve_first.ogg](../../game/assets/audio/voice/crale_confrontation.n_valve_first.ogg) | built | Godot project |  |  | no | 25.5 KB | `aeed1f0799e9` |
+| [game/assets/audio/voice/garrick_interview.n1.ogg](../../game/assets/audio/voice/garrick_interview.n1.ogg) | built | Godot project |  |  | no | 48.9 KB | `4eb73e186b4f` |
+| [game/assets/audio/voice/garrick_interview.n_bye.ogg](../../game/assets/audio/voice/garrick_interview.n_bye.ogg) | built | Godot project |  |  | no | 23.1 KB | `ea231776c84a` |
+| [game/assets/audio/voice/garrick_interview.n_hub.ogg](../../game/assets/audio/voice/garrick_interview.n_hub.ogg) | built | Godot project |  |  | no | 17.7 KB | `8b1f8c2d4140` |
+| [game/assets/audio/voice/garrick_interview.n_oil.ogg](../../game/assets/audio/voice/garrick_interview.n_oil.ogg) | built | Godot project |  |  | no | 65.0 KB | `631881773a12` |
+| [game/assets/audio/voice/garrick_interview.n_present_milk.ogg](../../game/assets/audio/voice/garrick_interview.n_present_milk.ogg) | built | Godot project |  |  | no | 40.2 KB | `d427883cc14f` |
+| [game/assets/audio/voice/garrick_interview.n_seals.ogg](../../game/assets/audio/voice/garrick_interview.n_seals.ogg) | built | Godot project |  |  | no | 55.5 KB | `a616373b08ca` |
+| [game/assets/audio/voice/garrick_interview.n_seals_press.ogg](../../game/assets/audio/voice/garrick_interview.n_seals_press.ogg) | built | Godot project |  |  | no | 41.4 KB | `dfd647acce48` |
+| [game/assets/audio/voice/garrick_interview.n_strangers.ogg](../../game/assets/audio/voice/garrick_interview.n_strangers.ogg) | built | Godot project |  |  | no | 69.8 KB | `233ad51d9e9b` |
+| [game/assets/audio/voice/garrick_interview.n_tin.ogg](../../game/assets/audio/voice/garrick_interview.n_tin.ogg) | built | Godot project |  |  | no | 44.9 KB | `8ab59fa6d665` |
+| [game/assets/audio/voice/garrick_interview.n_watered.ogg](../../game/assets/audio/voice/garrick_interview.n_watered.ogg) | built | Godot project |  |  | no | 30.5 KB | `4482d6f66b6b` |
+| [game/assets/audio/voice/garrick_interview.n_westminster.ogg](../../game/assets/audio/voice/garrick_interview.n_westminster.ogg) | built | Godot project |  |  | no | 39.9 KB | `52609047609c` |
+| [game/assets/audio/voice/garrick_interview.n_writer.ogg](../../game/assets/audio/voice/garrick_interview.n_writer.ogg) | built | Godot project |  |  | no | 42.5 KB | `bfda4ecaafd6` |
+| [game/assets/audio/voice/okafor_interview.n1.ogg](../../game/assets/audio/voice/okafor_interview.n1.ogg) | built | Godot project |  |  | no | 20.6 KB | `8057f6fc3400` |
+| [game/assets/audio/voice/okafor_interview.n_bye.ogg](../../game/assets/audio/voice/okafor_interview.n_bye.ogg) | built | Godot project |  |  | no | 17.4 KB | `7968e13ff499` |
+| [game/assets/audio/voice/okafor_interview.n_cup.ogg](../../game/assets/audio/voice/okafor_interview.n_cup.ogg) | built | Godot project |  |  | no | 18.3 KB | `2618f3099f40` |
+| [game/assets/audio/voice/okafor_interview.n_cup_more.ogg](../../game/assets/audio/voice/okafor_interview.n_cup_more.ogg) | built | Godot project |  |  | no | 35.4 KB | `10981172c115` |
+| [game/assets/audio/voice/okafor_interview.n_fear.ogg](../../game/assets/audio/voice/okafor_interview.n_fear.ogg) | built | Godot project |  |  | no | 28.6 KB | `14372864a876` |
+| [game/assets/audio/voice/okafor_interview.n_friend.ogg](../../game/assets/audio/voice/okafor_interview.n_friend.ogg) | built | Godot project |  |  | no | 25.2 KB | `6cc3f3f6e332` |
+| [game/assets/audio/voice/okafor_interview.n_gent.ogg](../../game/assets/audio/voice/okafor_interview.n_gent.ogg) | built | Godot project |  |  | no | 20.2 KB | `7fc9b327b666` |
+| [game/assets/audio/voice/okafor_interview.n_gent_cup.ogg](../../game/assets/audio/voice/okafor_interview.n_gent_cup.ogg) | built | Godot project |  |  | no | 28.5 KB | `917e6c70008c` |
+| [game/assets/audio/voice/okafor_interview.n_gent_press.ogg](../../game/assets/audio/voice/okafor_interview.n_gent_press.ogg) | built | Godot project |  |  | no | 31.1 KB | `1b0bc4763bbc` |
+| [game/assets/audio/voice/okafor_interview.n_lie.ogg](../../game/assets/audio/voice/okafor_interview.n_lie.ogg) | built | Godot project |  |  | no | 28.2 KB | `bb51c52f6815` |
+| [game/assets/audio/voice/okafor_interview.n_not_cholera.ogg](../../game/assets/audio/voice/okafor_interview.n_not_cholera.ogg) | built | Godot project |  |  | no | 26.6 KB | `6a840a48ea28` |
+| [game/assets/audio/voice/okafor_interview.n_pell.ogg](../../game/assets/audio/voice/okafor_interview.n_pell.ogg) | built | Godot project |  |  | no | 37.8 KB | `b45acbb14fa6` |
+| [game/assets/audio/voice/okafor_interview.n_writer.ogg](../../game/assets/audio/voice/okafor_interview.n_writer.ogg) | built | Godot project |  |  | no | 19.3 KB | `aaa406f5e01c` |
+| [game/assets/audio/voice/penhallow_interview.n1.ogg](../../game/assets/audio/voice/penhallow_interview.n1.ogg) | built | Godot project |  |  | no | 39.6 KB | `78c75f7b39c8` |
+| [game/assets/audio/voice/penhallow_interview.n_bill.ogg](../../game/assets/audio/voice/penhallow_interview.n_bill.ogg) | built | Godot project |  |  | no | 69.4 KB | `2c4c70698e29` |
+| [game/assets/audio/voice/penhallow_interview.n_bill2.ogg](../../game/assets/audio/voice/penhallow_interview.n_bill2.ogg) | built | Godot project |  |  | no | 57.4 KB | `aa8e8b640421` |
+| [game/assets/audio/voice/penhallow_interview.n_blunt.ogg](../../game/assets/audio/voice/penhallow_interview.n_blunt.ogg) | built | Godot project |  |  | no | 48.7 KB | `7015c22122fe` |
+| [game/assets/audio/voice/penhallow_interview.n_bye.ogg](../../game/assets/audio/voice/penhallow_interview.n_bye.ogg) | built | Godot project |  |  | no | 37.3 KB | `54d96b8b6f16` |
+| [game/assets/audio/voice/penhallow_interview.n_crale_direct.ogg](../../game/assets/audio/voice/penhallow_interview.n_crale_direct.ogg) | built | Godot project |  |  | no | 68.3 KB | `6c083f86adac` |
+| [game/assets/audio/voice/penhallow_interview.n_denied.ogg](../../game/assets/audio/voice/penhallow_interview.n_denied.ogg) | built | Godot project |  |  | no | 35.7 KB | `f109d47984a3` |
+| [game/assets/audio/voice/penhallow_interview.n_gate.ogg](../../game/assets/audio/voice/penhallow_interview.n_gate.ogg) | built | Godot project |  |  | no | 69.1 KB | `c3a6a43262ff` |
+| [game/assets/audio/voice/penhallow_interview.n_gate_press.ogg](../../game/assets/audio/voice/penhallow_interview.n_gate_press.ogg) | built | Godot project |  |  | no | 65.6 KB | `bb91edc2b44f` |
+| [game/assets/audio/voice/penhallow_interview.n_hub.ogg](../../game/assets/audio/voice/penhallow_interview.n_hub.ogg) | built | Godot project |  |  | no | 12.3 KB | `e55c0a0368d6` |
+| [game/assets/audio/voice/penhallow_interview.n_label.ogg](../../game/assets/audio/voice/penhallow_interview.n_label.ogg) | built | Godot project |  |  | no | 53.4 KB | `5e5515948f39` |
+| [game/assets/audio/voice/penhallow_interview.n_road.ogg](../../game/assets/audio/voice/penhallow_interview.n_road.ogg) | built | Godot project |  |  | no | 52.7 KB | `4e5eb1d06cfa` |
+| [game/assets/audio/voice/penhallow_interview.n_theory.ogg](../../game/assets/audio/voice/penhallow_interview.n_theory.ogg) | built | Godot project |  |  | no | 40.9 KB | `11dc497cd8b9` |
+| [game/assets/audio/voice/pharizon_interview.n1.ogg](../../game/assets/audio/voice/pharizon_interview.n1.ogg) | built | Godot project |  |  | no | 30.3 KB | `fda05e87558a` |
+| [game/assets/audio/voice/pharizon_interview.n_air.ogg](../../game/assets/audio/voice/pharizon_interview.n_air.ogg) | built | Godot project |  |  | no | 34.9 KB | `2b6b2f9f3f6f` |
+| [game/assets/audio/voice/pharizon_interview.n_bye.ogg](../../game/assets/audio/voice/pharizon_interview.n_bye.ogg) | built | Godot project |  |  | no | 22.7 KB | `4b795e21f353` |
+| [game/assets/audio/voice/pharizon_interview.n_common.ogg](../../game/assets/audio/voice/pharizon_interview.n_common.ogg) | built | Godot project |  |  | no | 36.4 KB | `a4e3341973d0` |
+| [game/assets/audio/voice/pharizon_interview.n_hub.ogg](../../game/assets/audio/voice/pharizon_interview.n_hub.ogg) | built | Godot project |  |  | no | 54.9 KB | `b7d1bb3b6919` |
+| [game/assets/audio/voice/pharizon_interview.n_poison.ogg](../../game/assets/audio/voice/pharizon_interview.n_poison.ogg) | built | Godot project |  |  | no | 57.3 KB | `c0acb64b39ec` |
+| [game/assets/audio/voice/pharizon_interview.n_press.ogg](../../game/assets/audio/voice/pharizon_interview.n_press.ogg) | built | Godot project |  |  | no | 70.3 KB | `fbd81f61e43d` |
+| [game/assets/audio/voice/potts_interview.n1.ogg](../../game/assets/audio/voice/potts_interview.n1.ogg) | built | Godot project |  |  | no | 39.9 KB | `acb1607edef9` |
+| [game/assets/audio/voice/potts_interview.n_bill.ogg](../../game/assets/audio/voice/potts_interview.n_bill.ogg) | built | Godot project |  |  | no | 82.6 KB | `c7d3fea68658` |
+| [game/assets/audio/voice/potts_interview.n_bye.ogg](../../game/assets/audio/voice/potts_interview.n_bye.ogg) | built | Godot project |  |  | no | 31.1 KB | `f3bdfe9abb1f` |
+| [game/assets/audio/voice/potts_interview.n_enemies.ogg](../../game/assets/audio/voice/potts_interview.n_enemies.ogg) | built | Godot project |  |  | no | 70.7 KB | `ba5afe58315e` |
+| [game/assets/audio/voice/potts_interview.n_hub.ogg](../../game/assets/audio/voice/potts_interview.n_hub.ogg) | built | Godot project |  |  | no | 69.0 KB | `61f30318119f` |
+| [game/assets/audio/voice/potts_interview.n_ill.ogg](../../game/assets/audio/voice/potts_interview.n_ill.ogg) | built | Godot project |  |  | no | 59.8 KB | `079788fa71cb` |
+| [game/assets/audio/voice/potts_interview.n_kind.ogg](../../game/assets/audio/voice/potts_interview.n_kind.ogg) | built | Godot project |  |  | no | 76.7 KB | `4d5a990f6ad4` |
+| [game/assets/audio/voice/steward_interview.n1.ogg](../../game/assets/audio/voice/steward_interview.n1.ogg) | built | Godot project |  |  | no | 37.0 KB | `63c65d6ff69b` |
+| [game/assets/audio/voice/steward_interview.n_bill.ogg](../../game/assets/audio/voice/steward_interview.n_bill.ogg) | built | Godot project |  |  | no | 64.0 KB | `187773991a47` |
+| [game/assets/audio/voice/steward_interview.n_bye.ogg](../../game/assets/audio/voice/steward_interview.n_bye.ogg) | built | Godot project |  |  | no | 29.6 KB | `25c0d5d7663a` |
+| [game/assets/audio/voice/steward_interview.n_hub.ogg](../../game/assets/audio/voice/steward_interview.n_hub.ogg) | built | Godot project |  |  | no | 39.3 KB | `f56df8229b3b` |
+| [game/assets/audio/voice/steward_interview.n_lie.ogg](../../game/assets/audio/voice/steward_interview.n_lie.ogg) | built | Godot project |  |  | no | 41.3 KB | `a324712d3053` |
+| [game/assets/audio/voice/steward_interview.n_not_plague.ogg](../../game/assets/audio/voice/steward_interview.n_not_plague.ogg) | built | Godot project |  |  | no | 40.8 KB | `f3040ceebe7e` |
+| [game/assets/audio/voice/steward_interview.n_paper.ogg](../../game/assets/audio/voice/steward_interview.n_paper.ogg) | built | Godot project |  |  | no | 51.7 KB | `c8649d589ab4` |
+| [game/assets/audio/voice/steward_interview.n_source.ogg](../../game/assets/audio/voice/steward_interview.n_source.ogg) | built | Godot project |  |  | no | 53.9 KB | `ba4e78044084` |
+| [game/assets/audio/voice/steward_interview.n_surgeon.ogg](../../game/assets/audio/voice/steward_interview.n_surgeon.ogg) | built | Godot project |  |  | no | 40.6 KB | `915df7616030` |
+| [game/assets/audio/voice/steward_interview.n_surgeon_more.ogg](../../game/assets/audio/voice/steward_interview.n_surgeon_more.ogg) | built | Godot project |  |  | no | 39.3 KB | `f3d8ce86a99a` |
+| [game/assets/audio/voice/steward_interview.n_tin.ogg](../../game/assets/audio/voice/steward_interview.n_tin.ogg) | built | Godot project |  |  | no | 58.6 KB | `d1b9b207fe59` |
+| [game/assets/audio/voice/steward_interview.n_tray.ogg](../../game/assets/audio/voice/steward_interview.n_tray.ogg) | built | Godot project |  |  | no | 55.1 KB | `450d8717ca9e` |
+| [game/assets/audio/voice/steward_interview.n_tray_press.ogg](../../game/assets/audio/voice/steward_interview.n_tray_press.ogg) | built | Godot project |  |  | no | 57.4 KB | `9091ca5e1505` |
+| [game/assets/characters/clara_meshy_Image_1.jpg](../../game/assets/characters/clara_meshy_Image_1.jpg) | built | Godot project |  |  | yes | 1.4 MB | `583ad8d88b5f` |
+| [game/assets/props/vehicles/flower_cart.glb](../../game/assets/props/vehicles/flower_cart.glb) | built | Godot project |  |  | no | 569.4 KB | `da239dcb59e0` |
+| [game/assets/props/vehicles/hansom_cab.glb](../../game/assets/props/vehicles/hansom_cab.glb) | built | Godot project |  |  | no | 231.0 KB | `89e4505b14e4` |
+| [game/assets/props/vehicles/horse.glb](../../game/assets/props/vehicles/horse.glb) | built | Godot project |  |  | no | 641.3 KB | `00dcf7b78861` |
+| [game/assets/props/vehicles/horse_and_cab.glb](../../game/assets/props/vehicles/horse_and_cab.glb) | built | Godot project |  |  | no | 882.3 KB | `62e5928a3eef` |
 | [game/data/districts/.gitkeep](../../game/data/districts/.gitkeep) | built | Godot project |  |  | yes | 0 B | `e3b0c44298fc` |
-| [game/export_presets.cfg](../../game/export_presets.cfg) | built | Godot project |  |  | yes | 1.4 KB | `70e3bf72543b` |
-| [game/project.godot](../../game/project.godot) | built | Godot project |  |  | yes | 7.9 KB | `3ea9caa22861` |
+| [game/data/districts/bermondsey_works_gate.json](../../game/data/districts/bermondsey_works_gate.json) | built | Godot project |  |  | yes | 6.6 KB | `f322fa99076a` |
+| [game/data/districts/soho_broad_street.json](../../game/data/districts/soho_broad_street.json) | built | Godot project |  |  | yes | 4.6 KB | `e6c1de29af0d` |
+| [game/data/districts/westminster_palace_yard.json](../../game/data/districts/westminster_palace_yard.json) | built | Godot project |  |  | yes | 5.4 KB | `faa1851d41ad` |
+| [game/data/rooms/boiler_house.json](../../game/data/rooms/boiler_house.json) | built | Godot project |  |  | yes | 3.7 KB | `2f5147c177b7` |
+| [game/data/rooms/boiling_house.json](../../game/data/rooms/boiling_house.json) | built | Godot project |  |  | yes | 3.9 KB | `0862667d1e16` |
+| [game/export_presets.cfg](../../game/export_presets.cfg) | built | Godot project |  |  | yes | 1.4 KB | `44ab7f6299d8` |
+| [game/project.godot](../../game/project.godot) | built | Godot project |  |  | yes | 8.0 KB | `0f61f4bd7a8a` |
 
 ## garment-recipe
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
+| [game/data/characters/garments/bodice_day.json](../../game/data/characters/garments/bodice_day.json) | built | hand-authored JSON |  |  | yes | 199 B | `a15ee3a0d388` |
 | [game/data/characters/garments/bonnet_poke.json](../../game/data/characters/garments/bonnet_poke.json) | built | hand-authored JSON |  |  | yes | 903 B | `9d78fe226515` |
 | [game/data/characters/garments/boots_ankle.json](../../game/data/characters/garments/boots_ankle.json) | built | hand-authored JSON |  |  | yes | 212 B | `ddd1a0725cde` |
-| [game/data/characters/garments/coat_frock.json](../../game/data/characters/garments/coat_frock.json) | built | hand-authored JSON |  |  | yes | 295 B | `00b5f4cb015f` |
+| [game/data/characters/garments/cap_plain.json](../../game/data/characters/garments/cap_plain.json) | built | hand-authored JSON |  |  | yes | 348 B | `1e4ade0d96c3` |
+| [game/data/characters/garments/coat_frock.json](../../game/data/characters/garments/coat_frock.json) | built | hand-authored JSON |  |  | yes | 295 B | `122a1477db16` |
+| [game/data/characters/garments/coat_tails.json](../../game/data/characters/garments/coat_tails.json) | built | hand-authored JSON |  |  | yes | 357 B | `5d4b43b81127` |
 | [game/data/characters/garments/dress_day.json](../../game/data/characters/garments/dress_day.json) | built | hand-authored JSON |  |  | yes | 1.2 KB | `32d28d55f2d0` |
 | [game/data/characters/garments/hat_bowler.json](../../game/data/characters/garments/hat_bowler.json) | built | hand-authored JSON |  |  | yes | 403 B | `59d92a6a6699` |
+| [game/data/characters/garments/jacket_short.json](../../game/data/characters/garments/jacket_short.json) | built | hand-authored JSON |  |  | yes | 201 B | `bf22a80eacc0` |
 | [game/data/characters/garments/pelerine_short.json](../../game/data/characters/garments/pelerine_short.json) | built | hand-authored JSON |  |  | yes | 599 B | `3b59eacef875` |
 | [game/data/characters/garments/redingote_clara.json](../../game/data/characters/garments/redingote_clara.json) | built | hand-authored JSON |  |  | yes | 1.3 KB | `c2d7e9040917` |
+| [game/data/characters/garments/skirt_plain.json](../../game/data/characters/garments/skirt_plain.json) | built | hand-authored JSON |  |  | yes | 236 B | `f06be3901c7c` |
+| [game/data/characters/garments/trousers_plain.json](../../game/data/characters/garments/trousers_plain.json) | built | hand-authored JSON |  |  | yes | 179 B | `79632e1eda01` |
 
 ## licence-record
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
-| [game/assets/characters/LICENSES.md](../../game/assets/characters/LICENSES.md) | built | hand-written |  |  | yes | 1.2 KB | `7147a76d8f07` |
+| [game/assets/characters/LICENSES.md](../../game/assets/characters/LICENSES.md) | built | hand-written |  |  | yes | 1.8 KB | `564dc402eddc` |
 
 ## look-preset
 
@@ -349,10 +496,37 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
-| [art/concepts/clara/README.md](../../art/concepts/clara/README.md) | built | unclassified |  |  | no | 1.0 KB | `7a7590f7d6f8` |
-| [art/concepts/clara/clara_sheet_back.png](../../art/concepts/clara/clara_sheet_back.png) | built | unclassified |  |  | no | 835.2 KB | `c93ca2c9f24a` |
-| [art/concepts/clara/clara_sheet_front.png](../../art/concepts/clara/clara_sheet_front.png) | built | unclassified |  |  | no | 1.0 MB | `138c5ecd04cb` |
-| [art/concepts/clara/clara_sheet_side.png](../../art/concepts/clara/clara_sheet_side.png) | built | unclassified |  |  | no | 1.1 MB | `f66a5d680883` |
+| [art/audio/voice/voice-script.json](../../art/audio/voice/voice-script.json) | built | unclassified |  |  | yes | 21.1 KB | `31ed69ce9b75` |
+| [art/audio/voice/voice-script.md](../../art/audio/voice/voice-script.md) | built | unclassified |  |  | yes | 12.8 KB | `2ba363d2bc07` |
+| [art/concepts/clara/README.md](../../art/concepts/clara/README.md) | built | unclassified |  |  | yes | 1.0 KB | `e129c936232a` |
+| [art/concepts/clara/clara_sheet_back.png](../../art/concepts/clara/clara_sheet_back.png) | built | unclassified |  |  | yes | 835.2 KB | `c93ca2c9f24a` |
+| [art/concepts/clara/clara_sheet_front.png](../../art/concepts/clara/clara_sheet_front.png) | built | unclassified |  |  | yes | 1.0 MB | `138c5ecd04cb` |
+| [art/concepts/clara/clara_sheet_side.png](../../art/concepts/clara/clara_sheet_side.png) | built | unclassified |  |  | yes | 1.1 MB | `f66a5d680883` |
+| [art/concepts/clara/clara_sheet_side_profile.png](../../art/concepts/clara/clara_sheet_side_profile.png) | built | unclassified |  |  | yes | 484.7 KB | `6bceb83e110e` |
+| [art/reviews/broad-street-r1/sheet.jpg](../../art/reviews/broad-street-r1/sheet.jpg) | built | unclassified |  |  | yes | 439.2 KB | `84bc72b80539` |
+| [art/reviews/clara-meshy-r2/meshy-contact-sheet.png](../../art/reviews/clara-meshy-r2/meshy-contact-sheet.png) | built | unclassified |  |  | yes | 13.4 MB | `f6c1ab993f75` |
+| [art/reviews/clara-meshy-r3/meshy-contact-sheet.png](../../art/reviews/clara-meshy-r3/meshy-contact-sheet.png) | built | unclassified |  |  | yes | 8.2 MB | `2f8fe8a56036` |
+| [art/reviews/clara-meshy-r4/clips.png](../../art/reviews/clara-meshy-r4/clips.png) | built | unclassified |  |  | yes | 8.4 MB | `95714a433487` |
+| [art/reviews/clara-meshy-r4/faces.png](../../art/reviews/clara-meshy-r4/faces.png) | built | unclassified |  |  | yes | 8.9 MB | `4bde6845b503` |
+| [art/reviews/clara-meshy-r4/in-game.png](../../art/reviews/clara-meshy-r4/in-game.png) | built | unclassified |  |  | yes | 2.1 MB | `9fba49020bc5` |
+| [art/reviews/clara-meshy-r4/jumps.png](../../art/reviews/clara-meshy-r4/jumps.png) | built | unclassified |  |  | yes | 1.6 MB | `f8b7a1d8fe95` |
+| [art/reviews/clara-meshy-r4/skirt.png](../../art/reviews/clara-meshy-r4/skirt.png) | built | unclassified |  |  | yes | 1.6 MB | `309753f2685b` |
+| [assets-src/characters/clara/meshy/README.md](../../assets-src/characters/clara/meshy/README.md) | built | unclassified |  |  | yes | 2.2 KB | `26ae20582e22` |
+| [assets-src/characters/clara/meshy/clara_meshy_rigged.glb](../../assets-src/characters/clara/meshy/clara_meshy_rigged.glb) | built | unclassified |  |  | yes | 14.3 MB | `ea551ff01d5d` |
+| [assets-src/characters/clara/meshy/clara_meshy_run_armature.glb](../../assets-src/characters/clara/meshy/clara_meshy_run_armature.glb) | built | unclassified |  |  | yes | 77.6 KB | `d5412ab0e56f` |
+| [assets-src/characters/clara/meshy/clara_meshy_walk_armature.glb](../../assets-src/characters/clara/meshy/clara_meshy_walk_armature.glb) | built | unclassified |  |  | yes | 87.9 KB | `a9d24702da18` |
+| [assets-src/characters/clara/meshy/clara_opt1_preview.png](../../assets-src/characters/clara/meshy/clara_opt1_preview.png) | built | unclassified |  |  | yes | 134.9 KB | `7a7dff6bce6c` |
+| [assets-src/characters/clara/meshy/clara_opt1_retex4k.glb](../../assets-src/characters/clara/meshy/clara_opt1_retex4k.glb) | built | unclassified |  |  | yes | 13.9 MB | `0e014ec5ad22` |
+| [assets-src/characters/clara/meshy/clara_opt1_retex4k_preview.png](../../assets-src/characters/clara/meshy/clara_opt1_retex4k_preview.png) | built | unclassified |  |  | yes | 136.8 KB | `f7ba790d3453` |
+| [assets-src/characters/clara/meshy/clara_opt1_retex4k_preview_alpha.png](../../assets-src/characters/clara/meshy/clara_opt1_retex4k_preview_alpha.png) | built | unclassified |  |  | yes | 136.8 KB | `f7ba790d3453` |
+| [assets-src/characters/clara/meshy/clara_opt1_t25_n1.glb](../../assets-src/characters/clara/meshy/clara_opt1_t25_n1.glb) | built | unclassified |  |  | yes | 3.8 MB | `5367d060622b` |
+| [assets-src/characters/clara/meshy/clara_opt1_t25_n1_base_color.png](../../assets-src/characters/clara/meshy/clara_opt1_t25_n1_base_color.png) | built | unclassified |  |  | yes | 3.2 MB | `8927cf84d228` |
+| [assets-src/characters/clara/meshy/clara_opt2_71_multi.glb](../../assets-src/characters/clara/meshy/clara_opt2_71_multi.glb) | built | unclassified |  |  | yes | 44.5 MB | `1d22fc81b410` |
+| [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/base_color.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/base_color.png) | built | unclassified |  |  | yes | 3.9 MB | `c30852358fb2` |
+| [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/metallic.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/metallic.png) | built | unclassified |  |  | yes | 909.4 KB | `e98a1e3c1ac7` |
+| [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/normal.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/normal.png) | built | unclassified |  |  | yes | 3.5 MB | `c7b13da63d81` |
+| [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/roughness.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/roughness.png) | built | unclassified |  |  | yes | 2.0 MB | `b91a69b2e945` |
+| [assets-src/characters/clara/meshy/clara_opt2_preview.png](../../assets-src/characters/clara/meshy/clara_opt2_preview.png) | built | unclassified |  |  | yes | 140.2 KB | `e230aa316e3c` |
 
 ## prompt-character
 
@@ -508,6 +682,10 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
 | [art/reviews/2026-12-06-mood-frames-round1.md](../../art/reviews/2026-12-06-mood-frames-round1.md) <br><sub>scores for mood frames 01-10 (r1) and 02,04,05,10 (r2)</sub> | built | Claude review against art/reviews/README.md rubric |  |  | yes | 9.5 KB | `584651129783` |
+| [art/reviews/2026-12-09-clara-meshy-r2.md](../../art/reviews/2026-12-09-clara-meshy-r2.md) <br><sub>rubric</sub> | built | Claude review against art/reviews/README.md rubric |  |  | yes | 1.3 KB | `65a86ea1ba60` |
+| [art/reviews/2026-12-09-clara-meshy-r3.md](../../art/reviews/2026-12-09-clara-meshy-r3.md) <br><sub>rubric</sub> | built | Claude review against art/reviews/README.md rubric |  |  | yes | 969 B | `79ce390b2b32` |
+| [art/reviews/2026-12-10-broad-street-r1.md](../../art/reviews/2026-12-10-broad-street-r1.md) <br><sub>rubric</sub> | built | Claude review against art/reviews/README.md rubric |  |  | yes | 1.8 KB | `51f4e331e782` |
+| [art/reviews/2026-12-10-clara-meshy-r4.md](../../art/reviews/2026-12-10-clara-meshy-r4.md) <br><sub>rubric</sub> | built | Claude review against art/reviews/README.md rubric |  |  | yes | 1.9 KB | `9b27b491cae9` |
 | [art/reviews/README.md](../../art/reviews/README.md) <br><sub>rubric</sub> | built | Claude review against art/reviews/README.md rubric |  |  | yes | 2.9 KB | `b9194d05074f` |
 
 ## scene
@@ -515,21 +693,32 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
 | [game/scenes/camera_rig.tscn](../../game/scenes/camera_rig.tscn) | built | Godot scene |  |  | yes | 263 B | `db6e0bd132ab` |
+| [game/scenes/case02/boiler_house.tscn](../../game/scenes/case02/boiler_house.tscn) | built | Godot scene |  |  | yes | 1.4 KB | `35613c9ae0d6` |
+| [game/scenes/case02/boiling_house.tscn](../../game/scenes/case02/boiling_house.tscn) | built | Godot scene |  |  | yes | 1.2 KB | `5af0e6ca29c0` |
+| [game/scenes/case02/palace_yard.tscn](../../game/scenes/case02/palace_yard.tscn) | built | Godot scene |  |  | yes | 2.4 KB | `d927af72494d` |
+| [game/scenes/case02/works_gate.tscn](../../game/scenes/case02/works_gate.tscn) | built | Godot scene |  |  | yes | 1.6 KB | `203551cc7b39` |
+| [game/scenes/case02_main.tscn](../../game/scenes/case02_main.tscn) | built | Godot scene |  |  | yes | 1.6 KB | `fc885eb85e44` |
 | [game/scenes/characters/char_test.tscn](../../game/scenes/characters/char_test.tscn) | built | Godot scene |  |  | yes | 179 B | `ba1cc8ae106e` |
 | [game/scenes/characters/clara.tscn](../../game/scenes/characters/clara.tscn) | built | Godot scene |  |  | yes | 317 B | `9297e6b60385` |
 | [game/scenes/characters/clara_reel.tscn](../../game/scenes/characters/clara_reel.tscn) | built | Godot scene |  |  | yes | 181 B | `9c502c2cbe83` |
-| [game/scenes/lookdev/gas_lamp.gd](../../game/scenes/lookdev/gas_lamp.gd) | built | Godot scene |  |  | yes | 2.4 KB | `2a94460ff5d6` |
-| [game/scenes/lookdev/gas_lamp.tscn](../../game/scenes/lookdev/gas_lamp.tscn) | built | Godot scene |  |  | yes | 2.0 KB | `b075e07386f4` |
+| [game/scenes/characters/meshy_review.tscn](../../game/scenes/characters/meshy_review.tscn) | built | Godot scene |  |  | yes | 185 B | `a540b7d4bcbf` |
+| [game/scenes/districts/broad_street.tscn](../../game/scenes/districts/broad_street.tscn) | built | Godot scene |  |  | yes | 184 B | `312aa21dc7fd` |
+| [game/scenes/districts/palace_yard.tscn](../../game/scenes/districts/palace_yard.tscn) | built | Godot scene |  |  | yes | 275 B | `7a4bf72a4e56` |
+| [game/scenes/districts/works_gate.tscn](../../game/scenes/districts/works_gate.tscn) | built | Godot scene |  |  | yes | 272 B | `274f51e13eca` |
+| [game/scenes/lookdev/gas_lamp.gd](../../game/scenes/lookdev/gas_lamp.gd) | built | Godot scene |  |  | yes | 2.6 KB | `dce9c5c009cf` |
+| [game/scenes/lookdev/gas_lamp.tscn](../../game/scenes/lookdev/gas_lamp.tscn) | built | Godot scene |  |  | yes | 3.5 KB | `15635c5783c1` |
 | [game/scenes/lookdev/lookdev_street.gd](../../game/scenes/lookdev/lookdev_street.gd) | built | Godot scene |  |  | yes | 8.7 KB | `c6f9c6837489` |
 | [game/scenes/lookdev/lookdev_street.tscn](../../game/scenes/lookdev/lookdev_street.tscn) | built | Godot scene |  |  | yes | 5.4 KB | `976d6180776a` |
-| [game/scenes/main.tscn](../../game/scenes/main.tscn) | built | Godot scene |  |  | yes | 993 B | `6654fd6975d9` |
-| [game/scenes/player.tscn](../../game/scenes/player.tscn) | built | Godot scene |  |  | yes | 963 B | `24c6d40ed07e` |
+| [game/scenes/main.tscn](../../game/scenes/main.tscn) | built | Godot scene |  |  | yes | 631 B | `f60c101fb719` |
+| [game/scenes/player.tscn](../../game/scenes/player.tscn) | built | Godot scene |  |  | yes | 1.2 KB | `1ac9cf29436a` |
+| [game/scenes/rooms/boiler_house.tscn](../../game/scenes/rooms/boiler_house.tscn) | built | Godot scene |  |  | yes | 229 B | `242acd8eba53` |
+| [game/scenes/rooms/boiling_house.tscn](../../game/scenes/rooms/boiling_house.tscn) | built | Godot scene |  |  | yes | 231 B | `e773762c6fcd` |
 
 ## schema
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
-| [game/data/characters/character.schema.json](../../game/data/characters/character.schema.json) | built | hand-authored |  |  | yes | 6.2 KB | `88148a946b35` |
+| [game/data/characters/character.schema.json](../../game/data/characters/character.schema.json) | built | hand-authored |  |  | yes | 7.9 KB | `32531fe820a1` |
 
 ## spec
 
@@ -560,16 +749,21 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | [game/tests/boss/test_boss3d.gd](../../game/tests/boss/test_boss3d.gd) | built | headless Godot tests |  |  | yes | 3.2 KB | `94ed56629c0e` |
 | [game/tests/characters/run_characters.gd](../../game/tests/characters/run_characters.gd) | built | headless Godot tests |  |  | yes | 1.6 KB | `ffc175f2daf6` |
 | [game/tests/characters/test_characters.gd](../../game/tests/characters/test_characters.gd) | built | headless Godot tests |  |  | yes | 8.5 KB | `4f04b687c9ea` |
-| [game/tests/characters/test_clara.gd](../../game/tests/characters/test_clara.gd) | built | headless Godot tests |  |  | yes | 16.0 KB | `8064342c5a9f` |
+| [game/tests/characters/test_clara.gd](../../game/tests/characters/test_clara.gd) | built | headless Godot tests |  |  | yes | 16.4 KB | `a35ad1234301` |
+| [game/tests/characters/test_clara_meshy.gd](../../game/tests/characters/test_clara_meshy.gd) | built | headless Godot tests |  |  | yes | 7.5 KB | `afc5179c8321` |
+| [game/tests/characters/test_clara_player.gd](../../game/tests/characters/test_clara_player.gd) | built | headless Godot tests |  |  | yes | 3.8 KB | `7af8bf95ef34` |
 | [game/tests/combat/test_combat3d.gd](../../game/tests/combat/test_combat3d.gd) | built | headless Godot tests |  |  | yes | 4.8 KB | `88ac16473136` |
 | [game/tests/combat/test_jscompat.gd](../../game/tests/combat/test_jscompat.gd) | built | headless Godot tests |  |  | yes | 3.4 KB | `53c35cf4ba49` |
 | [game/tests/combat/util.gd](../../game/tests/combat/util.gd) | built | headless Godot tests |  |  | yes | 833 B | `7341c2ffe536` |
 | [game/tests/dialog/okafor_paths.json](../../game/tests/dialog/okafor_paths.json) | built | headless Godot tests |  |  | yes | 8.1 KB | `7f852ff166c3` |
 | [game/tests/dialog/run_dialog.gd](../../game/tests/dialog/run_dialog.gd) | built | headless Godot tests |  |  | yes | 1.6 KB | `a0ddb990d2af` |
+| [game/tests/dialog/test_case02_dialogs.gd](../../game/tests/dialog/test_case02_dialogs.gd) | built | headless Godot tests |  |  | yes | 6.2 KB | `c06c38f2e81e` |
 | [game/tests/dialog/test_dialog_runner.gd](../../game/tests/dialog/test_dialog_runner.gd) | built | headless Godot tests |  |  | yes | 11.3 KB | `3dbb06ad240d` |
+| [game/tests/dialog/test_voice.gd](../../game/tests/dialog/test_voice.gd) | built | headless Godot tests |  |  | no | 2.5 KB | `7c4685ffe6c0` |
 | [game/tests/img_stats.gd](../../game/tests/img_stats.gd) | built | headless Godot tests |  |  | yes | 1.9 KB | `ec824aa45274` |
 | [game/tests/investigation/run_investigation.gd](../../game/tests/investigation/run_investigation.gd) | built | headless Godot tests |  |  | yes | 1.6 KB | `f89fd6466d30` |
 | [game/tests/investigation/test_casebook_case01.gd](../../game/tests/investigation/test_casebook_case01.gd) | built | headless Godot tests |  |  | yes | 6.4 KB | `9e8dfc1bfd18` |
+| [game/tests/investigation/test_casebook_case02.gd](../../game/tests/investigation/test_casebook_case02.gd) | built | headless Godot tests |  |  | yes | 5.0 KB | `b6572b51985c` |
 | [game/tests/investigation/test_investigation_scripts.gd](../../game/tests/investigation/test_investigation_scripts.gd) | built | headless Godot tests |  |  | yes | 4.4 KB | `8247dc8bff6d` |
 | [game/tests/level/fixtures/arena-towers.json](../../game/tests/level/fixtures/arena-towers.json) | built | headless Godot tests |  |  | yes | 8.4 KB | `82caa8f0d41b` |
 | [game/tests/level/fixtures/river-arena.json](../../game/tests/level/fixtures/river-arena.json) | built | headless Godot tests |  |  | yes | 4.2 KB | `c9592663729c` |
@@ -589,10 +783,21 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | [game/tests/run_vfx.gd](../../game/tests/run_vfx.gd) | built | headless Godot tests |  |  | yes | 1.5 KB | `4a45e64cf511` |
 | [game/tests/shot.tscn](../../game/tests/shot.tscn) | built | headless Godot tests |  |  | yes | 2.6 KB | `68a520b1a80f` |
 | [game/tests/test_base.gd](../../game/tests/test_base.gd) | built | headless Godot tests |  |  | yes | 274 B | `7d066dd455ec` |
+| [game/tests/test_boiler_pressure.gd](../../game/tests/test_boiler_pressure.gd) | built | headless Godot tests |  |  | yes | 8.9 KB | `b9ec891feac8` |
 | [game/tests/test_case.gd](../../game/tests/test_case.gd) | built | headless Godot tests |  |  | yes | 917 B | `8e84da863790` |
+| [game/tests/test_case02_businesses.gd](../../game/tests/test_case02_businesses.gd) | built | headless Godot tests |  |  | no | 3.7 KB | `3b4e1507d8ac` |
+| [game/tests/test_case02_chase.gd](../../game/tests/test_case02_chase.gd) | built | headless Godot tests |  |  | yes | 7.2 KB | `d36a23000f97` |
+| [game/tests/test_case02_clues.gd](../../game/tests/test_case02_clues.gd) | built | headless Godot tests |  |  | yes | 4.0 KB | `d0828ee791cc` |
+| [game/tests/test_case02_deduction.gd](../../game/tests/test_case02_deduction.gd) | built | headless Godot tests |  |  | yes | 6.8 KB | `fa63937e13cc` |
+| [game/tests/test_case02_director.gd](../../game/tests/test_case02_director.gd) | built | headless Godot tests |  |  | yes | 6.7 KB | `1efd79da0f2f` |
+| [game/tests/test_case02_scenes.gd](../../game/tests/test_case02_scenes.gd) | built | headless Godot tests |  |  | yes | 9.4 KB | `33fb2b180101` |
+| [game/tests/test_district.gd](../../game/tests/test_district.gd) | built | headless Godot tests |  |  | yes | 2.5 KB | `f21f4a12986a` |
 | [game/tests/test_look.gd](../../game/tests/test_look.gd) | built | headless Godot tests |  |  | yes | 10.5 KB | `ec336db320c3` |
-| [game/tests/test_player.gd](../../game/tests/test_player.gd) | built | headless Godot tests |  |  | yes | 517 B | `6a7f375103aa` |
+| [game/tests/test_palace_yard.gd](../../game/tests/test_palace_yard.gd) | built | headless Godot tests |  |  | yes | 4.5 KB | `512305ac1525` |
+| [game/tests/test_player.gd](../../game/tests/test_player.gd) | built | headless Godot tests |  |  | yes | 568 B | `5c1d90f40a67` |
+| [game/tests/test_room_builder.gd](../../game/tests/test_room_builder.gd) | built | headless Godot tests |  |  | yes | 10.5 KB | `2a7e6af9a095` |
 | [game/tests/test_smoke.gd](../../game/tests/test_smoke.gd) | built | headless Godot tests |  |  | yes | 866 B | `4d096407868d` |
+| [game/tests/test_works_gate.gd](../../game/tests/test_works_gate.gd) | built | headless Godot tests |  |  | yes | 2.8 KB | `45f9b64c9827` |
 | [game/tests/vfx/test_vfx.gd](../../game/tests/vfx/test_vfx.gd) | built | headless Godot tests |  |  | yes | 3.6 KB | `b25c5e10ae90` |
 
 ## texture
@@ -610,6 +815,8 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | [game/assets/characters/clara/clara_head_albedo.png](../../game/assets/characters/clara/clara_head_albedo.png) | built | tools/chars/hero_tex.py (procedural) | 0 |  | yes | 284.3 KB | `736f88606366` |
 | [game/assets/characters/clara/clara_head_normal.png](../../game/assets/characters/clara/clara_head_normal.png) | built | tools/chars/hero_tex.py (procedural) | 0 |  | yes | 1.3 MB | `d3c5c24c64e2` |
 | [game/assets/characters/clara/clara_head_rough.png](../../game/assets/characters/clara/clara_head_rough.png) | built | tools/chars/hero_tex.py (procedural) | 0 |  | yes | 9.5 KB | `a1a744f95f56` |
+| [game/assets/characters/clara_meshy_Image_0.png](../../game/assets/characters/clara_meshy_Image_0.png) | built | tools/chars/hero_tex.py (procedural) | 0 |  | yes | 4.9 MB | `826d32fd5682` |
+| [game/assets/characters/clara_meshy_Image_2.png](../../game/assets/characters/clara_meshy_Image_2.png) | built | tools/chars/hero_tex.py (procedural) | 0 |  | yes | 4.1 MB | `68c14631c391` |
 
 ## tool
 
@@ -624,19 +831,26 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | [tools/audio/make_flow_prompts.py](../../tools/audio/make_flow_prompts.py) | built | tooling script |  |  | yes | 1.6 KB | `ca78385c8bf2` |
 | [tools/audio/score.py](../../tools/audio/score.py) | built | tooling script |  |  | yes | 3.6 KB | `b83c4bfaf55a` |
 | [tools/audio/test_audio.sh](../../tools/audio/test_audio.sh) | built | tooling script |  |  | yes | 1.2 KB | `c11a30312e4f` |
+| [tools/audio/tts_generate.py](../../tools/audio/tts_generate.py) | built | tooling script |  |  | no | 8.5 KB | `ee0f01f69735` |
+| [tools/audio/voice_manifest.py](../../tools/audio/voice_manifest.py) | built | tooling script |  |  | yes | 3.2 KB | `062ecad0aefa` |
 | [tools/bench.sh](../../tools/bench.sh) | built | tooling script |  |  | yes | 973 B | `d24595efd5ef` |
 | [tools/build.sh](../../tools/build.sh) | built | tooling script |  |  | yes | 1.6 KB | `a866f3325c0d` |
-| [tools/chars/README.md](../../tools/chars/README.md) | built | tooling script |  |  | yes | 1.7 KB | `9e2f5e207b33` |
-| [tools/chars/build_character.py](../../tools/chars/build_character.py) | built | tooling script |  |  | yes | 20.1 KB | `cef55c26e916` |
+| [tools/chars/README.md](../../tools/chars/README.md) | built | tooling script |  |  | yes | 2.1 KB | `04743cecee48` |
+| [tools/chars/build_character.py](../../tools/chars/build_character.py) | built | tooling script |  |  | yes | 29.0 KB | `20193ef6f818` |
 | [tools/chars/check_determinism.sh](../../tools/chars/check_determinism.sh) | built | tooling script |  |  | yes | 666 B | `76b6d464aafd` |
 | [tools/chars/clara_reel.sh](../../tools/chars/clara_reel.sh) | built | tooling script |  |  | yes | 2.5 KB | `318bd90519b3` |
 | [tools/chars/env.sh](../../tools/chars/env.sh) | built | tooling script |  |  | yes | 355 B | `1a58d510cff7` |
 | [tools/chars/extract_clips.py](../../tools/chars/extract_clips.py) | built | tooling script |  |  | yes | 1.3 KB | `cf9bf730a1a5` |
-| [tools/chars/fetch_ual.sh](../../tools/chars/fetch_ual.sh) | built | tooling script |  |  | yes | 1.5 KB | `ee63fcad2bf9` |
+| [tools/chars/fetch_ual.sh](../../tools/chars/fetch_ual.sh) | built | tooling script |  |  | yes | 1.7 KB | `2005388225e3` |
 | [tools/chars/hero_build.py](../../tools/chars/hero_build.py) | built | tooling script |  |  | yes | 45.8 KB | `7344350a9ea5` |
 | [tools/chars/hero_geo.py](../../tools/chars/hero_geo.py) | built | tooling script |  |  | yes | 8.7 KB | `e2ac06b73772` |
 | [tools/chars/hero_tex.py](../../tools/chars/hero_tex.py) | built | tooling script |  |  | yes | 21.6 KB | `18944ed2f96b` |
 | [tools/chars/install_mpfb.sh](../../tools/chars/install_mpfb.sh) | built | tooling script |  |  | yes | 978 B | `b29f1098db1d` |
+| [tools/chars/menswear.py](../../tools/chars/menswear.py) | built | tooling script |  |  | no | 5.2 KB | `08d690947adf` |
+| [tools/chars/meshy_cleanup.py](../../tools/chars/meshy_cleanup.py) | built | tooling script |  |  | yes | 18.4 KB | `eebc3d8b314a` |
+| [tools/chars/meshy_face.py](../../tools/chars/meshy_face.py) | built | tooling script |  |  | yes | 8.4 KB | `0337a2ddb7a1` |
+| [tools/chars/meshy_review.sh](../../tools/chars/meshy_review.sh) | built | tooling script |  |  | yes | 1.2 KB | `14071091a95d` |
+| [tools/chars/neckwear.py](../../tools/chars/neckwear.py) | built | tooling script |  |  | no | 12.3 KB | `0f56fccbea2d` |
 | [tools/chars/preview/walk.png](../../tools/chars/preview/walk.png) | built | tooling script |  |  | yes | 349.6 KB | `b394e602897d` |
 | [tools/chars/schema_validate.py](../../tools/chars/schema_validate.py) | built | tooling script |  |  | yes | 3.2 KB | `abc17baac5a8` |
 | [tools/chars/texgen.py](../../tools/chars/texgen.py) | built | tooling script |  |  | yes | 6.0 KB | `dedd18957c0c` |
@@ -679,7 +893,7 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | [game/vfx/materials/victorian/clara_hair.tres](../../game/vfx/materials/victorian/clara_hair.tres) | built | Godot shaders, materials and defs |  |  | yes | 306 B | `590302383777` |
 | [game/vfx/materials/victorian/clara_skin.tres](../../game/vfx/materials/victorian/clara_skin.tres) | built | Godot shaders, materials and defs |  |  | yes | 340 B | `8ea8b0307dd0` |
 | [game/vfx/materials/victorian/post_soft_bloom.tres](../../game/vfx/materials/victorian/post_soft_bloom.tres) | built | Godot shaders, materials and defs |  |  | yes | 277 B | `c7e1d7ececa7` |
-| [game/vfx/materials/victorian/setts_wet.tres](../../game/vfx/materials/victorian/setts_wet.tres) | built | Godot shaders, materials and defs |  |  | yes | 349 B | `c6c40f1f41d8` |
+| [game/vfx/materials/victorian/setts_wet.tres](../../game/vfx/materials/victorian/setts_wet.tres) | built | Godot shaders, materials and defs |  |  | yes | 407 B | `75838c8b6619` |
 | [game/vfx/materials/victorian/thames_water.tres](../../game/vfx/materials/victorian/thames_water.tres) | built | Godot shaders, materials and defs |  |  | yes | 213 B | `a80a0cdcd9e7` |
 | [game/vfx/materials/victorian/window_dark.tres](../../game/vfx/materials/victorian/window_dark.tres) | built | Godot shaders, materials and defs |  |  | yes | 242 B | `91e808485097` |
 | [game/vfx/materials/victorian/window_warm.tres](../../game/vfx/materials/victorian/window_warm.tres) | built | Godot shaders, materials and defs |  |  | yes | 249 B | `c0bb6959ff4d` |
@@ -689,13 +903,14 @@ Total: 449 entries, 69.7 MB of referenced files. Meshy credits traced to mood fr
 | [game/vfx/scenes/preview_steam_vent.tscn](../../game/vfx/scenes/preview_steam_vent.tscn) | built | Godot shaders, materials and defs |  |  | yes | 287 B | `9a230dc767dd` |
 | [game/vfx/scenes/preview_toxic_sludge.tscn](../../game/vfx/scenes/preview_toxic_sludge.tscn) | built | Godot shaders, materials and defs |  |  | yes | 287 B | `12142e4b7186` |
 | [game/vfx/scenes/preview_whirlpool.tscn](../../game/vfx/scenes/preview_whirlpool.tscn) | built | Godot shaders, materials and defs |  |  | yes | 288 B | `9b31a026ce61` |
-| [game/vfx/shaders/victorian/brick_soot_blend.gdshader](../../game/vfx/shaders/victorian/brick_soot_blend.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 6.8 KB | `01173487c0fa` |
+| [game/vfx/shaders/victorian/brick_soot_blend.gdshader](../../game/vfx/shaders/victorian/brick_soot_blend.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 7.4 KB | `a3a0c82c1fe5` |
 | [game/vfx/shaders/victorian/character_soft.gdshader](../../game/vfx/shaders/victorian/character_soft.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 6.3 KB | `f79ce8182fb7` |
 | [game/vfx/shaders/victorian/noise.gdshaderinc](../../game/vfx/shaders/victorian/noise.gdshaderinc) | built | Godot shaders, materials and defs |  |  | yes | 1.7 KB | `9679d772b0b7` |
 | [game/vfx/shaders/victorian/post_soft_bloom.gdshader](../../game/vfx/shaders/victorian/post_soft_bloom.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 2.3 KB | `1404ef144a56` |
 | [game/vfx/shaders/victorian/thames_water.gdshader](../../game/vfx/shaders/victorian/thames_water.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 4.5 KB | `d5edf239e58a` |
-| [game/vfx/shaders/victorian/wet_surface.gdshader](../../game/vfx/shaders/victorian/wet_surface.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 4.3 KB | `4bd1ac6bfd12` |
-| [game/vfx/shaders/victorian/window_interior.gdshader](../../game/vfx/shaders/victorian/window_interior.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 3.6 KB | `a179d7c52240` |
+| [game/vfx/shaders/victorian/wet_surface.gdshader](../../game/vfx/shaders/victorian/wet_surface.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 4.9 KB | `6035f39090ed` |
+| [game/vfx/shaders/victorian/window_interior.gdshader](../../game/vfx/shaders/victorian/window_interior.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 4.5 KB | `81a806348dc8` |
+| [game/vfx/shaders/victorian/worn_surface.gdshader](../../game/vfx/shaders/victorian/worn_surface.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 6.6 KB | `bfedf4c23b60` |
 | [game/vfx/shaders/water_gerstner.gdshader](../../game/vfx/shaders/water_gerstner.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 2.7 KB | `63fec58fb8f4` |
 | [game/vfx/shaders/whirlpool.gdshader](../../game/vfx/shaders/whirlpool.gdshader) | built | Godot shaders, materials and defs |  |  | yes | 2.1 KB | `aa09ea4302d5` |
 

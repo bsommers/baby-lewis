@@ -29,7 +29,7 @@
   },
   {
    "garment": "trousers_plain",
-   "colour": "#56565e"
+   "colour": "#7b7b86"
   },
   {
    "garment": "boots_ankle",
@@ -45,10 +45,11 @@
   }
  ],
  "eyes": true,
+ "neckwear": {"style": "ascot", "colour": "#8e1b2c", "colour2": "#64101f", "waistcoat": "#b5a88c"},
  "rig": {
   "kind": "game_engine",
   "fingers": false,
-  "spring_chains": 4
+  "spring_chains": 0
  },
  "budgets": {
   "tris": 15000,

@@ -267,6 +267,41 @@
       "type": "boolean",
       "description": "add simple eyeballs (the base mesh has empty sockets once the helpers are dropped)"
     },
+    "neckwear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "style",
+        "colour"
+      ],
+      "description": "collar and neck cloth built by tools/chars/neckwear.py over the coat or bodice; needs a coat-kind garment.",
+      "properties": {
+        "style": {
+          "enum": [
+            "four_in_hand",
+            "ascot",
+            "cravat",
+            "bow_tie",
+            "stock",
+            "neckerchief",
+            "flat_collar"
+          ]
+        },
+        "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "colour2": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "stripe, spot or under-blade colour"
+        },
+        "waistcoat": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    },
     "facial_hair": {
       "type": "object",
       "additionalProperties": false,

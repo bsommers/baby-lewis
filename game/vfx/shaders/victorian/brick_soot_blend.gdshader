@@ -32,6 +32,7 @@ uniform vec4 red_color : source_color = vec4(0.42, 0.23, 0.18, 1.0);    // #6B3B
 uniform float red_fraction : hint_range(0.0, 1.0) = 0.25;
 uniform vec4 mortar_color : source_color = vec4(0.42, 0.40, 0.36, 1.0);
 uniform float recess_strength : hint_range(0.0, 4.0) = 1.0;
+uniform int bond = 0;  // 0 stretcher, 1 Flemish (stretcher and header in turn), 2 English (courses in turn)
 group_uniforms;
 
 group_uniforms grime;
@@ -96,10 +97,27 @@ void fragment() {
 	if (procedural_bricks > 0.0) {
 		vec2 p = wc / brick_size_m;
 		float row = floor(p.y);
-		p.x += mod(row, 2.0) * 0.5;
-		vec2 cell = floor(p);
-		vec2 f = fract(p);
-		vec2 edge_m = min(f, 1.0 - f) * brick_size_m;
+		float len = 1.0;  // this brick's length in stretchers
+		vec2 cell = vec2(0.0, row);
+		float along = 0.0;
+		if (bond == 1) {
+			float u = p.x + mod(row, 2.0) * 0.75;
+			float unit = floor(u / 1.5);
+			float r = u - unit * 1.5;
+			float header = step(1.0, r);
+			len = 1.0 - 0.5 * header;
+			along = (r - header) / len;
+			cell.x = unit * 2.0 + header;
+		} else {
+			if (bond == 2 && mod(row, 2.0) > 0.5) {
+				len = 0.5;
+			}
+			float u = p.x / len + mod(row, 2.0) * 0.5;
+			cell.x = floor(u);
+			along = fract(u);
+		}
+		vec2 f = vec2(along, fract(p.y));
+		vec2 edge_m = min(f, 1.0 - f) * brick_size_m * vec2(len, 1.0);
 		float e = min(edge_m.x, edge_m.y);
 		float brick_m = smoothstep(mortar_m * 0.35, mortar_m * 0.65, e);
 		float h = vh_hash12(cell);

@@ -2,12 +2,12 @@
  "schema": "garment/v1",
  "id": "coat_tails",
  "kind": "tails",
- "waist_frac": 0.6,
  "hem_frac": 0.33,
- "hem_rx_m": 0.28,
+ "hem_rx_m": 0.27,
  "hem_ry_m": 0.24,
- "clearance_m": 0.06,
+ "gap_top_deg": 62,
+ "gap_hem_deg": 84,
  "leg_follow": 0.85,
- "note": "Skirt of a frock coat: a short bell from the waist to the knee, over coat_frock and trousers.",
+ "note": "Skirt of a frock coat (tools/chars/menswear.py): grows out of the coat at the waist, open in front, hanging at the sides and back to the knee.",
  "spring": null
 }

@@ -33,3 +33,6 @@ assets-src/**/meshy/*_withskin.*
 assets-src/**/meshy/*_rigged.fbx
 assets-src/**/meshy/*_retex4k_textures/
 /out/
+
+# third-party reference images: never commit
+/input/

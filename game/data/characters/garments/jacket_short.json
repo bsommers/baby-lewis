@@ -3,7 +3,7 @@
  "id": "jacket_short",
  "kind": "coat",
  "offset_m": 0.016,
- "hem_height_frac": 0.45,
+ "hem_height_frac": 0.50,
  "tri_share": 0.28,
  "note": "Working jacket: the frock coat cut off below the hips."
 }

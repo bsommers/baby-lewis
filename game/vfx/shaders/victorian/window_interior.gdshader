@@ -28,6 +28,9 @@ uniform vec4 frame_color : source_color = vec4(0.12, 0.11, 0.1, 1.0);
 uniform vec2 panes = vec2(2.0, 3.0);  // Georgian six-over-six style sash = (3, 4); default 2x3
 uniform float bar_width : hint_range(0.0, 0.1) = 0.025;
 uniform float grime : hint_range(0.0, 1.0) = 0.35;
+uniform float curtain : hint_range(0.0, 0.5) = 0.0;   // width drawn in from each side at the head (0 = none)
+uniform float blind : hint_range(0.0, 1.0) = 0.0;     // height of a roller blind pulled down
+uniform vec4 cloth_color : source_color = vec4(0.5, 0.1, 0.08, 1.0);
 group_uniforms;
 
 varying vec3 v_dir_ts;
@@ -72,6 +75,15 @@ void fragment() {
 	float dl = length(p - lp);
 	float lit = light_on ? light_energy * (0.25 + 1.0 / (1.0 + dl * dl * 3.0)) : 0.0;
 	vec3 interior = col * (light_color.rgb * lit + vec3(unlit_level));
+
+	// Curtains tied back toward the sill, and the blind; lamplight glows through the cloth.
+	if (curtain > 0.0 || blind > 0.0) {
+		float drop = curtain * (1.0 - 0.6 * smoothstep(0.1, 0.75, UV.y) + 0.25 * smoothstep(0.8, 1.0, UV.y));
+		float side = min(UV.x, 1.0 - UV.x);
+		float cloth = max(curtain > 0.0 ? 1.0 - smoothstep(drop - 0.01, drop + 0.01, side) : 0.0, step(UV.y, blind));
+		float fold = 0.72 + 0.28 * sin(UV.x * 62.0 + vh_noise2(UV * 3.0 + seed) * 3.0);
+		interior = mix(interior, cloth_color.rgb * light_color.rgb * (light_on ? light_energy * 0.55 * fold : unlit_level), cloth);
+	}
 
 	// Sash bars and frame.
 	vec2 pg = fract(UV * panes);

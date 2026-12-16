@@ -5,6 +5,7 @@ extends Node3D
 ## A facade is built in its own frame: front on local z = 0 facing +Z, width along X, building toward -Z.
 
 const Atmosphere = preload("res://scripts/level/atmosphere.gd")
+const BusinessFront = preload("res://scripts/level/business_front.gd")
 const GAS_LAMP: PackedScene = preload("res://scenes/lookdev/gas_lamp.tscn")
 const BRICK: Array[Material] = [
 	preload("res://vfx/materials/victorian/brick_sooted.tres"),
@@ -18,6 +19,17 @@ const WET: Shader = preload("res://vfx/shaders/victorian/wet_surface.gdshader")
 const GROUND_STOREY: float = 3.4
 const STOREY: float = 3.0
 const DEPTH: float = 7.0
+## Lit upper rooms for a district with "night_windows" (the share lit): pane kind -> [energy, lamp colour,
+## curtain width, blind drop, cloth colour].
+const NIGHT_ROOMS: Dictionary = {
+	"gas": [4.2, "#FFD088", 0.0, 0.0, "#000000"],
+	"candle": [1.5, "#FF8A30", 0.0, 0.0, "#000000"],
+	"oil": [2.6, "#FFAE4A", 0.0, 0.0, "#000000"],
+	"red_curtain": [1.6, "#FFB45A", 0.24, 0.0, "#6E1C14"],
+	"green_curtain": [1.8, "#FFC070", 0.26, 0.0, "#2C5A34"],
+	"drawn": [0.9, "#FFB45A", 0.5, 0.0, "#B86A30"],
+	"blind": [2.0, "#FFC880", 0.0, 0.55, "#D8C690"],
+}
 
 @export_file("*.json") var district_path: String = "res://data/districts/soho_broad_street.json"
 @export var look_preset: String = "victorian-gaslight"
@@ -96,6 +108,8 @@ func build() -> void:
 		_railing(r)
 	for f: Dictionary in data.get("fog_banks", []):
 		_fog_bank(f)
+	for m: Dictionary in data.get("models", []):
+		_model(m)
 	if drizzle_enabled:
 		_drizzle = Atmosphere.drizzle(self)
 
@@ -117,6 +131,8 @@ func _environment() -> void:
 	moon.shadow_enabled = true
 	moon.directional_shadow_max_distance = float(m.get("shadow_max_distance", 60.0))
 	add_child(moon)
+	if data.has("moonlight"):
+		_moonlight(moon, data["moonlight"])
 	LookManager.set_district(look_district)
 	LookManager.apply_to(world.environment, world.camera_attributes)
 	LookManager.set_wetness(LookManager.wetness)
@@ -125,6 +141,22 @@ func _environment() -> void:
 	world.environment.tonemap_exposure = float(data.get("exposure", world.environment.tonemap_exposure))
 	if post_enabled:
 		add_child(LookManager.make_post_layer())
+
+
+## A district's own moon: brighter and placed to rake its fronts and roofs, with a faint shadowless sky fill
+## from the other side. Kept out of the volumetric fog so the night does not turn to milk.
+func _moonlight(moon: DirectionalLight3D, spec: Dictionary) -> void:
+	moon.light_color = Color(String(spec["color"]))
+	moon.light_energy = float(spec["energy"])
+	moon.rotation_degrees = Vector3(float(spec["pitch"]), float(spec["yaw"]), 0.0)
+	moon.light_volumetric_fog_energy = 0.12
+	var fill: DirectionalLight3D = DirectionalLight3D.new()
+	fill.name = "SkyFill"
+	fill.rotation_degrees = Vector3(float(spec["pitch"]) * 0.6, -float(spec["yaw"]), 0.0)
+	fill.light_color = moon.light_color
+	fill.light_energy = float(spec["fill"])
+	fill.light_volumetric_fog_energy = 0.0
+	add_child(fill)
 
 
 # --- street plan ---------------------------------------------------------------------------------
@@ -253,6 +285,9 @@ func _facade(id: String, pos: Vector3, yaw_deg: float) -> Node3D:
 # --- buildings -----------------------------------------------------------------------------------
 
 func _building(f: Node3D, seg: Dictionary, w: float) -> void:
+	if seg.has("business"):
+		BusinessFront.build(self, f, seg, w)
+		return
 	var storeys: int = int(seg.get("storeys", 3))
 	var h: float = GROUND_STOREY + (storeys - 1) * STOREY
 	var brick: Material = BRICK[_rng.randi() % BRICK.size()]
@@ -278,12 +313,20 @@ func _building(f: Node3D, seg: Dictionary, w: float) -> void:
 		var cy: float = GROUND_STOREY + (s - 1) * STOREY + 1.55
 		for c: int in cols:
 			var cx: float = -w * 0.5 + (c + 0.5) * w / cols
-			var roll: float = _rng.randf()
-			var kind: String = "warm" if roll < 0.09 else ("dim" if roll < 0.17 else "dark")
-			_sash(f, Vector3(cx, cy, 0.0), Vector2(1.0, wh), kind)
+			_sash(f, Vector3(cx, cy, 0.0), Vector2(1.0, wh), upper_kind(0.09, 0.17))
 	_roof(f, String(seg.get("roof", "pitched")), w, h, brick)
 	var pipe: float = (w * 0.5 - 0.18) * (1.0 if _rng.randf() < 0.5 else -1.0)
 	_cyl(f, Vector3(pipe, h * 0.5, 0.09), 0.055, 0.055, h, _iron())
+
+
+## What is behind an upper window: warm below `warm`, dim below `dim`, else dark; a "night_windows" district
+## lights that share of its rooms instead, each in its own way.
+func upper_kind(warm: float, dim: float) -> String:
+	var roll: float = _rng.randf()
+	var lit: float = float(data.get("night_windows", 0.0))
+	if lit <= 0.0:
+		return "warm" if roll < warm else ("dim" if roll < dim else "dark")
+	return NIGHT_ROOMS.keys()[_rng.randi() % NIGHT_ROOMS.size()] if roll < lit else "dark"
 
 
 func _roof(f: Node3D, kind: String, w: float, h: float, brick: Material) -> void:
@@ -301,6 +344,11 @@ func _roof(f: Node3D, kind: String, w: float, h: float, brick: Material) -> void
 		_:
 			_box(f, Vector3(0, h + 0.06, 0.1), Vector3(w + 0.05, 0.12, 0.3), stone)
 			_prism(f, Vector3(0, h + rise * 0.5, -DEPTH * 0.5), Vector3(DEPTH + 0.2, rise, w), 90.0, slate)
+	_chimneys(f, w, h, rise, brick)
+
+
+## A stack with its pots at each end of the roof (the second is sometimes missing).
+func _chimneys(f: Node3D, w: float, h: float, rise: float, brick: Material) -> void:
 	var pot: Material = _std("pot", Color(0.30, 0.15, 0.10), 0.8)
 	for side: float in [-1.0, 1.0]:
 		if side > 0.0 and _rng.randf() < 0.35:
@@ -333,7 +381,15 @@ func _pane(f: Node3D, at: Vector3, size: Vector2, kind: String, panes: Vector2) 
 		var m: ShaderMaterial = ShaderMaterial.new()
 		m.shader = WINDOW
 		m.set_shader_parameter(&"light_on", kind != "dark")
-		m.set_shader_parameter(&"light_energy", {"warm": 1.5, "dim": 0.45, "shop": 2.2, "dark": 0.0}[kind])
+		if NIGHT_ROOMS.has(kind):
+			var room: Array = NIGHT_ROOMS[kind]
+			m.set_shader_parameter(&"light_energy", room[0])
+			m.set_shader_parameter(&"light_color", Color(String(room[1])))
+			m.set_shader_parameter(&"curtain", room[2])
+			m.set_shader_parameter(&"blind", room[3])
+			m.set_shader_parameter(&"cloth_color", Color(String(room[4])))
+		else:
+			m.set_shader_parameter(&"light_energy", {"warm": 1.5, "dim": 0.45, "shop": 2.2, "dark": 0.0}[kind])
 		m.set_shader_parameter(&"panes", panes)
 		m.set_shader_parameter(&"seed", float(variant) * 7.31)
 		m.set_shader_parameter(&"grime", 0.3 + variant * 0.15)
@@ -638,6 +694,25 @@ func _fog_bank(spec: Dictionary) -> void:
 
 
 # --- primitives ----------------------------------------------------------------------------------
+
+## A parked GLB (cab, cart) with one collision box around its meshes. Yaw is in degrees.
+func _model(spec: Dictionary) -> void:
+	var node: Node3D = (load(String(spec["path"])) as PackedScene).instantiate()
+	node.name = String(spec["name"])
+	node.position = _v3(spec["pos"])
+	node.rotation_degrees.y = float(spec.get("yaw", 0.0))
+	add_child(node)
+	var bounds: AABB = AABB()
+	for mi: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+		var xf: Transform3D = mi.transform
+		var up: Node = mi.get_parent()
+		while up != self:
+			xf = (up as Node3D).transform * xf
+			up = up.get_parent()
+		var box: AABB = xf * mi.get_aabb()
+		bounds = box if bounds.size == Vector3.ZERO else bounds.merge(box)
+	_collide(bounds.get_center(), bounds.size)
+
 
 static func _v3(a: Array) -> Vector3:
 	return Vector3(float(a[0]), float(a[1]), float(a[2]))

@@ -25,7 +25,7 @@
  "clothing": [
   {
    "garment": "coat_frock",
-   "colour": "#33302b"
+   "colour": "#4a4b46"
   },
   {
    "garment": "hat_bowler",
@@ -33,7 +33,7 @@
   },
   {
    "garment": "trousers_plain",
-   "colour": "#5a5348"
+   "colour": "#8a7350"
   },
   {
    "garment": "boots_ankle",
@@ -41,13 +41,14 @@
   },
   {
    "garment": "coat_tails",
-   "colour": "#33302b"
+   "colour": "#4a4b46"
   }
  ],
+ "neckwear": {"style": "stock", "colour": "#1f6045", "colour2": "#2d7a5a", "waistcoat": "#8a8578"},
  "rig": {
   "kind": "game_engine",
   "fingers": false,
-  "spring_chains": 4
+  "spring_chains": 0
  },
  "budgets": {
   "tris": 15000,

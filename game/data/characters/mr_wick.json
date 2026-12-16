@@ -25,11 +25,11 @@
  "clothing": [
   {
    "garment": "jacket_short",
-   "colour": "#1d1c20"
+   "colour": "#57402f"
   },
   {
    "garment": "trousers_plain",
-   "colour": "#4a474d"
+   "colour": "#74737c"
   },
   {
    "garment": "boots_ankle",
@@ -37,10 +37,11 @@
   },
   {
    "garment": "coat_tails",
-   "colour": "#1d1c20"
+   "colour": "#57402f"
   }
  ],
  "eyes": true,
+ "neckwear": {"style": "bow_tie", "colour": "#6c2f66", "colour2": "#eee6d6", "waistcoat": "#a87f2a"},
  "rig": {
   "kind": "game_engine",
   "fingers": false,

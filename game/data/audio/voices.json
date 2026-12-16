@@ -1,0 +1,136 @@
+{
+ "schema": "voice-cast/v2",
+ "note": "Synthetic voices: blends of the British stock voices shipped with Kokoro-82M. No real person is cloned. Accent is applied by rewriting British phonemes (tools/audio/tts_generate.py).",
+ "speakers": {
+  "clara": {
+   "description": "Woman of 26, educated working-class London: quick and dry; light glottal t and London vowels.",
+   "blend": {
+    "bf_emma": 0.6,
+    "bf_lily": 0.4
+   },
+   "speed": 1.08,
+   "pitch_semitones": 0,
+   "accent_rules": [
+    "glottal_t",
+    "london_vowels"
+   ],
+   "accept": [
+    "england"
+   ]
+  },
+  "wick": {
+   "description": "House servant in his sixties: fussy, fast, high tenor, careful genteel English with no dropped letters.",
+   "blend": {
+    "bm_fable": 1.0
+   },
+   "speed": 1.15,
+   "pitch_semitones": 1.5,
+   "accent_rules": [],
+   "accept": [
+    "england"
+   ]
+  },
+  "garrick": {
+   "description": "Kentish carter in his thirties: hearty, broad vowels, dropped h and g.",
+   "blend": {
+    "bm_daniel": 0.5,
+    "bm_lewis": 0.5
+   },
+   "speed": 1.0,
+   "pitch_semitones": 0,
+   "accent_rules": [
+    "h_drop",
+    "g_drop",
+    "country_vowels"
+   ],
+   "accept": [
+    "england"
+   ]
+  },
+  "hannah": {
+   "description": "Quaker woman in her thirties: level, quiet, unhurried plain English.",
+   "blend": {
+    "bf_isabella": 1.0
+   },
+   "speed": 0.9,
+   "pitch_semitones": -0.5,
+   "accent_rules": [],
+   "accept": [
+    "england"
+   ]
+  },
+  "crale": {
+   "description": "Company director of fifty: smooth, patient Received Pronunciation, lowered.",
+   "blend": {
+    "bm_george": 1.0
+   },
+   "speed": 0.88,
+   "pitch_semitones": -1.5,
+   "accent_rules": [],
+   "accept": [
+    "england"
+   ]
+  },
+  "hale": {
+   "description": "Police inspector: clipped, tired London working accent (dropped h, glottal t, th-fronting).",
+   "blend": {
+    "bm_lewis": 1.0
+   },
+   "speed": 1.05,
+   "pitch_semitones": -0.5,
+   "accent_rules": [
+    "h_drop",
+    "th_front",
+    "glottal_t",
+    "g_drop"
+   ],
+   "accept": [
+    "england"
+   ]
+  },
+  "pharizon": {
+   "description": "Physician of 48: dry, tired, educated Received Pronunciation.",
+   "blend": {
+    "bm_daniel": 0.7,
+    "bm_george": 0.3
+   },
+   "speed": 0.96,
+   "pitch_semitones": 0,
+   "accent_rules": [],
+   "accept": [
+    "england"
+   ]
+  },
+  "potts": {
+   "description": "Peer of 62: slow, frail upper-class drawl.",
+   "blend": {
+    "bm_george": 0.4,
+    "bm_fable": 0.6
+   },
+   "speed": 0.8,
+   "pitch_semitones": 0.5,
+   "accent_rules": [],
+   "accept": [
+    "england"
+   ]
+  },
+  "okafor": {
+   "description": "London-Caribbean pub landlady: low, blunt, warm, with th-stopping and pure long vowels.",
+   "blend": {
+    "bf_isabella": 0.5,
+    "bf_alice": 0.5
+   },
+   "speed": 1.0,
+   "pitch_semitones": -2.5,
+   "accent_rules": [
+    "th_stop",
+    "caribbean_vowels"
+   ],
+   "accept": [
+    "england",
+    "bermuda",
+    "african"
+   ]
+  }
+ }
+}

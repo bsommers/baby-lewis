@@ -1,31 +1,24 @@
 {
- "bones": 31,
+ "bones": 23,
  "height_m": 1.82,
  "id": "mr_crale",
  "seed": 1863,
- "spring_bones": [
-  "coat_hem_fl_01",
-  "coat_hem_fl_02",
-  "coat_hem_fr_01",
-  "coat_hem_fr_02",
-  "coat_hem_bl_01",
-  "coat_hem_bl_02",
-  "coat_hem_br_01",
-  "coat_hem_br_02"
- ],
+ "spring_bones": [],
  "tris": {
-  "Body": 5599,
+  "Body": 4792,
   "Boots": 516,
-  "Coat": 4356,
+  "Coat": 4194,
   "Eye0": 80,
   "Eye1": 80,
   "Hair": 392,
   "Hat": 480,
   "Iris0": 80,
   "Iris1": 80,
-  "Tails": 640,
-  "Trousers": 2031,
+  "Neckwear": 1096,
+  "Seat": 580,
+  "Tails": 616,
+  "Trousers": 1360,
   "Whiskers": 579
  },
- "tris_total": 14913
+ "tris_total": 14925
 }
