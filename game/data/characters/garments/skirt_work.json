@@ -1,0 +1,11 @@
+{
+ "schema": "garment/v1",
+ "id": "skirt_work",
+ "kind": "skirt",
+ "waist_frac": 0.61,
+ "hem_z": 0.14,
+ "hem_rx_m": 0.3,
+ "hem_ry_m": 0.28,
+ "note": "Narrow working skirt, hem clear of the mud.",
+ "spring": null
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "character/v1",
+  "id": "flower_seller",
+  "seed": 1866,
+  "body": {
+    "age_years": 22,
+    "gender": 0.0,
+    "height_m": 1.6,
+    "build": {
+      "muscle": 0.35,
+      "weight": 0.35,
+      "proportions": 0.5
+    }
+  },
+  "face": {
+    "jitter": 0.1,
+    "targets": {
+      "nose-scale-vert": -0.2,
+      "chin-height": 0.1
+    }
+  },
+  "skin": {
+    "tone": "#d3a586"
+  },
+  "hair": {
+    "style": "cap",
+    "colour": "#2e1c12"
+  },
+  "clothing": [
+    {
+      "garment": "bodice_day",
+      "colour": "#8c3a2b"
+    },
+    {
+      "garment": "skirt_work",
+      "colour": "#6e2a22"
+    },
+    {
+      "garment": "boots_ankle",
+      "colour": "#15100d"
+    },
+    {
+      "garment": "cap_plain",
+      "colour": "#b9a98c"
+    }
+  ],
+  "eyes": true,
+  "neckwear": {
+    "style": "flat_collar",
+    "colour": "#3a2a20"
+  },
+  "rig": {
+    "kind": "game_engine",
+    "fingers": false,
+    "spring_chains": 0
+  },
+  "budgets": {
+    "tris": 14000,
+    "bones": 55
+  }
+}

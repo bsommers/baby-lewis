@@ -1,0 +1,21 @@
+{
+ "bones": 23,
+ "height_m": 1.7,
+ "id": "governess",
+ "seed": 1868,
+ "spring_bones": [],
+ "tris": {
+  "Body": 7820,
+  "Boots": 528,
+  "Coat": 3640,
+  "Eye0": 80,
+  "Eye1": 80,
+  "Hair": 352,
+  "Hat": 240,
+  "Iris0": 80,
+  "Iris1": 80,
+  "Neckwear": 340,
+  "Skirt": 640
+ },
+ "tris_total": 13880
+}

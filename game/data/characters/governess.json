@@ -1,0 +1,61 @@
+{
+  "schema": "character/v1",
+  "id": "governess",
+  "seed": 1868,
+  "body": {
+    "age_years": 29,
+    "gender": 0.0,
+    "height_m": 1.7,
+    "build": {
+      "muscle": 0.35,
+      "weight": 0.3,
+      "proportions": 0.5
+    }
+  },
+  "face": {
+    "jitter": 0.1,
+    "targets": {
+      "nose-scale-vert": 0.15,
+      "chin-width": -0.2
+    }
+  },
+  "skin": {
+    "tone": "#e8c6ae"
+  },
+  "hair": {
+    "style": "cap",
+    "colour": "#1c1410"
+  },
+  "clothing": [
+    {
+      "garment": "bodice_day",
+      "colour": "#1f3a68"
+    },
+    {
+      "garment": "skirt_plain",
+      "colour": "#1b325a"
+    },
+    {
+      "garment": "boots_ankle",
+      "colour": "#15100d"
+    },
+    {
+      "garment": "cap_plain",
+      "colour": "#c9c4b4"
+    }
+  ],
+  "eyes": true,
+  "neckwear": {
+    "style": "flat_collar",
+    "colour": "#14203a"
+  },
+  "rig": {
+    "kind": "game_engine",
+    "fingers": false,
+    "spring_chains": 0
+  },
+  "budgets": {
+    "tris": 14000,
+    "bones": 55
+  }
+}

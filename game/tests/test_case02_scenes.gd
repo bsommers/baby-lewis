@@ -211,3 +211,15 @@ func _in_gap(d: Dictionary, p: Vector3) -> bool:
 			return String(seg.get("gap", "")) != ""
 		z -= w
 	return false
+
+
+func test_bystander_women_are_dressed_and_not_talkable() -> void:
+	var want: Dictionary = {"palace_yard": ["merchant_wife", "governess"], "works_gate": ["flower_seller"]}
+	for loc: String in want:
+		var scene: Node = (load("res://scenes/case02/%s.tscn" % loc) as PackedScene).instantiate()
+		tree.root.add_child(scene)
+		for id: String in want[loc]:
+			var m: Node = scene.get_node_or_null(id)
+			check(m != null and m.get_node_or_null("Figure") != null, "%s: %s has a body" % [loc, id])
+			check(m != null and not m.is_in_group(&"npc"), "%s: %s has nothing to say" % [loc, id])
+		scene.free()

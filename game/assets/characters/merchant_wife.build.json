@@ -1,0 +1,21 @@
+{
+ "bones": 23,
+ "height_m": 1.64,
+ "id": "merchant_wife",
+ "seed": 1867,
+ "spring_bones": [],
+ "tris": {
+  "Body": 7792,
+  "Boots": 524,
+  "Coat": 3588,
+  "Eye0": 80,
+  "Eye1": 80,
+  "Hair": 340,
+  "Hat": 336,
+  "Iris0": 80,
+  "Iris1": 80,
+  "Neckwear": 340,
+  "Skirt": 640
+ },
+ "tris_total": 13880
+}

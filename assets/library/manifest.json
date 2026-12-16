@@ -1,5 +1,5 @@
 {
- "count": 664,
+ "count": 676,
  "entries": [
   {
    "credits": null,
@@ -185,7 +185,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "audio-manifest:game/data/audio/voices.json",
    "notes": "",
    "path": "game/data/audio/voices.json",
@@ -835,6 +835,32 @@
   },
   {
    "credits": 0,
+   "git_tracked": false,
+   "id": "build-record:game/assets/characters/flower_seller.build.json",
+   "notes": "",
+   "path": "game/assets/characters/flower_seller.build.json",
+   "review_score": null,
+   "sha256": "72f6b5001be27f40629f5c0af53262b4e706b8b26dcb0dc76ec63e56ad554fcc",
+   "size_bytes": 300,
+   "source": "tools/chars/build_character.py / hero_build.py",
+   "status": "built",
+   "type": "build-record"
+  },
+  {
+   "credits": 0,
+   "git_tracked": false,
+   "id": "build-record:game/assets/characters/governess.build.json",
+   "notes": "",
+   "path": "game/assets/characters/governess.build.json",
+   "review_score": null,
+   "sha256": "538c7d1e28ab89313a449ea10e00d662a1cd6ea79f158a8aa7c16932fba259e4",
+   "size_bytes": 296,
+   "source": "tools/chars/build_character.py / hero_build.py",
+   "status": "built",
+   "type": "build-record"
+  },
+  {
+   "credits": 0,
    "git_tracked": true,
    "id": "build-record:game/assets/characters/hannah_penhallow.build.json",
    "notes": "",
@@ -855,6 +881,19 @@
    "review_score": null,
    "sha256": "e314fadc5e1037bbb31852beb4989027b1897a9599191951343e87b69dc133e5",
    "size_bytes": 323,
+   "source": "tools/chars/build_character.py / hero_build.py",
+   "status": "built",
+   "type": "build-record"
+  },
+  {
+   "credits": 0,
+   "git_tracked": false,
+   "id": "build-record:game/assets/characters/merchant_wife.build.json",
+   "notes": "",
+   "path": "game/assets/characters/merchant_wife.build.json",
+   "review_score": null,
+   "sha256": "ea0b0ae1fc87623e7e253fc10aeb777756fcb9c9eb54b0853284e5c59e9868e3",
+   "size_bytes": 301,
    "source": "tools/chars/build_character.py / hero_build.py",
    "status": "built",
    "type": "build-record"
@@ -1004,6 +1043,32 @@
   },
   {
    "credits": 0,
+   "git_tracked": false,
+   "id": "character-glb:game/assets/characters/flower_seller.glb",
+   "notes": "P1a spike: passes recipe, determinism, import, spring tests",
+   "path": "game/assets/characters/flower_seller.glb",
+   "review_score": null,
+   "sha256": "6ca9c6fa5b672fbeb927d7b9e42e84ef39014fb3a329f54499b30910c71551d1",
+   "size_bytes": 1032224,
+   "source": "tools/chars (Blender + MPFB2, procedural)",
+   "status": "built",
+   "type": "character-glb"
+  },
+  {
+   "credits": 0,
+   "git_tracked": false,
+   "id": "character-glb:game/assets/characters/governess.glb",
+   "notes": "P1a spike: passes recipe, determinism, import, spring tests",
+   "path": "game/assets/characters/governess.glb",
+   "review_score": null,
+   "sha256": "02ae7cb671dc525810647fb448808f5f99ef703ebb6af31f696f3e0ffd4a1e9d",
+   "size_bytes": 1030696,
+   "source": "tools/chars (Blender + MPFB2, procedural)",
+   "status": "built",
+   "type": "character-glb"
+  },
+  {
+   "credits": 0,
    "git_tracked": true,
    "id": "character-glb:game/assets/characters/hannah_penhallow.glb",
    "notes": "P1a spike: passes recipe, determinism, import, spring tests",
@@ -1024,6 +1089,19 @@
    "review_score": null,
    "sha256": "7a683f5f045a09b0b1d5cfe163c5d2cb437c6edcbe866c309f85dcd15fc29231",
    "size_bytes": 1200368,
+   "source": "tools/chars (Blender + MPFB2, procedural)",
+   "status": "built",
+   "type": "character-glb"
+  },
+  {
+   "credits": 0,
+   "git_tracked": false,
+   "id": "character-glb:game/assets/characters/merchant_wife.glb",
+   "notes": "P1a spike: passes recipe, determinism, import, spring tests",
+   "path": "game/assets/characters/merchant_wife.glb",
+   "review_score": null,
+   "sha256": "eafb7b341acce89e9377d9d342e9463262558f2a5d11d4aff50ea63ba24a4868",
+   "size_bytes": 1030240,
    "source": "tools/chars (Blender + MPFB2, procedural)",
    "status": "built",
    "type": "character-glb"
@@ -1108,6 +1186,32 @@
   },
   {
    "credits": null,
+   "git_tracked": false,
+   "id": "character-recipe:game/data/characters/flower_seller.json",
+   "notes": "",
+   "path": "game/data/characters/flower_seller.json",
+   "review_score": null,
+   "sha256": "fc2bf8c28b0f24097b489538931befaf366d3a7d340ed604a25c384f4eeb38a9",
+   "size_bytes": 986,
+   "source": "hand-authored character/v1",
+   "status": "built",
+   "type": "character-recipe"
+  },
+  {
+   "credits": null,
+   "git_tracked": false,
+   "id": "character-recipe:game/data/characters/governess.json",
+   "notes": "",
+   "path": "game/data/characters/governess.json",
+   "review_score": null,
+   "sha256": "c56c9bd6744e6b444e5763f27b0836df1512f89f207de5c91831a089ccb719b2",
+   "size_bytes": 982,
+   "source": "hand-authored character/v1",
+   "status": "built",
+   "type": "character-recipe"
+  },
+  {
+   "credits": null,
    "git_tracked": true,
    "id": "character-recipe:game/data/characters/hannah_penhallow.json",
    "notes": "",
@@ -1128,6 +1232,19 @@
    "review_score": null,
    "sha256": "7a25e7f842eade7cdf001f6924cbf77a0347c2aeda2050b70a80500d1c0e9237",
    "size_bytes": 985,
+   "source": "hand-authored character/v1",
+   "status": "built",
+   "type": "character-recipe"
+  },
+  {
+   "credits": null,
+   "git_tracked": false,
+   "id": "character-recipe:game/data/characters/merchant_wife.json",
+   "notes": "",
+   "path": "game/data/characters/merchant_wife.json",
+   "review_score": null,
+   "sha256": "6ec3b0fbf82a949913c8488a3ac434a2a6b1a9da78ddd25548f576fe200bb2f0",
+   "size_bytes": 990,
    "source": "hand-authored character/v1",
    "status": "built",
    "type": "character-recipe"
@@ -2200,7 +2317,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-code:game/scripts/level/business_front.gd",
    "notes": "",
    "path": "game/scripts/level/business_front.gd",
@@ -2460,7 +2577,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/provenance.json",
    "notes": "",
    "path": "game/assets/audio/provenance.json",
@@ -2473,7 +2590,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n1.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n1.ogg",
@@ -2486,7 +2603,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_accuse.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_accuse.ogg",
@@ -2499,7 +2616,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_cornered.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_cornered.ogg",
@@ -2512,7 +2629,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_cornered2.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_cornered2.ogg",
@@ -2525,7 +2642,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_crale_first.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_crale_first.ogg",
@@ -2538,7 +2655,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_hale.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_hale.ogg",
@@ -2551,7 +2668,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_leave.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_leave.ogg",
@@ -2564,7 +2681,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_letter.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_letter.ogg",
@@ -2577,7 +2694,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_letter2.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_letter2.ogg",
@@ -2590,7 +2707,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_receipt.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_receipt.ogg",
@@ -2603,7 +2720,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_receipt2.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_receipt2.ogg",
@@ -2616,7 +2733,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_run.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_run.ogg",
@@ -2629,7 +2746,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_valve.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_valve.ogg",
@@ -2642,7 +2759,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/crale_confrontation.n_valve_first.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/crale_confrontation.n_valve_first.ogg",
@@ -2655,7 +2772,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n1.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n1.ogg",
@@ -2668,7 +2785,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_bye.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_bye.ogg",
@@ -2681,7 +2798,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_hub.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_hub.ogg",
@@ -2694,7 +2811,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_oil.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_oil.ogg",
@@ -2707,7 +2824,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_present_milk.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_present_milk.ogg",
@@ -2720,7 +2837,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_seals.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_seals.ogg",
@@ -2733,7 +2850,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_seals_press.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_seals_press.ogg",
@@ -2746,7 +2863,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_strangers.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_strangers.ogg",
@@ -2759,7 +2876,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_tin.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_tin.ogg",
@@ -2772,7 +2889,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_watered.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_watered.ogg",
@@ -2785,7 +2902,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_westminster.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_westminster.ogg",
@@ -2798,7 +2915,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/garrick_interview.n_writer.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/garrick_interview.n_writer.ogg",
@@ -2811,7 +2928,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n1.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n1.ogg",
@@ -2824,7 +2941,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_bye.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_bye.ogg",
@@ -2837,7 +2954,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_cup.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_cup.ogg",
@@ -2850,7 +2967,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_cup_more.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_cup_more.ogg",
@@ -2863,7 +2980,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_fear.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_fear.ogg",
@@ -2876,7 +2993,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_friend.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_friend.ogg",
@@ -2889,7 +3006,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_gent.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_gent.ogg",
@@ -2902,7 +3019,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_gent_cup.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_gent_cup.ogg",
@@ -2915,7 +3032,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_gent_press.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_gent_press.ogg",
@@ -2928,7 +3045,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_lie.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_lie.ogg",
@@ -2941,7 +3058,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_not_cholera.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_not_cholera.ogg",
@@ -2954,7 +3071,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_pell.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_pell.ogg",
@@ -2967,7 +3084,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/okafor_interview.n_writer.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/okafor_interview.n_writer.ogg",
@@ -2980,7 +3097,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n1.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n1.ogg",
@@ -2993,7 +3110,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_bill.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_bill.ogg",
@@ -3006,7 +3123,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_bill2.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_bill2.ogg",
@@ -3019,7 +3136,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_blunt.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_blunt.ogg",
@@ -3032,7 +3149,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_bye.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_bye.ogg",
@@ -3045,7 +3162,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_crale_direct.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_crale_direct.ogg",
@@ -3058,7 +3175,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_denied.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_denied.ogg",
@@ -3071,7 +3188,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_gate.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_gate.ogg",
@@ -3084,7 +3201,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_gate_press.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_gate_press.ogg",
@@ -3097,7 +3214,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_hub.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_hub.ogg",
@@ -3110,7 +3227,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_label.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_label.ogg",
@@ -3123,7 +3240,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_road.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_road.ogg",
@@ -3136,7 +3253,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/penhallow_interview.n_theory.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/penhallow_interview.n_theory.ogg",
@@ -3149,7 +3266,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/pharizon_interview.n1.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/pharizon_interview.n1.ogg",
@@ -3162,7 +3279,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/pharizon_interview.n_air.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/pharizon_interview.n_air.ogg",
@@ -3175,7 +3292,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/pharizon_interview.n_bye.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/pharizon_interview.n_bye.ogg",
@@ -3188,7 +3305,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/pharizon_interview.n_common.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/pharizon_interview.n_common.ogg",
@@ -3201,7 +3318,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/pharizon_interview.n_hub.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/pharizon_interview.n_hub.ogg",
@@ -3214,7 +3331,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/pharizon_interview.n_poison.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/pharizon_interview.n_poison.ogg",
@@ -3227,7 +3344,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/pharizon_interview.n_press.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/pharizon_interview.n_press.ogg",
@@ -3240,7 +3357,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/potts_interview.n1.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/potts_interview.n1.ogg",
@@ -3253,7 +3370,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/potts_interview.n_bill.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/potts_interview.n_bill.ogg",
@@ -3266,7 +3383,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/potts_interview.n_bye.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/potts_interview.n_bye.ogg",
@@ -3279,7 +3396,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/potts_interview.n_enemies.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/potts_interview.n_enemies.ogg",
@@ -3292,7 +3409,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/potts_interview.n_hub.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/potts_interview.n_hub.ogg",
@@ -3305,7 +3422,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/potts_interview.n_ill.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/potts_interview.n_ill.ogg",
@@ -3318,7 +3435,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/potts_interview.n_kind.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/potts_interview.n_kind.ogg",
@@ -3331,7 +3448,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n1.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n1.ogg",
@@ -3344,7 +3461,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_bill.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_bill.ogg",
@@ -3357,7 +3474,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_bye.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_bye.ogg",
@@ -3370,7 +3487,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_hub.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_hub.ogg",
@@ -3383,7 +3500,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_lie.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_lie.ogg",
@@ -3396,7 +3513,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_not_plague.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_not_plague.ogg",
@@ -3409,7 +3526,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_paper.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_paper.ogg",
@@ -3422,7 +3539,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_source.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_source.ogg",
@@ -3435,7 +3552,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_surgeon.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_surgeon.ogg",
@@ -3448,7 +3565,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_surgeon_more.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_surgeon_more.ogg",
@@ -3461,7 +3578,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_tin.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_tin.ogg",
@@ -3474,7 +3591,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_tray.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_tray.ogg",
@@ -3487,7 +3604,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/audio/voice/steward_interview.n_tray_press.ogg",
    "notes": "",
    "path": "game/assets/audio/voice/steward_interview.n_tray_press.ogg",
@@ -3513,7 +3630,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/vehicles/flower_cart.glb",
    "notes": "",
    "path": "game/assets/props/vehicles/flower_cart.glb",
@@ -3526,7 +3643,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/vehicles/hansom_cab.glb",
    "notes": "",
    "path": "game/assets/props/vehicles/hansom_cab.glb",
@@ -3539,7 +3656,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/vehicles/horse.glb",
    "notes": "",
    "path": "game/assets/props/vehicles/horse.glb",
@@ -3552,7 +3669,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/vehicles/horse_and_cab.glb",
    "notes": "",
    "path": "game/assets/props/vehicles/horse_and_cab.glb",
@@ -3773,6 +3890,19 @@
   },
   {
    "credits": null,
+   "git_tracked": false,
+   "id": "garment-recipe:game/data/characters/garments/hat_brim_day.json",
+   "notes": "",
+   "path": "game/data/characters/garments/hat_brim_day.json",
+   "review_score": null,
+   "sha256": "e2ff4d6972724ba7229ec0e90c27e333d961120d5b606e766474d1913b05e603",
+   "size_bytes": 327,
+   "source": "hand-authored JSON",
+   "status": "built",
+   "type": "garment-recipe"
+  },
+  {
+   "credits": null,
    "git_tracked": true,
    "id": "garment-recipe:game/data/characters/garments/jacket_short.json",
    "notes": "",
@@ -3819,6 +3949,32 @@
    "review_score": null,
    "sha256": "f06be3901c7c438358a94db40959738f927d50c6a4c0a239213f0940f7094a78",
    "size_bytes": 236,
+   "source": "hand-authored JSON",
+   "status": "built",
+   "type": "garment-recipe"
+  },
+  {
+   "credits": null,
+   "git_tracked": false,
+   "id": "garment-recipe:game/data/characters/garments/skirt_wide.json",
+   "notes": "",
+   "path": "game/data/characters/garments/skirt_wide.json",
+   "review_score": null,
+   "sha256": "c28ded0e54b7e40c39189d5d9062873731a309959b9cd715d4847d8840908a4b",
+   "size_bytes": 217,
+   "source": "hand-authored JSON",
+   "status": "built",
+   "type": "garment-recipe"
+  },
+  {
+   "credits": null,
+   "git_tracked": false,
+   "id": "garment-recipe:game/data/characters/garments/skirt_work.json",
+   "notes": "",
+   "path": "game/data/characters/garments/skirt_work.json",
+   "review_score": null,
+   "sha256": "3fcb3e00c84791a62c5b7bacb62651fdc0761507bf15a5fae95030598fe99dbd",
+   "size_bytes": 213,
    "source": "hand-authored JSON",
    "status": "built",
    "type": "garment-recipe"
@@ -6261,8 +6417,8 @@
    "notes": "",
    "path": "game/scenes/case02/palace_yard.tscn",
    "review_score": null,
-   "sha256": "d927af72494d8594d251527724b9e6731f0685c80f4ad5920bc05aa5574488ab",
-   "size_bytes": 2460,
+   "sha256": "816c24f12cae745b97bb174460e82329597ad29b2d4ff1a8158874e1eae13fa4",
+   "size_bytes": 2807,
    "source": "Godot scene",
    "status": "built",
    "type": "scene"
@@ -6274,8 +6430,8 @@
    "notes": "",
    "path": "game/scenes/case02/works_gate.tscn",
    "review_score": null,
-   "sha256": "203551cc7b3936f330f9246126f25d33ee7b31a1baa25e37c6d1efae5f3e8c19",
-   "size_bytes": 1650,
+   "sha256": "cd7c23b38e473681c7a08d4e81e945b014dff7742e24a4b8aa5c77de71ef538a",
+   "size_bytes": 1828,
    "source": "Godot scene",
    "status": "built",
    "type": "scene"
@@ -6893,7 +7049,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "test:game/tests/dialog/test_voice.gd",
    "notes": "",
    "path": "game/tests/dialog/test_voice.gd",
@@ -7231,7 +7387,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "test:game/tests/test_case02_businesses.gd",
    "notes": "",
    "path": "game/tests/test_case02_businesses.gd",
@@ -7301,8 +7457,8 @@
    "notes": "",
    "path": "game/tests/test_case02_scenes.gd",
    "review_score": null,
-   "sha256": "33fb2b180101677697d1e9bf016bc65c886907af8279fcb184de6d84de440570",
-   "size_bytes": 9581,
+   "sha256": "478163c5a06dc9aeaee81de8af3c38ebaff03169dc8b050b327cc026bea4fd7a",
+   "size_bytes": 10177,
    "source": "headless Godot tests",
    "status": "built",
    "type": "test"
@@ -7699,7 +7855,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "tool:tools/audio/tts_generate.py",
    "notes": "",
    "path": "tools/audio/tts_generate.py",
@@ -7894,7 +8050,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "tool:tools/chars/menswear.py",
    "notes": "",
    "path": "tools/chars/menswear.py",
@@ -7946,7 +8102,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "tool:tools/chars/neckwear.py",
    "notes": "",
    "path": "tools/chars/neckwear.py",

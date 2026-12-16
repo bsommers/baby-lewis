@@ -1,0 +1,21 @@
+{
+ "bones": 23,
+ "height_m": 1.6,
+ "id": "flower_seller",
+ "seed": 1866,
+ "spring_bones": [],
+ "tris": {
+  "Body": 7814,
+  "Boots": 524,
+  "Coat": 3651,
+  "Eye0": 80,
+  "Eye1": 80,
+  "Hair": 352,
+  "Hat": 240,
+  "Iris0": 80,
+  "Iris1": 80,
+  "Neckwear": 340,
+  "Skirt": 640
+ },
+ "tris_total": 13881
+}

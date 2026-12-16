@@ -1,0 +1,11 @@
+{
+ "schema": "garment/v1",
+ "id": "skirt_wide",
+ "kind": "skirt",
+ "waist_frac": 0.61,
+ "hem_z": 0.06,
+ "hem_rx_m": 0.46,
+ "hem_ry_m": 0.42,
+ "note": "Wide petticoated skirt for a better-off woman.",
+ "spring": null
+}
