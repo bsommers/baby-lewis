@@ -141,7 +141,7 @@ func _wall_material() -> Material:
 		"brick_red_sooted":
 			return BRICK[1]
 		"limewash":
-			return _worn("limewash", 1, Color(String(spec.get("color", "#8C7A5E"))), 0.9, Color(0.30, 0.15, 0.10), 0.7)
+			return _worn("limewash", 1, Color(String(spec.get("color", "#8C7A5E"))), 0.9, Color(0.40, 0.31, 0.22), 0.3)
 		_:
 			return BRICK[0]
 
