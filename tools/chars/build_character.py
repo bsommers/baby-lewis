@@ -291,6 +291,34 @@ def make_skirt(body, g, height, material):
     return obj
 
 
+def make_apron(skirt, item, height, top, hem):
+    """A waist apron copied from the skirt: a band round the waist and a panel down the front, standing off it."""
+    g, col = item
+    mat = make_material("mat_apron", col, 0.9)
+    ys = [v.co.y for v in skirt.data.vertices]
+    cy = (min(ys) + max(ys)) / 2
+    drop = g.get("hem_above_m", 0.08)
+    off = g.get("offset_m", 0.012)
+    panel = extract_faces(
+        skirt, "Apron", lambda c, dom: (c.y - cy) < -abs(c.x) * g.get("front_slope", 0.8)
+        and c.z < top - 0.055 and c.z > hem + drop, off, mat)
+    band = extract_faces(skirt, "WaistBand", lambda c, dom: c.z >= top - 0.055, off * 0.8, mat)
+    return {"Apron": panel, "WaistBand": band}
+
+
+def make_shawl(coat, item, height):
+    """A shoulder shawl copied from the bodice: a point at the chest and back, falling over the upper arms."""
+    g, col = item
+    low = g.get("point_frac", 0.665) * height
+    cap = g.get("shoulder_frac", 0.79) * height
+    neck = g.get("neck_frac", 0.835) * height
+    slope = g.get("slope", 0.9)
+    return extract_faces(
+        coat, "Shawl", lambda c, dom: not dom.startswith(("lowerarm", "thigh", "pelvis"))
+        and c.z >= min(low + slope * abs(c.x), cap) and (abs(c.x) > 0.09 or c.z < neck),
+        g.get("offset_m", 0.014), make_material("mat_shawl", col, 0.95))
+
+
 # ---------------------------------------------------------------- main
 def main():
     args = parse_args()
@@ -484,6 +512,9 @@ def main():
     if "skirt" in garments:
         g, col = garments["skirt"]
         parts["Skirt"] = make_skirt(body, g, H, make_material("mat_skirt", col, 0.95))
+        if "apron" in garments:
+            parts.update(make_apron(parts["Skirt"], garments["apron"], H, g["waist_frac"] * H,
+                                    g["hem_frac"] * H if "hem_frac" in g else g["hem_z"]))
 
     # neckline and the untouched figure, for the collar and neckwear
     wear = recipe.get("neckwear") if "coat" in garments else None
@@ -589,6 +620,8 @@ def main():
         line.trim(parts["Coat"])
         parts["Neckwear"] = neckwear.build(wear, line, body_snap, neckwear.snapshot(parts["Coat"]),
                                            make_material, set_weights)
+    if "shawl" in garments and "Coat" in parts:
+        parts["Shawl"] = make_shawl(parts["Coat"], garments["shawl"], H)
     other = sum(tri_count(o) for n, o in parts.items() if n != "Hat")
     decimate_to(body, int((budget - used - other) * 0.985))
     for o in [body] + list(parts.values()):

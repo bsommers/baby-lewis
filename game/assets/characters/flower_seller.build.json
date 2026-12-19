@@ -5,7 +5,8 @@
  "seed": 1866,
  "spring_bones": [],
  "tris": {
-  "Body": 7814,
+  "Apron": 128,
+  "Body": 6536,
   "Boots": 524,
   "Coat": 3651,
   "Eye0": 80,
@@ -15,7 +16,9 @@
   "Iris0": 80,
   "Iris1": 80,
   "Neckwear": 340,
-  "Skirt": 640
+  "Shawl": 1105,
+  "Skirt": 640,
+  "WaistBand": 64
  },
- "tris_total": 13881
+ "tris_total": 13900
 }

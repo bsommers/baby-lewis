@@ -1,0 +1,12 @@
+{
+ "schema": "garment/v1",
+ "id": "shawl_wool",
+ "kind": "shawl",
+ "offset_m": 0.014,
+ "point_frac": 0.665,
+ "shoulder_frac": 0.79,
+ "neck_frac": 0.835,
+ "slope": 0.9,
+ "note": "Shoulder shawl copied from the bodice: points at chest and back, over the upper arms.",
+ "spring": null
+}

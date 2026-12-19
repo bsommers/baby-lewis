@@ -1,0 +1,10 @@
+{
+ "schema": "garment/v1",
+ "id": "apron_waist",
+ "kind": "apron",
+ "offset_m": 0.012,
+ "hem_above_m": 0.08,
+ "front_slope": 0.8,
+ "note": "Waist apron copied from the skirt: a band and a front panel.",
+ "spring": null
+}
