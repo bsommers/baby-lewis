@@ -152,6 +152,24 @@ func test_street_ends_are_reachable_from_spawn() -> void:
 	await _done(root)
 
 
+func test_every_street_end_has_a_readable_sign() -> void:
+	var root: Node = await _boot()
+	var d: Case02Director = _dir(root)
+	for id: String in Case02Director.STREET_LINKS:
+		d.go(id, true)
+		await tree.physics_frame
+		for link: Dictionary in Case02Director.STREET_LINKS[id]:
+			var sign_node: Node3D = d.scene.get_node_or_null("Sign_" + String(link["to"])) as Node3D
+			check(sign_node != null, "%s has a sign to %s" % [id, link["to"]])
+			if sign_node == null:
+				continue
+			var text: Label3D = sign_node.get_child(sign_node.get_child_count() - 2) as Label3D
+			check(text != null and text.text == String(link["label"]).to_upper(), "the sign says where it goes")
+			var dz: float = sign_node.position.z - float(link["z"])
+			check(signf(dz) == (1.0 if float(link["z"]) < 0.0 else -1.0), "it stands before the trigger, on the approach side")
+	await _done(root)
+
+
 func test_a_fall_puts_the_player_back() -> void:
 	var root: Node = await _boot()
 	var d: Case02Director = _dir(root)

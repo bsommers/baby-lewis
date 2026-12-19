@@ -129,6 +129,51 @@ func _add_street_links(level: Node) -> void:
 		area.add_child(cs)
 		area.body_entered.connect(_on_travel_body.bind(String(link["to"])))
 		scene.add_child(area)
+		_add_street_sign(link, half)
+
+
+## A signboard on two posts across the road at the street end, lit by a lantern, so the way on can be seen from afar.
+## Its text faces whoever walks toward it: the road runs along -Z, so ends at the far (negative) end face +Z.
+func _add_street_sign(link: Dictionary, half: float) -> void:
+	var z: float = float(link["z"])
+	var yaw: float = 0.0 if z < 0.0 else PI
+	var back: float = 1.0 if z < 0.0 else -1.0
+	var sign_root: Node3D = Node3D.new()
+	sign_root.name = "Sign_" + String(link["to"])
+	sign_root.position = Vector3(0, 0, z + back * 2.0)
+	scene.add_child(sign_root)
+	var wood: StandardMaterial3D = StandardMaterial3D.new()
+	wood.albedo_color = Color(0.13, 0.09, 0.06)
+	wood.roughness = 0.85
+	for sx: float in [-1.0, 1.0]:
+		_sign_box(sign_root, Vector3(sx * (half - 0.15), 1.7, 0), Vector3(0.14, 3.4, 0.14), wood)
+	_sign_box(sign_root, Vector3(0, 3.1, 0), Vector3(half * 2.0 - 0.3, 0.7, 0.1), wood)
+	var text: Label3D = Label3D.new()
+	text.text = String(link["label"]).to_upper()
+	text.font_size = 64
+	text.outline_size = 0
+	text.pixel_size = 0.0075
+	text.modulate = Color(0.95, 0.88, 0.68)
+	text.shaded = false
+	text.position = Vector3(0, 3.1, 0.07)
+	sign_root.add_child(text)
+	sign_root.rotation.y = yaw
+	var lamp: OmniLight3D = OmniLight3D.new()
+	lamp.position = Vector3(0, 2.6, 0.6)
+	lamp.light_color = Color("#FFC98A")
+	lamp.light_energy = 2.0
+	lamp.omni_range = 6.0
+	sign_root.add_child(lamp)
+
+
+func _sign_box(parent: Node3D, at: Vector3, size: Vector3, mat: Material) -> void:
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	var bm: BoxMesh = BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.material_override = mat
+	mi.position = at
+	parent.add_child(mi)
 
 
 func _on_travel_body(body: Node3D, to: String) -> void:
