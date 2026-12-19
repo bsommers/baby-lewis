@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
+
+## [v0.1.0] - 2026-12-19
+
+First tagged release: a playable Case 2 and the Broad Street block, built procedurally with Meshy-made Clara as the player.
+
+### Added
+- Clara (Meshy model) as the playable character: rig, spring-bone skirt and coat, 25 face shapes, blink, walk/run/jump animations.
+- Soho Broad Street district: worn-surface shaders, drizzle and chimney smoke, fog banks, lit pub at the far end.
+- Case 2, "Explosion in the Chocolate Factory": case data, four locations (Palace Yard, Works Gate, boiling house, boiler house), six dialogued characters with bodies, clue props, casebook and accusation screen, boiler pressure timer and explosion, Crale chase and ending screen.
+- Crale chase course: carts and stalls that slow him and make Clara weave, plus a court shortcut.
+- Signboards at street ends showing where each way leads.
+- Varied NPC dress (neckties, period dresses), three bystander women, trades along the Works street (tannery, butcher, pubs and more), moonlit rooflines, horse and hansom cab, 79 synthesized voice lines.
+- Standalone asset library (separate private repository).
+
+### Changed
+- Boiling house limewash no longer shows hard brown blotches.
+
+### Fixed
+- Walking off the edge of courts, side streets and street ends.
+
+### Known issues
+- `test_no_thigh_skirt_penetration` fails (Clara's skirt clips her thighs by up to 8 cm).
+- Voice accents are weak; not yet listened to by the owner.
+- `main.tscn` still opens Broad Street; Case 2 plays from `scenes/case02_main.tscn`.
