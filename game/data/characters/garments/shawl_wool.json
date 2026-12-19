@@ -7,6 +7,8 @@
  "shoulder_frac": 0.79,
  "neck_frac": 0.835,
  "slope": 0.9,
- "note": "Shoulder shawl copied from the bodice: points at chest and back, over the upper arms.",
- "spring": null
+ "note": "Shoulder shawl copied from the bodice: a deep point at the chest, a shallower one at the back, over the upper arms.",
+ "spring": null,
+ "front_point_frac": 0.6,
+ "front_slope": 1.4
 }

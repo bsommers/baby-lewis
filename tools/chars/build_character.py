@@ -307,18 +307,24 @@ def make_apron(skirt, item, height, top, hem):
 
 
 def make_shawl(coat, item, height):
-    """A shoulder shawl copied from the bodice: a point at the chest and back, falling over the upper arms."""
+    """A shoulder shawl copied from the bodice: a deep point at the chest, a shallower one at the back, falling over the upper arms."""
     g, col = item
-    low = g.get("point_frac", 0.665) * height
     cap = g.get("shoulder_frac", 0.79) * height
     neck = g.get("neck_frac", 0.835) * height
-    slope = g.get("slope", 0.9)
+    ys = [v.co.y for v in coat.data.vertices]
+    cy = (min(ys) + max(ys)) / 2
+
+    def hem(p):
+        if p.y < cy:  # front: the deep V
+            return min(g.get("front_point_frac", 0.60) * height + g.get("front_slope", 1.4) * abs(p.x), cap)
+        return min(g.get("point_frac", 0.665) * height + g.get("slope", 0.9) * abs(p.x), cap)
+
     shawl = extract_faces(
         coat, "Shawl", lambda c, dom: not dom.startswith(("lowerarm", "thigh", "pelvis"))
-        and c.z >= min(low + slope * abs(c.x), cap) and (abs(c.x) > 0.09 or c.z < neck),
+        and c.z >= hem(c) and (abs(c.x) > 0.09 or c.z < neck),
         g.get("offset_m", 0.014), make_material("mat_shawl", col, 0.95))
     decimate_to(shawl, g.get("tris", 1500))
-    smooth_hem(shawl, lambda p: min(low + slope * abs(p.x), cap), cap + 0.02)
+    smooth_hem(shawl, hem, cap + 0.02)
     return shawl
 
 
