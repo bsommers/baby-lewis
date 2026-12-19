@@ -59,12 +59,24 @@ func _sprint_after_him(root: Node) -> void:
 	player.set("input_override", Vector2(0, 1))
 	player.set("cam_yaw_override", PI)
 	player.set("sprint_override", true)
+	var route: Array[Vector2] = ChaseCourse.route()
 	for i: int in 900:
 		if _chase(root).over:
 			break
+		# Weave through the gap in each cart or stall ahead; run straight otherwise.
+		var p: Vector3 = (player as Node3D).global_position
+		var steer: float = 0.0
+		for pt: Vector2 in route:
+			if p.z < pt.y and p.z > pt.y - 4.0:
+				steer = clampf((pt.x - p.x) * 3.0, -1.0, 1.0)
+				break
+		player.set("input_override", Vector2(steer * STEER_SIGN, 1))
 		await tree.physics_frame
 	player.set("input_override", null)
 	player.set("cam_yaw_override", null)
+
+
+const STEER_SIGN: float = -1.0
 
 
 func _free_valve(root: Node) -> void:
@@ -168,7 +180,15 @@ func test_his_way_out_is_clear() -> void:
 	d.go("works_gate", true)
 	await _frames(3)
 	var street: Transform3D = Transform3D(Basis.IDENTITY, Vector3(0, 0.3, CraleChase.CLARA_Z))
-	check(not player.test_move(street, Vector3(0, 0, CraleChase.END_Z - CraleChase.CLARA_Z - 0.5)), "the street is clear")
+	# The carts and stalls leave a gap each: walking the gaps in turn is clear.
+	var at_x: float = 0.0
+	var at_z: float = CraleChase.CLARA_Z
+	for pt: Vector2 in ChaseCourse.route() + [Vector2(0.0, CraleChase.END_Z - 0.5)]:
+		var leg: Vector3 = Vector3(pt.x - at_x, 0, pt.y - at_z)
+		var from_t: Transform3D = Transform3D(Basis.IDENTITY, Vector3(at_x, 0.3, at_z))
+		check(not player.test_move(from_t, leg), "the street is clear through the gap at z=%.0f" % pt.y)
+		at_x = pt.x
+		at_z = pt.y
 	await _done(root)
 
 
@@ -186,4 +206,36 @@ func test_everyone_to_talk_to_has_a_body() -> void:
 			var figure: Node = _chase(root).body if n.name == "crale" else n.get_node_or_null("Figure")
 			check(figure != null and CharacterLoader.find_skeleton(figure) != null, "%s has a body" % n.name)
 	check(seen == 6, "six people to talk to, saw %d" % seen)
+	await _done(root)
+
+
+func test_carts_block_the_street_but_not_the_gap() -> void:
+	var root: Node = await _boot()
+	var d: Case02Director = _dir(root)
+	var player: CharacterBody3D = root.get_node("Player") as CharacterBody3D
+	d.go("works_gate", true)
+	_chase(root).started = true
+	ChaseCourse.build(d.scene)
+	await _frames(3)
+	var o: Dictionary = ChaseCourse.OBSTACLES[0]
+	var start: Transform3D = Transform3D(Basis.IDENTITY, Vector3(float(o["x"]), 0.3, float(o["z"]) - 3.0))
+	check(player.test_move(start, Vector3(0, 0, 6.0)), "a cart stops her running straight into it")
+	await _done(root)
+
+
+func test_obstacles_slow_him_and_the_court_cuts_him_off() -> void:
+	check(ChaseCourse.slow_at(-30.0) < 1.0 and ChaseCourse.slow_at(-26.0) == 1.0, "slow only by the carts")
+	var root: Node = await _boot()
+	await _confront(root, "crale")
+	var c: CraleChase = _chase(root)
+	var d: Case02Director = _dir(root)
+	d.scene.get_node("Level").emit_signal("exit_requested", "works_gate")
+	await _frames(2)
+	var player: Node3D = root.get_node("Player")
+	c.step(1.0)
+	var before: float = c.street_z()
+	player.global_position = Vector3(ChaseCourse.COURT_END_X - 1.0, 0.1, ChaseCourse.COURT_Z)
+	c.step(0.02)
+	check(player.global_position.z > before + 2.0, "the court puts her ahead of him (he is at %.1f)" % before)
+	check(c.street_z() < player.global_position.z, "and he is still behind her")
 	await _done(root)

@@ -30,6 +30,9 @@ var ended: bool = false
 ## "crale" or "valve": what the player chose to deal with first.
 var first: String = ""
 var elapsed: float = 0.0
+## How far down the street he is, which carts and stalls slow (elapsed alone no longer says).
+var _z: float = START_Z
+var _shortcut_used: bool = false
 var body: Node3D = null
 var _director: Case02Director = null
 
@@ -48,7 +51,7 @@ func running() -> bool:
 
 ## Where he is along the Works street.
 func street_z() -> float:
-	return minf(START_Z + SPEED * elapsed, END_Z)
+	return minf(_z, END_Z)
 
 
 ## The line the HUD shows while there is something left to do.
@@ -79,6 +82,7 @@ func begin(choice: String) -> void:
 	started = true
 	first = choice
 	elapsed = 0.0
+	_z = START_Z
 	# He has confessed, and told her about the valve. The case was solved by her accusation, which came first.
 	Casebook.add_clue("wedged_valve", "dialog")
 	var boiler: BoilerPressure = _director.pressure
@@ -101,6 +105,7 @@ func step(delta: float) -> void:
 		return
 	if not over:
 		elapsed += delta
+		_z += SPEED * ChaseCourse.slow_at(_z) * delta
 		_move_body(delta)
 	if over:
 		_check_end()
@@ -109,7 +114,7 @@ func step(delta: float) -> void:
 func _move_body(delta: float) -> void:
 	var player: Node3D = _director.get("_player") as Node3D
 	if _director.location_id == "works_gate" and body != null:
-		body.position = Vector3(0, 0, street_z())
+		body.position = Vector3(ChaseCourse.lane_x(street_z()), 0, street_z())
 		var flat: Vector3 = player.global_position - body.global_position
 		if Vector2(flat.x, flat.z).length() <= CATCH_RANGE:
 			_finish(true)
@@ -124,6 +129,18 @@ func _move_body(delta: float) -> void:
 				_drop_body()
 	if street_z() >= END_Z:
 		_finish(false)
+
+
+## Over the wall at the end of the court and out of the lane ahead of him, if she is quick enough.
+func _try_shortcut(player: Node3D) -> void:
+	if _shortcut_used or not ChaseCourse.at_court_end(player.global_position):
+		return
+	_shortcut_used = true
+	if ChaseCourse.COURT_COME_OUT.z <= street_z() + 2.0:
+		Events.message.emit("Over the wall and out of the lane, but he is already past.")
+		return
+	player.global_position = ChaseCourse.COURT_COME_OUT
+	Events.message.emit("Through the court and over the wall: you come out ahead of him!")
 
 
 func _finish(did_catch: bool) -> void:
@@ -182,6 +199,7 @@ func _on_location(id: String) -> void:
 		var rig: Node = player.get_node_or_null(player.get("camera_rig_path"))
 		if rig != null and rig.get("core") != null:
 			rig.get("core").set("yaw", PI)
+		ChaseCourse.build(_director.scene)
 		_spawn_body(Vector3(0, 0, street_z()), "Sprint")
 
 
