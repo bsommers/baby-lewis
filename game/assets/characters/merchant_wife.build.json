@@ -6,7 +6,7 @@
  "spring_bones": [],
  "tris": {
   "Apron": 128,
-  "Body": 6620,
+  "Body": 6280,
   "Boots": 524,
   "Coat": 3588,
   "Eye0": 80,
@@ -16,9 +16,9 @@
   "Iris0": 80,
   "Iris1": 80,
   "Neckwear": 340,
-  "Shawl": 998,
+  "Shawl": 1344,
   "Skirt": 640,
   "WaistBand": 64
  },
- "tris_total": 13898
+ "tris_total": 13904
 }

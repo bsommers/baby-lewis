@@ -313,10 +313,24 @@ def make_shawl(coat, item, height):
     cap = g.get("shoulder_frac", 0.79) * height
     neck = g.get("neck_frac", 0.835) * height
     slope = g.get("slope", 0.9)
-    return extract_faces(
+    shawl = extract_faces(
         coat, "Shawl", lambda c, dom: not dom.startswith(("lowerarm", "thigh", "pelvis"))
         and c.z >= min(low + slope * abs(c.x), cap) and (abs(c.x) > 0.09 or c.z < neck),
         g.get("offset_m", 0.014), make_material("mat_shawl", col, 0.95))
+    decimate_to(shawl, g.get("tris", 1500))
+    smooth_hem(shawl, lambda p: min(low + slope * abs(p.x), cap), cap + 0.02)
+    return shawl
+
+
+def smooth_hem(obj, hem_z, below):
+    """Moves the open-edge vertices lying below `below` onto the hem curve hem_z(p), so a cut-out edge reads as a clean line."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    for v in bm.verts:
+        if any(len(e.link_faces) == 1 for e in v.link_edges) and v.co.z < below:
+            v.co.z = hem_z(v.co)
+    bm.to_mesh(obj.data)
+    bm.free()
 
 
 # ---------------------------------------------------------------- main
@@ -602,6 +616,8 @@ def main():
     avail = budget - used
     share_coat = garments["coat"][0]["tri_share"] if "coat" in garments else 0.0
     share_hair = 0.04 if "Hair" in parts else 0.0
+    if "shawl" in garments and "Coat" in parts:  # cut from the full-resolution coat, then thinned and its hem smoothed
+        parts["Shawl"] = make_shawl(parts["Coat"], garments["shawl"], H)
     if "Coat" in parts:
         decimate_to(parts["Coat"], int(avail * share_coat))
     if "Hair" in parts:
@@ -620,8 +636,6 @@ def main():
         line.trim(parts["Coat"])
         parts["Neckwear"] = neckwear.build(wear, line, body_snap, neckwear.snapshot(parts["Coat"]),
                                            make_material, set_weights)
-    if "shawl" in garments and "Coat" in parts:
-        parts["Shawl"] = make_shawl(parts["Coat"], garments["shawl"], H)
     other = sum(tri_count(o) for n, o in parts.items() if n != "Hat")
     decimate_to(body, int((budget - used - other) * 0.985))
     for o in [body] + list(parts.values()):
