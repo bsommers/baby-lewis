@@ -1,7 +1,7 @@
 # Meshy credit ledger
 
 Add one row per Meshy call, including free and failed ones, and report the cost and running total at each call.
-Balance is from `meshy_check_balance` (account-wide pool, shared with other projects). Monthly credits reset 2026-12-21.
+Balance is from `meshy_check_balance` (account-wide pool, shared with other projects). Monthly credits reset 2027-01-15 (last reset seen 2026-12-20).
 
 | Date | Call | Task id | Cost | Project total | Balance after |
 |---|---|---|---|---|---|
@@ -17,6 +17,21 @@ Balance is from `meshy_check_balance` (account-wide pool, shared with other proj
 | 2026-12-09 | rig (includes walk and run) | `01a25d2a-6119` | 5 | 78 | 790 |
 | 2026-12-09 | get_task_status | - | 0 | 78 | 790 |
 | 2026-12-09 | check_balance | - | 0 | 78 | 790 |
+| 2026-12-20 | check_balance (monthly credits reset; 2325 monthly + 310 permanent) | - | 0 | 78 | 2635 |
+| 2026-12-20 | hero prop preview, pump (text-to-3d, meshy-t2 smart topology) | `01a29386-339a` | 5 | 83 | 2630 |
+| 2026-12-20 | hero prop preview, lamp head (text-to-3d, meshy-t2 smart topology) | `01a29386-88f9` | 5 | 88 | 2625 |
+| 2026-12-20 | hero prop preview, boiler (text-to-3d, meshy-t2 smart topology) | `01a29386-9c8d` | 5 | 93 | 2620 |
+| 2026-12-20 | hero prop preview, gauge + valve (text-to-3d, meshy-t2 smart topology) | `01a29386-f998` | 5 | 98 | 2615 |
+| 2026-12-20 | hero prop preview, copper pan (text-to-3d, meshy-t2 smart topology) | `01a29387-0979` | 5 | 103 | 2610 |
+| 2026-12-20 | hero prop preview, cart (text-to-3d, meshy-t2 smart topology) | `01a29387-5029` | 5 | 108 | 2605 |
+| 2026-12-20 | hero prop texture, pump (refine, PBR, 2K) | `01a2938a-9ff1` | 10 | 118 | 2595 |
+| 2026-12-20 | hero prop texture, lamp head (refine, PBR, 2K) | `01a2938c-1c16` | 10 | 128 | 2585 |
+| 2026-12-20 | hero prop texture, boiler (refine, PBR, 2K) | `01a293d7-e406` | 10 | 138 | 2575 |
+| 2026-12-20 | hero prop texture, gauge + valve (refine, PBR, 2K) | `01a293d9-cce1` | 10 | 148 | 2565 |
+| 2026-12-20 | hero prop texture, copper pan (refine, PBR, 2K) | `01a293da-3eb7` | 10 | 158 | 2555 |
+| 2026-12-20 | hero prop texture, cart (refine, PBR, 2K) | `01a293da-aaec` | 10 | 168 | 2545 |
+| 2026-12-20 | get_task_status x6, download previews x6 | - | 0 | 108 | 2605 (before textures) |
+| 2026-12-20 | get_task_status x6, download textured x6, check_balance | - | 0 | 168 | 2545 |
 
 ## Keeping assets
 

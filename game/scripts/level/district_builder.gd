@@ -571,6 +571,13 @@ func _pump(spec: Dictionary) -> void:
 	p.position = _v3(spec["pos"])
 	p.rotation_degrees.y = float(spec.get("yaw", 0.0))
 	add_child(p)
+	if HeroProp.spawn(p, "pump") == null:
+		_pump_standin(p)
+	_collide(p.position + Vector3(0, 0.9, 0), Vector3(0.55, 1.8, 0.55))
+
+
+## Code-built pump, used only if the Meshy model is missing.
+func _pump_standin(p: Node3D) -> void:
 	var iron: Material = _std("pump", Color(0.09, 0.12, 0.13), 0.3, 0.55)
 	var slab: Material = _worn("pavement", 3, Color(0.27, 0.26, 0.25), 0.8, Color(0.1, 0.1, 0.1))
 	_box(p, Vector3(0, -0.05, 0.15), Vector3(1.5, 0.1, 1.5), slab)
@@ -584,7 +591,6 @@ func _pump(spec: Dictionary) -> void:
 	var handle: MeshInstance3D = _box(p, Vector3(0.3, 1.08, -0.05), Vector3(0.05, 0.82, 0.05), iron)
 	handle.rotation_degrees.z = -34.0
 	_box(p, Vector3(0.17, 1.32, -0.05), Vector3(0.18, 0.06, 0.06), iron)
-	_collide(p.position + Vector3(0, 0.9, 0), Vector3(0.55, 1.8, 0.55))
 
 
 func _notice(spec: Dictionary) -> void:

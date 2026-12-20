@@ -15,40 +15,40 @@ Machine view: [manifest.json](manifest.json). Statuses: concept, approved, built
 | [bible](#bible) | 13 | 12 | 1 | 0 | 0 | 56.6 KB |
 | [bonemap](#bonemap) | 3 | 0 | 0 | 3 | 0 | 6.5 KB |
 | [brand-graphic](#brand-graphic) | 29 | 0 | 0 | 29 | 0 | 357.4 KB |
-| [build-record](#build-record) | 11 | 0 | 0 | 11 | 0 | 4.6 KB |
+| [build-record](#build-record) | 11 | 0 | 0 | 11 | 0 | 4.7 KB |
 | [case-data](#case-data) | 3 | 0 | 0 | 3 | 0 | 21.5 KB |
-| [catalogue](#catalogue) | 1 | 0 | 0 | 0 | 1 | 25.3 KB |
-| [character-glb](#character-glb) | 12 | 0 | 0 | 12 | 0 | 24.5 MB |
-| [character-recipe](#character-recipe) | 12 | 0 | 0 | 12 | 0 | 12.6 KB |
+| [catalogue](#catalogue) | 1 | 0 | 0 | 0 | 1 | 28.1 KB |
+| [character-glb](#character-glb) | 12 | 0 | 0 | 12 | 0 | 25.1 MB |
+| [character-recipe](#character-recipe) | 12 | 0 | 0 | 12 | 0 | 13.0 KB |
 | [concept-image](#concept-image) | 2 | 2 | 0 | 0 | 0 | 1.6 MB |
 | [concept-meta](#concept-meta) | 1 | 1 | 0 | 0 | 0 | 653 B |
 | [diagram](#diagram) | 10 | 0 | 0 | 10 | 0 | 459.1 KB |
 | [dialog-data](#dialog-data) | 9 | 0 | 0 | 9 | 0 | 39.5 KB |
-| [doc](#doc) | 16 | 0 | 0 | 16 | 0 | 131.7 KB |
-| [game-code](#game-code) | 59 | 0 | 0 | 59 | 0 | 523.9 KB |
-| [game-config](#game-config) | 94 | 0 | 0 | 94 | 0 | 7.1 MB |
-| [garment-recipe](#garment-recipe) | 16 | 0 | 0 | 16 | 0 | 7.0 KB |
+| [doc](#doc) | 17 | 0 | 0 | 17 | 0 | 135.5 KB |
+| [game-code](#game-code) | 61 | 0 | 0 | 61 | 0 | 533.7 KB |
+| [game-config](#game-config) | 118 | 0 | 0 | 118 | 0 | 49.8 MB |
+| [garment-recipe](#garment-recipe) | 18 | 0 | 0 | 18 | 0 | 7.6 KB |
 | [licence-record](#licence-record) | 1 | 0 | 0 | 1 | 0 | 1.8 KB |
 | [look-preset](#look-preset) | 3 | 0 | 0 | 3 | 0 | 132.5 KB |
 | [lookdev-shot](#lookdev-shot) | 4 | 0 | 0 | 4 | 0 | 9.9 MB |
 | [mood-frame](#mood-frame) | 14 | 5 | 9 | 0 | 0 | 17.5 MB |
-| [other](#other) | 31 | 0 | 0 | 31 | 0 | 138.6 MB |
+| [other](#other) | 47 | 0 | 0 | 47 | 0 | 191.4 MB |
 | [prompt-character](#prompt-character) | 8 | 0 | 0 | 0 | 8 | 37.4 KB |
 | [prompt-look](#prompt-look) | 11 | 0 | 0 | 11 | 0 | 11.3 KB |
 | [prompt-prop](#prompt-prop) | 9 | 0 | 0 | 0 | 9 | 8.5 KB |
-| [prop](#prop) | 65 | 0 | 0 | 0 | 65 | 0 B |
+| [prop](#prop) | 69 | 0 | 0 | 6 | 63 | 0 B |
 | [reel-frame](#reel-frame) | 31 | 0 | 0 | 31 | 0 | 23.6 MB |
 | [review](#review) | 6 | 0 | 0 | 6 | 0 | 18.4 KB |
-| [scene](#scene) | 21 | 0 | 0 | 21 | 0 | 32.8 KB |
+| [scene](#scene) | 21 | 0 | 0 | 21 | 0 | 33.5 KB |
 | [schema](#schema) | 1 | 0 | 0 | 1 | 0 | 7.9 KB |
 | [spec](#spec) | 17 | 17 | 0 | 0 | 0 | 100.7 KB |
-| [test](#test) | 53 | 0 | 0 | 53 | 0 | 235.0 KB |
+| [test](#test) | 54 | 0 | 0 | 54 | 0 | 240.3 KB |
 | [texture](#texture) | 13 | 0 | 0 | 13 | 0 | 17.1 MB |
-| [tool](#tool) | 47 | 0 | 0 | 47 | 0 | 620.3 KB |
+| [tool](#tool) | 48 | 0 | 0 | 48 | 0 | 624.7 KB |
 | [tool-group](#tool-group) | 1 | 0 | 0 | 1 | 0 | 398.4 KB |
 | [vfx](#vfx) | 33 | 0 | 0 | 33 | 0 | 54.0 KB |
 
-Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood frames: 42 (spec/16 records 42 spent in all, the rest are outside the repo).
+Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood frames: 42 (spec/16 records 42 spent in all, the rest are outside the repo).
 
 ## agent-config
 
@@ -158,11 +158,11 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [game/assets/characters/clara_vane.build.json](../../game/assets/characters/clara_vane.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 1.4 KB | `4487a8144e47` |
 | [game/assets/characters/crowd_man_01.build.json](../../game/assets/characters/crowd_man_01.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 439 B | `965d1bca1ed4` |
 | [game/assets/characters/dr_pharizon.build.json](../../game/assets/characters/dr_pharizon.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 334 B | `5af7c1b74299` |
-| [game/assets/characters/flower_seller.build.json](../../game/assets/characters/flower_seller.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | no | 300 B | `72f6b5001be2` |
-| [game/assets/characters/governess.build.json](../../game/assets/characters/governess.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | no | 296 B | `538c7d1e28ab` |
+| [game/assets/characters/flower_seller.build.json](../../game/assets/characters/flower_seller.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 352 B | `d4008ba69a95` |
+| [game/assets/characters/governess.build.json](../../game/assets/characters/governess.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 348 B | `25f4e29df9fa` |
 | [game/assets/characters/hannah_penhallow.build.json](../../game/assets/characters/hannah_penhallow.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 304 B | `5dda5fb9edf5` |
 | [game/assets/characters/lord_potts.build.json](../../game/assets/characters/lord_potts.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 323 B | `e314fadc5e10` |
-| [game/assets/characters/merchant_wife.build.json](../../game/assets/characters/merchant_wife.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | no | 301 B | `ea0b0ae1fc87` |
+| [game/assets/characters/merchant_wife.build.json](../../game/assets/characters/merchant_wife.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 353 B | `e1e2f1d1de90` |
 | [game/assets/characters/mr_crale.build.json](../../game/assets/characters/mr_crale.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 351 B | `e7dc45b54db7` |
 | [game/assets/characters/mr_wick.build.json](../../game/assets/characters/mr_wick.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 336 B | `46571eb351cb` |
 | [game/assets/characters/tom_garrick.build.json](../../game/assets/characters/tom_garrick.build.json) | built | tools/chars/build_character.py / hero_build.py | 0 |  | yes | 318 B | `5f3b7a46f2a8` |
@@ -179,7 +179,7 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
-| [game/assets/props/catalog.json](../../game/assets/props/catalog.json) | planned | hand-authored props/v1 |  |  | yes | 25.3 KB | `9c62292278ea` |
+| [game/assets/props/catalog.json](../../game/assets/props/catalog.json) | planned | hand-authored props/v1 |  |  | yes | 28.1 KB | `5b8c1249dd55` |
 
 ## character-glb
 
@@ -189,11 +189,11 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [game/assets/characters/clara_vane.glb](../../game/assets/characters/clara_vane.glb) <br><sub>review score not recorded in repo</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.8 MB | `b26bd0c24a89` |
 | [game/assets/characters/crowd_man_01.glb](../../game/assets/characters/crowd_man_01.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 978.7 KB | `799b24b3ea36` |
 | [game/assets/characters/dr_pharizon.glb](../../game/assets/characters/dr_pharizon.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.1 MB | `fc091973b114` |
-| [game/assets/characters/flower_seller.glb](../../game/assets/characters/flower_seller.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | no | 1008.0 KB | `6ca9c6fa5b67` |
-| [game/assets/characters/governess.glb](../../game/assets/characters/governess.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | no | 1006.5 KB | `02ae7cb671dc` |
+| [game/assets/characters/flower_seller.glb](../../game/assets/characters/flower_seller.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.2 MB | `971b59a3a986` |
+| [game/assets/characters/governess.glb](../../game/assets/characters/governess.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.2 MB | `348ce6645805` |
 | [game/assets/characters/hannah_penhallow.glb](../../game/assets/characters/hannah_penhallow.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1007.6 KB | `88ea7a249ca9` |
 | [game/assets/characters/lord_potts.glb](../../game/assets/characters/lord_potts.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.1 MB | `7a683f5f045a` |
-| [game/assets/characters/merchant_wife.glb](../../game/assets/characters/merchant_wife.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | no | 1006.1 KB | `eafb7b341acc` |
+| [game/assets/characters/merchant_wife.glb](../../game/assets/characters/merchant_wife.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.2 MB | `dba8d899f57e` |
 | [game/assets/characters/mr_crale.glb](../../game/assets/characters/mr_crale.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.2 MB | `547e6ba31f28` |
 | [game/assets/characters/mr_wick.glb](../../game/assets/characters/mr_wick.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.1 MB | `b305661e2a9a` |
 | [game/assets/characters/tom_garrick.glb](../../game/assets/characters/tom_garrick.glb) <br><sub>P1a spike: passes recipe, determinism, import, spring tests</sub> | built | tools/chars (Blender + MPFB2, procedural) | 0 |  | yes | 1.0 MB | `0c594197b7e1` |
@@ -205,11 +205,11 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [game/data/characters/clara_vane.json](../../game/data/characters/clara_vane.json) | built | hand-authored character/v1 |  |  | yes | 2.5 KB | `af9aab4c48a2` |
 | [game/data/characters/crowd_man_01.json](../../game/data/characters/crowd_man_01.json) | built | hand-authored character/v1 |  |  | yes | 928 B | `b912f4ea210a` |
 | [game/data/characters/dr_pharizon.json](../../game/data/characters/dr_pharizon.json) | built | hand-authored character/v1 |  |  | yes | 902 B | `3a0f16d7e717` |
-| [game/data/characters/flower_seller.json](../../game/data/characters/flower_seller.json) | built | hand-authored character/v1 |  |  | no | 986 B | `fc2bf8c28b0f` |
-| [game/data/characters/governess.json](../../game/data/characters/governess.json) | built | hand-authored character/v1 |  |  | no | 982 B | `c56c9bd6744e` |
+| [game/data/characters/flower_seller.json](../../game/data/characters/flower_seller.json) | built | hand-authored character/v1 |  |  | yes | 1.1 KB | `378f90514c83` |
+| [game/data/characters/governess.json](../../game/data/characters/governess.json) | built | hand-authored character/v1 |  |  | yes | 1.1 KB | `1a47b72ad6f0` |
 | [game/data/characters/hannah_penhallow.json](../../game/data/characters/hannah_penhallow.json) | built | hand-authored character/v1 |  |  | yes | 805 B | `27efc294d17f` |
 | [game/data/characters/lord_potts.json](../../game/data/characters/lord_potts.json) | built | hand-authored character/v1 |  |  | yes | 985 B | `7a25e7f842ea` |
-| [game/data/characters/merchant_wife.json](../../game/data/characters/merchant_wife.json) | built | hand-authored character/v1 |  |  | no | 990 B | `6ec3b0fbf82a` |
+| [game/data/characters/merchant_wife.json](../../game/data/characters/merchant_wife.json) | built | hand-authored character/v1 |  |  | yes | 1.1 KB | `891a51b36d26` |
 | [game/data/characters/mr_crale.json](../../game/data/characters/mr_crale.json) | built | hand-authored character/v1 |  |  | yes | 969 B | `0da3859d2be7` |
 | [game/data/characters/mr_smith.json](../../game/data/characters/mr_smith.json) | built | hand-authored character/v1 |  |  | yes | 1.0 KB | `50cbf8e9d192` |
 | [game/data/characters/mr_wick.json](../../game/data/characters/mr_wick.json) | built | hand-authored character/v1 |  |  | yes | 915 B | `1e9b4aec97ff` |
@@ -263,13 +263,14 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 |---|---|---|---:|---:|:-:|---:|---|
 | [.gitignore](../../.gitignore) | built | documentation |  |  | yes | 599 B | `54fc0bf21258` |
 | [ARCHITECTURE.md](../../ARCHITECTURE.md) | built | documentation |  |  | yes | 24.9 KB | `511668c5285a` |
-| [README.md](../../README.md) | built | documentation |  |  | yes | 4.0 KB | `d43f14efe1ee` |
+| [CHANGELOG.md](../../CHANGELOG.md) | built | documentation |  |  | yes | 2.0 KB | `0dc6b664cd0e` |
+| [README.md](../../README.md) | built | documentation |  |  | yes | 4.2 KB | `ff0b7b150e55` |
 | [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) | built | documentation |  |  | yes | 15.1 KB | `bbc249deb9e8` |
 | [docs/CREATIVE-BRIEF.md](../../docs/CREATIVE-BRIEF.md) | built | documentation |  |  | yes | 21.1 KB | `e54fd882f83b` |
 | [docs/GAME-FACTORY-UPSTREAM.md](../../docs/GAME-FACTORY-UPSTREAM.md) | built | documentation |  |  | yes | 8.9 KB | `560456a7099d` |
 | [docs/HOWTO.md](../../docs/HOWTO.md) | built | documentation |  |  | yes | 8.8 KB | `7b6e58885e5b` |
 | [docs/LEARNINGS.md](../../docs/LEARNINGS.md) | built | documentation |  |  | yes | 578 B | `38566393502c` |
-| [docs/MESHY-CREDITS.md](../../docs/MESHY-CREDITS.md) | built | documentation |  |  | yes | 2.1 KB | `bf5ad9b69be7` |
+| [docs/MESHY-CREDITS.md](../../docs/MESHY-CREDITS.md) | built | documentation |  |  | yes | 3.7 KB | `fb1f91bb5aa0` |
 | [docs/PLAYBOOK.md](../../docs/PLAYBOOK.md) | built | documentation |  |  | yes | 6.6 KB | `4d91448a559d` |
 | [docs/PURPOSE.md](../../docs/PURPOSE.md) | built | documentation |  |  | yes | 5.3 KB | `bd1b667fce4e` |
 | [docs/README.md](../../docs/README.md) | built | documentation |  |  | yes | 2.9 KB | `d3f9e9273896` |
@@ -323,16 +324,18 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [game/scripts/level/atmosphere.gd](../../game/scripts/level/atmosphere.gd) | built | GDScript |  |  | yes | 3.5 KB | `a5ecb8e9d74a` |
 | [game/scripts/level/boiler_pressure.gd](../../game/scripts/level/boiler_pressure.gd) | built | GDScript |  |  | yes | 5.6 KB | `937851c9ac38` |
 | [game/scripts/level/business_front.gd](../../game/scripts/level/business_front.gd) | built | GDScript |  |  | yes | 34.2 KB | `5aae29ab5539` |
-| [game/scripts/level/case02_director.gd](../../game/scripts/level/case02_director.gd) | built | GDScript |  |  | yes | 10.2 KB | `16c7db51fd7b` |
+| [game/scripts/level/case02_director.gd](../../game/scripts/level/case02_director.gd) | built | GDScript |  |  | yes | 11.9 KB | `aa48997d0b1e` |
 | [game/scripts/level/case02_hud.gd](../../game/scripts/level/case02_hud.gd) | built | GDScript |  |  | yes | 1.7 KB | `8e6574151cfd` |
 | [game/scripts/level/case_scene.gd](../../game/scripts/level/case_scene.gd) | built | GDScript |  |  | yes | 1.8 KB | `8676000edf34` |
+| [game/scripts/level/chase_course.gd](../../game/scripts/level/chase_course.gd) | built | GDScript |  |  | yes | 4.5 KB | `4cb2283d350f` |
 | [game/scripts/level/clue_prop.gd](../../game/scripts/level/clue_prop.gd) | built | GDScript |  |  | yes | 7.0 KB | `af8dbfc86bb3` |
-| [game/scripts/level/crale_chase.gd](../../game/scripts/level/crale_chase.gd) | built | GDScript |  |  | yes | 6.8 KB | `fb3d11e6af99` |
-| [game/scripts/level/district_builder.gd](../../game/scripts/level/district_builder.gd) | built | GDScript |  |  | yes | 33.6 KB | `63e60f7d5485` |
+| [game/scripts/level/crale_chase.gd](../../game/scripts/level/crale_chase.gd) | built | GDScript |  |  | yes | 7.6 KB | `7cef7906776d` |
+| [game/scripts/level/district_builder.gd](../../game/scripts/level/district_builder.gd) | built | GDScript |  |  | yes | 33.8 KB | `46eb739ee652` |
 | [game/scripts/level/ending_screen.gd](../../game/scripts/level/ending_screen.gd) | built | GDScript |  |  | yes | 3.0 KB | `bc03b4e82941` |
 | [game/scripts/level/explosion_beat.gd](../../game/scripts/level/explosion_beat.gd) | built | GDScript |  |  | yes | 4.0 KB | `7dff1d404024` |
+| [game/scripts/level/hero_prop.gd](../../game/scripts/level/hero_prop.gd) | built | GDScript |  |  | no | 2.3 KB | `3a484e7af20b` |
 | [game/scripts/level/level_loader.gd](../../game/scripts/level/level_loader.gd) | built | GDScript |  |  | yes | 8.1 KB | `4bd3aaf4a218` |
-| [game/scripts/level/room_builder.gd](../../game/scripts/level/room_builder.gd) | built | GDScript |  |  | yes | 35.2 KB | `01e7e75933ad` |
+| [game/scripts/level/room_builder.gd](../../game/scripts/level/room_builder.gd) | built | GDScript |  |  | yes | 35.6 KB | `019c4ce061ed` |
 | [game/scripts/limb/limb_core.gd](../../game/scripts/limb/limb_core.gd) | built | GDScript |  |  | yes | 16.9 KB | `549c726396c3` |
 | [game/scripts/locomotion/input_setup.gd](../../game/scripts/locomotion/input_setup.gd) | built | GDScript |  |  | yes | 1.9 KB | `9d65f00ec949` |
 | [game/scripts/locomotion/locomotion_core.gd](../../game/scripts/locomotion/locomotion_core.gd) | built | GDScript |  |  | yes | 15.5 KB | `f480521048b5` |
@@ -428,6 +431,30 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [game/assets/audio/voice/steward_interview.n_tray.ogg](../../game/assets/audio/voice/steward_interview.n_tray.ogg) | built | Godot project |  |  | yes | 55.1 KB | `450d8717ca9e` |
 | [game/assets/audio/voice/steward_interview.n_tray_press.ogg](../../game/assets/audio/voice/steward_interview.n_tray_press.ogg) | built | Godot project |  |  | yes | 57.4 KB | `9091ca5e1505` |
 | [game/assets/characters/clara_meshy_Image_1.jpg](../../game/assets/characters/clara_meshy_Image_1.jpg) | built | Godot project |  |  | yes | 1.4 MB | `583ad8d88b5f` |
+| [game/assets/props/hero/boiler.glb](../../game/assets/props/hero/boiler.glb) | built | Godot project |  |  | no | 4.1 MB | `0922cb17ed9e` |
+| [game/assets/props/hero/boiler_Image_0.png](../../game/assets/props/hero/boiler_Image_0.png) | built | Godot project |  |  | no | 1.5 MB | `02ad9f818a3d` |
+| [game/assets/props/hero/boiler_Image_1.png](../../game/assets/props/hero/boiler_Image_1.png) | built | Godot project |  |  | no | 1.1 MB | `6eb10aa7a2a7` |
+| [game/assets/props/hero/boiler_Image_2.png](../../game/assets/props/hero/boiler_Image_2.png) | built | Godot project |  |  | no | 1.1 MB | `8718bb310926` |
+| [game/assets/props/hero/cart.glb](../../game/assets/props/hero/cart.glb) | built | Godot project |  |  | no | 3.3 MB | `ff5b5d3ce67d` |
+| [game/assets/props/hero/cart_Image_0.png](../../game/assets/props/hero/cart_Image_0.png) | built | Godot project |  |  | no | 1.4 MB | `4a30aa995bb6` |
+| [game/assets/props/hero/cart_Image_1.png](../../game/assets/props/hero/cart_Image_1.png) | built | Godot project |  |  | no | 694.8 KB | `5e8eb43a9c03` |
+| [game/assets/props/hero/cart_Image_2.png](../../game/assets/props/hero/cart_Image_2.png) | built | Godot project |  |  | no | 1.0 MB | `2ea4ded017e3` |
+| [game/assets/props/hero/copper_pan.glb](../../game/assets/props/hero/copper_pan.glb) | built | Godot project |  |  | no | 3.0 MB | `e7f2e1e93165` |
+| [game/assets/props/hero/copper_pan_Image_0.png](../../game/assets/props/hero/copper_pan_Image_0.png) | built | Godot project |  |  | no | 1.2 MB | `b848ba2e9f48` |
+| [game/assets/props/hero/copper_pan_Image_1.png](../../game/assets/props/hero/copper_pan_Image_1.png) | built | Godot project |  |  | no | 744.5 KB | `03239894ed98` |
+| [game/assets/props/hero/copper_pan_Image_2.png](../../game/assets/props/hero/copper_pan_Image_2.png) | built | Godot project |  |  | no | 876.6 KB | `f83e1a6349f3` |
+| [game/assets/props/hero/gauge_valve.glb](../../game/assets/props/hero/gauge_valve.glb) | built | Godot project |  |  | no | 4.0 MB | `a52af1c1dd73` |
+| [game/assets/props/hero/gauge_valve_Image_0.png](../../game/assets/props/hero/gauge_valve_Image_0.png) | built | Godot project |  |  | no | 1.6 MB | `2b4b12418a28` |
+| [game/assets/props/hero/gauge_valve_Image_1.png](../../game/assets/props/hero/gauge_valve_Image_1.png) | built | Godot project |  |  | no | 1.0 MB | `b1274520961c` |
+| [game/assets/props/hero/gauge_valve_Image_2.png](../../game/assets/props/hero/gauge_valve_Image_2.png) | built | Godot project |  |  | no | 1.2 MB | `80db8c5a6ca0` |
+| [game/assets/props/hero/lamp_head.glb](../../game/assets/props/hero/lamp_head.glb) | built | Godot project |  |  | no | 3.5 MB | `1f832841bce7` |
+| [game/assets/props/hero/lamp_head_Image_0.png](../../game/assets/props/hero/lamp_head_Image_0.png) | built | Godot project |  |  | no | 1.3 MB | `dd225797c237` |
+| [game/assets/props/hero/lamp_head_Image_1.png](../../game/assets/props/hero/lamp_head_Image_1.png) | built | Godot project |  |  | no | 1016.9 KB | `9495b56ab17b` |
+| [game/assets/props/hero/lamp_head_Image_2.png](../../game/assets/props/hero/lamp_head_Image_2.png) | built | Godot project |  |  | no | 1.0 MB | `235b89927939` |
+| [game/assets/props/hero/pump.glb](../../game/assets/props/hero/pump.glb) | built | Godot project |  |  | no | 4.0 MB | `05830972b4e3` |
+| [game/assets/props/hero/pump_Image_0.png](../../game/assets/props/hero/pump_Image_0.png) | built | Godot project |  |  | no | 1.6 MB | `5fc0279327aa` |
+| [game/assets/props/hero/pump_Image_1.png](../../game/assets/props/hero/pump_Image_1.png) | built | Godot project |  |  | no | 940.3 KB | `701635d08b4b` |
+| [game/assets/props/hero/pump_Image_2.png](../../game/assets/props/hero/pump_Image_2.png) | built | Godot project |  |  | no | 1.4 MB | `4e1e6e12d50e` |
 | [game/assets/props/vehicles/flower_cart.glb](../../game/assets/props/vehicles/flower_cart.glb) | built | Godot project |  |  | yes | 569.4 KB | `da239dcb59e0` |
 | [game/assets/props/vehicles/hansom_cab.glb](../../game/assets/props/vehicles/hansom_cab.glb) | built | Godot project |  |  | yes | 231.0 KB | `89e4505b14e4` |
 | [game/assets/props/vehicles/horse.glb](../../game/assets/props/vehicles/horse.glb) | built | Godot project |  |  | yes | 641.3 KB | `00dcf7b78861` |
@@ -436,15 +463,16 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [game/data/districts/bermondsey_works_gate.json](../../game/data/districts/bermondsey_works_gate.json) | built | Godot project |  |  | yes | 6.6 KB | `f322fa99076a` |
 | [game/data/districts/soho_broad_street.json](../../game/data/districts/soho_broad_street.json) | built | Godot project |  |  | yes | 4.6 KB | `e6c1de29af0d` |
 | [game/data/districts/westminster_palace_yard.json](../../game/data/districts/westminster_palace_yard.json) | built | Godot project |  |  | yes | 5.4 KB | `faa1851d41ad` |
-| [game/data/rooms/boiler_house.json](../../game/data/rooms/boiler_house.json) | built | Godot project |  |  | yes | 3.7 KB | `2f5147c177b7` |
-| [game/data/rooms/boiling_house.json](../../game/data/rooms/boiling_house.json) | built | Godot project |  |  | yes | 3.9 KB | `0862667d1e16` |
+| [game/data/rooms/boiler_house.json](../../game/data/rooms/boiler_house.json) | built | Godot project |  |  | yes | 4.0 KB | `048b3a4bcadf` |
+| [game/data/rooms/boiling_house.json](../../game/data/rooms/boiling_house.json) | built | Godot project |  |  | yes | 4.0 KB | `aef5792e158e` |
 | [game/export_presets.cfg](../../game/export_presets.cfg) | built | Godot project |  |  | yes | 1.4 KB | `44ab7f6299d8` |
-| [game/project.godot](../../game/project.godot) | built | Godot project |  |  | yes | 8.0 KB | `0f61f4bd7a8a` |
+| [game/project.godot](../../game/project.godot) | built | Godot project |  |  | yes | 8.0 KB | `2781eda14309` |
 
 ## garment-recipe
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
+| [game/data/characters/garments/apron_waist.json](../../game/data/characters/garments/apron_waist.json) | built | hand-authored JSON |  |  | yes | 221 B | `2eb2f5a8c1c0` |
 | [game/data/characters/garments/bodice_day.json](../../game/data/characters/garments/bodice_day.json) | built | hand-authored JSON |  |  | yes | 199 B | `a15ee3a0d388` |
 | [game/data/characters/garments/bonnet_poke.json](../../game/data/characters/garments/bonnet_poke.json) | built | hand-authored JSON |  |  | yes | 903 B | `9d78fe226515` |
 | [game/data/characters/garments/boots_ankle.json](../../game/data/characters/garments/boots_ankle.json) | built | hand-authored JSON |  |  | yes | 212 B | `ddd1a0725cde` |
@@ -453,20 +481,21 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [game/data/characters/garments/coat_tails.json](../../game/data/characters/garments/coat_tails.json) | built | hand-authored JSON |  |  | yes | 357 B | `5d4b43b81127` |
 | [game/data/characters/garments/dress_day.json](../../game/data/characters/garments/dress_day.json) | built | hand-authored JSON |  |  | yes | 1.2 KB | `32d28d55f2d0` |
 | [game/data/characters/garments/hat_bowler.json](../../game/data/characters/garments/hat_bowler.json) | built | hand-authored JSON |  |  | yes | 403 B | `59d92a6a6699` |
-| [game/data/characters/garments/hat_brim_day.json](../../game/data/characters/garments/hat_brim_day.json) | built | hand-authored JSON |  |  | no | 327 B | `e2ff4d697272` |
+| [game/data/characters/garments/hat_brim_day.json](../../game/data/characters/garments/hat_brim_day.json) | built | hand-authored JSON |  |  | yes | 327 B | `e2ff4d697272` |
 | [game/data/characters/garments/jacket_short.json](../../game/data/characters/garments/jacket_short.json) | built | hand-authored JSON |  |  | yes | 201 B | `bf22a80eacc0` |
 | [game/data/characters/garments/pelerine_short.json](../../game/data/characters/garments/pelerine_short.json) | built | hand-authored JSON |  |  | yes | 599 B | `3b59eacef875` |
 | [game/data/characters/garments/redingote_clara.json](../../game/data/characters/garments/redingote_clara.json) | built | hand-authored JSON |  |  | yes | 1.3 KB | `c2d7e9040917` |
+| [game/data/characters/garments/shawl_wool.json](../../game/data/characters/garments/shawl_wool.json) | built | hand-authored JSON |  |  | yes | 361 B | `452680ec3926` |
 | [game/data/characters/garments/skirt_plain.json](../../game/data/characters/garments/skirt_plain.json) | built | hand-authored JSON |  |  | yes | 236 B | `f06be3901c7c` |
-| [game/data/characters/garments/skirt_wide.json](../../game/data/characters/garments/skirt_wide.json) | built | hand-authored JSON |  |  | no | 217 B | `c28ded0e54b7` |
-| [game/data/characters/garments/skirt_work.json](../../game/data/characters/garments/skirt_work.json) | built | hand-authored JSON |  |  | no | 213 B | `3fcb3e00c847` |
+| [game/data/characters/garments/skirt_wide.json](../../game/data/characters/garments/skirt_wide.json) | built | hand-authored JSON |  |  | yes | 217 B | `c28ded0e54b7` |
+| [game/data/characters/garments/skirt_work.json](../../game/data/characters/garments/skirt_work.json) | built | hand-authored JSON |  |  | yes | 213 B | `3fcb3e00c847` |
 | [game/data/characters/garments/trousers_plain.json](../../game/data/characters/garments/trousers_plain.json) | built | hand-authored JSON |  |  | yes | 179 B | `79632e1eda01` |
 
 ## licence-record
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
-| [game/assets/characters/LICENSES.md](../../game/assets/characters/LICENSES.md) | built | hand-written |  |  | yes | 1.8 KB | `564dc402eddc` |
+| [game/assets/characters/LICENSES.md](../../game/assets/characters/LICENSES.md) | built | hand-written |  |  | yes | 1.8 KB | `0274522f8f9d` |
 
 ## look-preset
 
@@ -523,6 +552,10 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [art/reviews/clara-meshy-r4/in-game.png](../../art/reviews/clara-meshy-r4/in-game.png) | built | unclassified |  |  | yes | 2.1 MB | `9fba49020bc5` |
 | [art/reviews/clara-meshy-r4/jumps.png](../../art/reviews/clara-meshy-r4/jumps.png) | built | unclassified |  |  | yes | 1.6 MB | `f8b7a1d8fe95` |
 | [art/reviews/clara-meshy-r4/skirt.png](../../art/reviews/clara-meshy-r4/skirt.png) | built | unclassified |  |  | yes | 1.6 MB | `309753f2685b` |
+| [art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png](../../art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png) | built | unclassified |  |  | no | 1.1 MB | `8f00de2a1031` |
+| [art/reviews/shots/props/2026-12-20-meshy-hero-props.png](../../art/reviews/shots/props/2026-12-20-meshy-hero-props.png) | built | unclassified |  |  | no | 355.6 KB | `baeee3cbdb87` |
+| [art/reviews/shots/props/2026-12-20-props-ingame.png](../../art/reviews/shots/props/2026-12-20-props-ingame.png) | built | unclassified |  |  | no | 1.0 MB | `09de79c5fb9c` |
+| [art/reviews/shots/props/2026-12-20-pump-ingame.png](../../art/reviews/shots/props/2026-12-20-pump-ingame.png) | built | unclassified |  |  | no | 1.1 MB | `e5b4895e6971` |
 | [assets-src/characters/clara/meshy/README.md](../../assets-src/characters/clara/meshy/README.md) | built | unclassified |  |  | yes | 2.2 KB | `26ae20582e22` |
 | [assets-src/characters/clara/meshy/clara_meshy_rigged.glb](../../assets-src/characters/clara/meshy/clara_meshy_rigged.glb) | built | unclassified |  |  | yes | 14.3 MB | `ea551ff01d5d` |
 | [assets-src/characters/clara/meshy/clara_meshy_run_armature.glb](../../assets-src/characters/clara/meshy/clara_meshy_run_armature.glb) | built | unclassified |  |  | yes | 77.6 KB | `d5412ab0e56f` |
@@ -539,6 +572,18 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/normal.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/normal.png) | built | unclassified |  |  | yes | 3.5 MB | `c7b13da63d81` |
 | [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/roughness.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/roughness.png) | built | unclassified |  |  | yes | 2.0 MB | `b91a69b2e945` |
 | [assets-src/characters/clara/meshy/clara_opt2_preview.png](../../assets-src/characters/clara/meshy/clara_opt2_preview.png) | built | unclassified |  |  | yes | 140.2 KB | `e230aa316e3c` |
+| [assets-src/props/boiler/meshy/boiler_preview.glb](../../assets-src/props/boiler/meshy/boiler_preview.glb) | built | unclassified |  |  | no | 147.2 KB | `bafbc31dd285` |
+| [assets-src/props/boiler/meshy/boiler_textured.glb](../../assets-src/props/boiler/meshy/boiler_textured.glb) | built | unclassified |  |  | no | 9.1 MB | `2fdbfad613f5` |
+| [assets-src/props/cart/meshy/cart_preview.glb](../../assets-src/props/cart/meshy/cart_preview.glb) | built | unclassified |  |  | no | 110.3 KB | `523e7ec28c73` |
+| [assets-src/props/cart/meshy/cart_textured.glb](../../assets-src/props/cart/meshy/cart_textured.glb) | built | unclassified |  |  | no | 7.0 MB | `268eaa340977` |
+| [assets-src/props/copper_pan/meshy/copper_pan_preview.glb](../../assets-src/props/copper_pan/meshy/copper_pan_preview.glb) | built | unclassified |  |  | no | 76.8 KB | `ec7c6b1ede2b` |
+| [assets-src/props/copper_pan/meshy/copper_pan_textured.glb](../../assets-src/props/copper_pan/meshy/copper_pan_textured.glb) | built | unclassified |  |  | no | 6.0 MB | `288b109c31ea` |
+| [assets-src/props/gauge_valve/meshy/gauge_valve_preview.glb](../../assets-src/props/gauge_valve/meshy/gauge_valve_preview.glb) | built | unclassified |  |  | no | 53.2 KB | `48c65fe6cbcd` |
+| [assets-src/props/gauge_valve/meshy/gauge_valve_textured.glb](../../assets-src/props/gauge_valve/meshy/gauge_valve_textured.glb) | built | unclassified |  |  | no | 9.4 MB | `971525cb2442` |
+| [assets-src/props/lamp_head/meshy/lamp_head_preview.glb](../../assets-src/props/lamp_head/meshy/lamp_head_preview.glb) | built | unclassified |  |  | no | 56.3 KB | `111c53eb43e4` |
+| [assets-src/props/lamp_head/meshy/lamp_head_textured.glb](../../assets-src/props/lamp_head/meshy/lamp_head_textured.glb) | built | unclassified |  |  | no | 7.4 MB | `f7d736b37f52` |
+| [assets-src/props/pump/meshy/pump_preview.glb](../../assets-src/props/pump/meshy/pump_preview.glb) | built | unclassified |  |  | no | 78.0 KB | `07e63dd8d9e3` |
+| [assets-src/props/pump/meshy/pump_textured.glb](../../assets-src/props/pump/meshy/pump_textured.glb) | built | unclassified |  |  | no | 9.7 MB | `95fcb47185e7` |
 
 ## prompt-character
 
@@ -595,12 +640,14 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | game/assets/props/catalog.json#beer_engine_pumps <br><sub>standard, target 3500 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 307 B | `c1cf160bb7f6` |
 | game/assets/props/catalog.json#boot_scraper <br><sub>clutter, target 600 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 275 B | `536e5ff5f3da` |
 | game/assets/props/catalog.json#brazier <br><sub>standard, target 2000 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 276 B | `ccaca0b6e615` |
-| game/assets/props/catalog.json#broad_st_pump <br><sub>hero, target 8000 tris</sub> | planned | meshy / image-to-3d |  |  | yes | 367 B | `f7167815f43f` |
+| game/assets/props/catalog.json#broad_st_pump <br><sub>hero, target 4000 tris</sub> | built | meshy / text-to-3d |  |  | yes | 531 B | `99a2e1c35b03` |
 | game/assets/props/catalog.json#broom_besom <br><sub>clutter, target 500 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 276 B | `98ce07fdb2a7` |
 | game/assets/props/catalog.json#bucket_wooden <br><sub>clutter, target 600 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 267 B | `b3cae560b785` |
 | game/assets/props/catalog.json#cart_wheel_loose <br><sub>clutter, target 1200 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 292 B | `b785124f9954` |
 | game/assets/props/catalog.json#cellar_flap <br><sub>clutter, target 600 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 298 B | `5b25370e0998` |
 | game/assets/props/catalog.json#chalkboard <br><sub>clutter, target 300 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 270 B | `a926a948e959` |
+| game/assets/props/catalog.json#chase_cart <br><sub>hero, target 6000 tris</sub> | built | meshy / text-to-3d |  |  | yes | 480 B | `a73e4a6445f8` |
+| game/assets/props/catalog.json#chocolate_pan <br><sub>hero, target 4000 tris</sub> | built | meshy / text-to-3d |  |  | yes | 487 B | `119d1320ae0e` |
 | game/assets/props/catalog.json#cholera_notice_board <br><sub>standard, target 1500 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 307 B | `389fd0cd93a1` |
 | game/assets/props/catalog.json#clue_arsenic_packet <br><sub>clutter, target 300 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 324 B | `8fd128d4b114` |
 | game/assets/props/catalog.json#clue_burnt_ledger <br><sub>clutter, target 800 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 319 B | `e212afed9eed` |
@@ -613,11 +660,13 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | game/assets/props/catalog.json#costermonger_barrow <br><sub>standard, target 4500 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 328 B | `2168d58d57c3` |
 | game/assets/props/catalog.json#crate_stack_street <br><sub>standard, target 2000 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 306 B | `42a6887719d4` |
 | game/assets/props/catalog.json#dartboard <br><sub>clutter, target 400 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 274 B | `4dff57bb420a` |
+| game/assets/props/catalog.json#donkey_boiler <br><sub>hero, target 8000 tris</sub> | built | meshy / text-to-3d |  |  | yes | 515 B | `26865bcbd75d` |
 | game/assets/props/catalog.json#drying_lines_sheets <br><sub>standard, target 2000 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 312 B | `43e8940ab05b` |
+| game/assets/props/catalog.json#feed_valve_gauge <br><sub>hero, target 3000 tris</sub> | built | meshy / text-to-3d |  |  | yes | 539 B | `c36f42a3c1f7` |
 | game/assets/props/catalog.json#fireplace_set <br><sub>standard, target 4000 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 297 B | `f987a475e204` |
 | game/assets/props/catalog.json#fishing_net <br><sub>clutter, target 1500 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 264 B | `0ce82376c458` |
 | game/assets/props/catalog.json#gangplank <br><sub>standard, target 1000 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 341 B | `15f40b10215a` |
-| game/assets/props/catalog.json#gas_lamp_post_bracket <br><sub>hero, target 6000 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 322 B | `1cccafea63d3` |
+| game/assets/props/catalog.json#gas_lamp_post_bracket <br><sub>hero, target 3000 tris</sub> | built | meshy / text-to-3d |  |  | yes | 531 B | `f57442e33026` |
 | game/assets/props/catalog.json#gas_lamp_post_wall <br><sub>standard, target 3500 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 309 B | `f158c9c41ee8` |
 | game/assets/props/catalog.json#grain_sacks_wet <br><sub>clutter, target 1400 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 276 B | `5424bb661c92` |
 | game/assets/props/catalog.json#hand_cart <br><sub>standard, target 4000 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 304 B | `3677fc82f413` |
@@ -717,7 +766,7 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [game/scenes/districts/broad_street.tscn](../../game/scenes/districts/broad_street.tscn) | built | Godot scene |  |  | yes | 184 B | `312aa21dc7fd` |
 | [game/scenes/districts/palace_yard.tscn](../../game/scenes/districts/palace_yard.tscn) | built | Godot scene |  |  | yes | 275 B | `7a4bf72a4e56` |
 | [game/scenes/districts/works_gate.tscn](../../game/scenes/districts/works_gate.tscn) | built | Godot scene |  |  | yes | 272 B | `274f51e13eca` |
-| [game/scenes/lookdev/gas_lamp.gd](../../game/scenes/lookdev/gas_lamp.gd) | built | Godot scene |  |  | yes | 2.6 KB | `dce9c5c009cf` |
+| [game/scenes/lookdev/gas_lamp.gd](../../game/scenes/lookdev/gas_lamp.gd) | built | Godot scene |  |  | yes | 3.3 KB | `35e9f06f56cc` |
 | [game/scenes/lookdev/gas_lamp.tscn](../../game/scenes/lookdev/gas_lamp.tscn) | built | Godot scene |  |  | yes | 3.5 KB | `15635c5783c1` |
 | [game/scenes/lookdev/lookdev_street.gd](../../game/scenes/lookdev/lookdev_street.gd) | built | Godot scene |  |  | yes | 8.7 KB | `c6f9c6837489` |
 | [game/scenes/lookdev/lookdev_street.tscn](../../game/scenes/lookdev/lookdev_street.tscn) | built | Godot scene |  |  | yes | 5.4 KB | `976d6180776a` |
@@ -798,12 +847,13 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [game/tests/test_boiler_pressure.gd](../../game/tests/test_boiler_pressure.gd) | built | headless Godot tests |  |  | yes | 8.9 KB | `b9ec891feac8` |
 | [game/tests/test_case.gd](../../game/tests/test_case.gd) | built | headless Godot tests |  |  | yes | 917 B | `8e84da863790` |
 | [game/tests/test_case02_businesses.gd](../../game/tests/test_case02_businesses.gd) | built | headless Godot tests |  |  | yes | 3.7 KB | `3b4e1507d8ac` |
-| [game/tests/test_case02_chase.gd](../../game/tests/test_case02_chase.gd) | built | headless Godot tests |  |  | yes | 7.2 KB | `d36a23000f97` |
+| [game/tests/test_case02_chase.gd](../../game/tests/test_case02_chase.gd) | built | headless Godot tests |  |  | yes | 9.3 KB | `3757efa4d630` |
 | [game/tests/test_case02_clues.gd](../../game/tests/test_case02_clues.gd) | built | headless Godot tests |  |  | yes | 4.0 KB | `d0828ee791cc` |
 | [game/tests/test_case02_deduction.gd](../../game/tests/test_case02_deduction.gd) | built | headless Godot tests |  |  | yes | 6.8 KB | `fa63937e13cc` |
-| [game/tests/test_case02_director.gd](../../game/tests/test_case02_director.gd) | built | headless Godot tests |  |  | yes | 6.7 KB | `1efd79da0f2f` |
+| [game/tests/test_case02_director.gd](../../game/tests/test_case02_director.gd) | built | headless Godot tests |  |  | yes | 7.5 KB | `8326121de636` |
 | [game/tests/test_case02_scenes.gd](../../game/tests/test_case02_scenes.gd) | built | headless Godot tests |  |  | yes | 9.9 KB | `478163c5a06d` |
 | [game/tests/test_district.gd](../../game/tests/test_district.gd) | built | headless Godot tests |  |  | yes | 2.5 KB | `f21f4a12986a` |
+| [game/tests/test_hero_props.gd](../../game/tests/test_hero_props.gd) | built | headless Godot tests |  |  | no | 2.3 KB | `9090ccbb4ba9` |
 | [game/tests/test_look.gd](../../game/tests/test_look.gd) | built | headless Godot tests |  |  | yes | 10.5 KB | `ec336db320c3` |
 | [game/tests/test_palace_yard.gd](../../game/tests/test_palace_yard.gd) | built | headless Godot tests |  |  | yes | 4.5 KB | `512305ac1525` |
 | [game/tests/test_player.gd](../../game/tests/test_player.gd) | built | headless Godot tests |  |  | yes | 568 B | `5c1d90f40a67` |
@@ -848,7 +898,7 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [tools/bench.sh](../../tools/bench.sh) | built | tooling script |  |  | yes | 973 B | `d24595efd5ef` |
 | [tools/build.sh](../../tools/build.sh) | built | tooling script |  |  | yes | 1.6 KB | `a866f3325c0d` |
 | [tools/chars/README.md](../../tools/chars/README.md) | built | tooling script |  |  | yes | 2.1 KB | `04743cecee48` |
-| [tools/chars/build_character.py](../../tools/chars/build_character.py) | built | tooling script |  |  | yes | 29.0 KB | `20193ef6f818` |
+| [tools/chars/build_character.py](../../tools/chars/build_character.py) | built | tooling script |  |  | yes | 31.4 KB | `37df15ea9110` |
 | [tools/chars/check_determinism.sh](../../tools/chars/check_determinism.sh) | built | tooling script |  |  | yes | 666 B | `76b6d464aafd` |
 | [tools/chars/clara_reel.sh](../../tools/chars/clara_reel.sh) | built | tooling script |  |  | yes | 2.5 KB | `318bd90519b3` |
 | [tools/chars/env.sh](../../tools/chars/env.sh) | built | tooling script |  |  | yes | 355 B | `1a58d510cff7` |
@@ -875,6 +925,7 @@ Total: 676 entries, 244.0 MB of referenced files. Meshy credits traced to mood f
 | [tools/fetch_textures.mjs](../../tools/fetch_textures.mjs) | built | tooling script |  |  | yes | 9.4 KB | `257ec34728c3` |
 | [tools/godot.sh](../../tools/godot.sh) | built | tooling script |  |  | yes | 432 B | `8f891d1e2e6d` |
 | [tools/install_godot.sh](../../tools/install_godot.sh) | built | tooling script |  |  | yes | 473 B | `d6edba356dfd` |
+| [tools/props/meshy_prop_prep.py](../../tools/props/meshy_prop_prep.py) | built | tooling script |  |  | no | 1.9 KB | `64fa100a4317` |
 | [tools/qa.sh](../../tools/qa.sh) | built | tooling script |  |  | yes | 2.6 KB | `00038c2cb65a` |
 | [tools/run_tests.sh](../../tools/run_tests.sh) | built | tooling script |  |  | yes | 1.2 KB | `fcf962405a76` |
 | [tools/shot.sh](../../tools/shot.sh) | built | tooling script |  |  | yes | 2.5 KB | `0ba15b059200` |

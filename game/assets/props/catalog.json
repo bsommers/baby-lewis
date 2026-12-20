@@ -12,11 +12,13 @@
       "source": "meshy",
       "method": "text-to-3d",
       "prompt": "Victorian cast-iron gas lamp post with square glass lantern head, ladder bar and fluted column",
-      "targetTris": 6000,
-      "texRes": 2048,
+      "targetTris": 3000,
+      "texRes": 1024,
       "realHeightM": 3.6,
       "collision": "capsule",
-      "status": "planned"
+      "status": "imported",
+      "file": "game/assets/props/hero/lamp_head.glb",
+      "notes": "Lantern head only (post stays code-built in gas_lamp.tscn); Meshy meshy-t2 + PBR refine, 2026-12-20, 15 credits; source assets-src/props/lamp_head/"
     },
     {
       "id": "gas_lamp_post_wall",
@@ -40,14 +42,16 @@
         "soho"
       ],
       "source": "meshy",
-      "method": "image-to-3d",
+      "method": "text-to-3d",
       "concept": "assets/concepts/props/broad_st_pump.png",
       "prompt": "cast-iron Victorian street water pump with long curved handle, fluted column, lion-head spout",
-      "targetTris": 8000,
-      "texRes": 2048,
-      "realHeightM": 2.4,
+      "targetTris": 4000,
+      "texRes": 1024,
+      "realHeightM": 2.0,
       "collision": "convex",
-      "status": "planned"
+      "status": "imported",
+      "file": "game/assets/props/hero/pump.glb",
+      "notes": "Meshy text-to-3d meshy-t2 smart topology + PBR refine, 2026-12-20, 15 credits; source assets-src/props/pump/"
     },
     {
       "id": "horse_trough",
@@ -1000,6 +1004,74 @@
       "collision": "box",
       "status": "planned",
       "notes": "clue item"
+    },
+    {
+      "id": "donkey_boiler",
+      "class": "hero",
+      "district": [
+        "bermondsey"
+      ],
+      "source": "meshy",
+      "method": "text-to-3d",
+      "prompt": "Victorian factory steam boiler, riveted iron cylinder on brick firebox",
+      "targetTris": 8000,
+      "texRes": 1024,
+      "realHeightM": 2.2,
+      "collision": "box",
+      "status": "imported",
+      "file": "game/assets/props/hero/boiler.glb",
+      "notes": "Small spare boiler in the boiler house beside the code-built Lancashire boiler; Meshy meshy-t2 + PBR refine, 2026-12-20, 15 credits; source assets-src/props/boiler/"
+    },
+    {
+      "id": "feed_valve_gauge",
+      "class": "hero",
+      "district": [
+        "bermondsey"
+      ],
+      "source": "meshy",
+      "method": "text-to-3d",
+      "prompt": "brass pressure gauge on an iron pipe with spoked valve handwheel",
+      "targetTris": 3000,
+      "texRes": 1024,
+      "realHeightM": 0.7,
+      "collision": "none",
+      "status": "imported",
+      "file": "game/assets/props/hero/gauge_valve.glb",
+      "notes": "Wall fitting in the boiler house; the working PressureGauge stays code-built (animated needle); Meshy meshy-t2 + PBR refine, 2026-12-20, 15 credits; source assets-src/props/gauge_valve/"
+    },
+    {
+      "id": "chocolate_pan",
+      "class": "hero",
+      "district": [
+        "bermondsey"
+      ],
+      "source": "meshy",
+      "method": "text-to-3d",
+      "prompt": "copper chocolate boiling pan on an iron stand with wooden paddle",
+      "targetTris": 4000,
+      "texRes": 1024,
+      "realHeightM": 1.3,
+      "collision": "box",
+      "status": "imported",
+      "file": "game/assets/props/hero/copper_pan.glb",
+      "notes": "Boiling house, between the vats and the trolleys; Meshy meshy-t2 + PBR refine, 2026-12-20, 15 credits; source assets-src/props/copper_pan/"
+    },
+    {
+      "id": "chase_cart",
+      "class": "hero",
+      "district": [
+        "bermondsey"
+      ],
+      "source": "meshy",
+      "method": "text-to-3d",
+      "prompt": "wooden carter's cart with spoked wheels, barrels and sacks",
+      "targetTris": 6000,
+      "texRes": 1024,
+      "realHeightM": 1.2,
+      "collision": "box",
+      "status": "imported",
+      "file": "game/assets/props/hero/cart.glb",
+      "notes": "Both cart obstacles in the Crale chase (came out four-wheeled); Meshy meshy-t2 + PBR refine, 2026-12-20, 15 credits; source assets-src/props/cart/"
     }
   ]
 }

@@ -10,6 +10,8 @@ const OBSTACLES: Array[Dictionary] = [
 	{"z": -14.0, "x": -1.0, "w": 2.0, "kind": "cart"},
 	{"z": -3.0, "x": 1.0, "w": 1.8, "kind": "stall"},
 ]
+## The Meshy cart is 2.9 m with its shafts: moved this far towards the kerb (-x) so its body sits on the collider.
+const CART_SHAFT_SHIFT: float = 0.3
 ## He shoulders through at this fraction of his speed within SLOW_BEFORE metres behind and SLOW_AFTER ahead of each.
 const SLOW_FACTOR: float = 0.6
 const SLOW_BEFORE: float = 3.0
@@ -66,7 +68,9 @@ static func build(parent: Node3D) -> Node3D:
 		n.position = Vector3(float(o["x"]), 0.0, float(o["z"]))
 		root.add_child(n)
 		var w: float = float(o["w"])
-		if String(o["kind"]) == "cart":
+		if String(o["kind"]) == "cart" and HeroProp.spawn(n, "cart", Vector3(-CART_SHAFT_SHIFT, 0, 0), 180.0) != null:
+			pass  # Meshy cart, shafts towards the kerb so the open side of the road stays clear
+		elif String(o["kind"]) == "cart":
 			_box(n, Vector3(0, 0.75, 0), Vector3(w, 0.12, 1.3), wood)
 			for x: float in [-1.0, 1.0]:
 				var wheel: MeshInstance3D = MeshInstance3D.new()

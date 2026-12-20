@@ -355,8 +355,19 @@ func _prop(spec: Dictionary) -> void:
 			_flue(n, spec)
 		"catwalk":
 			_catwalk(n, spec)
+		"hero":
+			_hero(n, spec)
 		_:
 			push_warning("room_builder: unknown prop kind %s" % kind)
+
+
+## A Meshy hero prop from res://assets/props/hero/ ("model"), with a box collider round it unless "collide" is false.
+func _hero(n: Node3D, spec: Dictionary) -> void:
+	var m: Node3D = HeroProp.spawn(n, String(spec["model"]))
+	if m == null or not bool(spec.get("collide", true)):
+		return
+	var b: AABB = HeroProp.bounds(m)
+	_collide_node(n, b.get_center(), b.size)
 
 
 func _vat(n: Node3D, spec: Dictionary, tainted: bool) -> void:

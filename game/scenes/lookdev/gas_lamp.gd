@@ -13,6 +13,10 @@ const GROUP: StringName = &"gas_lamp"
 @export var flicker: float = 0.04
 @export var flicker_speed: float = 1.6
 @export var lit: bool = true
+## Use the Meshy lantern (res://assets/props/hero/lamp_head.glb) in place of the code-built glass, cap and struts.
+@export var hero_head: bool = true
+## How far below the Head node the Meshy lantern's base sits (its glass then centres on the light).
+const HERO_DROP: float = 0.3
 
 @onready var light: OmniLight3D = $Light
 @onready var glass: MeshInstance3D = get_node_or_null("Head/Glass")
@@ -48,8 +52,23 @@ func _ready() -> void:
 		cold.albedo_color = Color(0.10, 0.12, 0.13)
 		cold.roughness = 0.15
 		glass.material_override = cold
+	if hero_head:
+		_use_hero_head()
 	set_cast_shadow(false)
 	_update(0.0)
+
+
+func _use_hero_head() -> void:
+	var head: Node3D = get_node_or_null("Head") as Node3D
+	if head == null:
+		return
+	var model: Node3D = HeroProp.spawn(head, "lamp_head", Vector3(0, -HERO_DROP, 0))
+	if model == null:
+		return
+	for c: Node in head.get_children():
+		if c != model and c is MeshInstance3D:
+			(c as MeshInstance3D).visible = false
+	HeroProp.glow(model, Color("#FFB45A"), 1.6 if lit else 0.0)
 
 
 func _process(delta: float) -> void:

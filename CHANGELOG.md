@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 - Shawls and waist aprons for the three bystander women (new `shawl_wool` and `apron_waist` garments), so they no longer look alike.
+- Six Meshy hero props (90 credits): the Broad Street pump, a cast-iron lantern on every gas lamp, a donkey boiler and a feed valve in the boiler house, a copper chocolate pan in the boiling house, and the carts in the Crale chase. Code-built stand-ins remain as a fallback.
 
 ### Changed
 - The game now opens on Case 2 (`scenes/case02_main.tscn`); Broad Street stays playable from `scenes/main.tscn` (README shows how).
