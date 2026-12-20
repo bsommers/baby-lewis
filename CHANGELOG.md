@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Shawls and waist aprons for the three bystander women (new `shawl_wool` and `apron_waist` garments), so they no longer look alike.
+
+### Changed
+- The game now opens on Case 2 (`scenes/case02_main.tscn`); Broad Street stays playable from `scenes/main.tscn` (README shows how).
+- Shawl hem is a smooth curve with a deeper V at the chest.
+
 ## [v0.1.0] - 2026-12-19
 
 First tagged release: a playable Case 2 and the Broad Street block, built procedurally with Meshy-made Clara as the player.
