@@ -1,5 +1,5 @@
 {
- "count": 727,
+ "count": 730,
  "entries": [
   {
    "credits": null,
@@ -983,8 +983,8 @@
    "notes": "",
    "path": "game/assets/props/catalog.json",
    "review_score": null,
-   "sha256": "5b8c1249dd55256d3ffb6120cc931ae03b5c96102cb64d9c12638c7c522c8473",
-   "size_bytes": 28791,
+   "sha256": "2f8b5f460e004fbcf09a1a152e6d7af7633dc1ad07943d6b8e65cf4bafdf9ef1",
+   "size_bytes": 28848,
    "source": "hand-authored props/v1",
    "status": "planned",
    "type": "catalogue"
@@ -1620,8 +1620,8 @@
    "notes": "",
    "path": "CHANGELOG.md",
    "review_score": null,
-   "sha256": "0dc6b664cd0e859f6e43190c03bfba8eda11f31f518445f1cdb05b6b970bc34e",
-   "size_bytes": 2055,
+   "sha256": "2081616b7a194f1faabd4fb6af819ec9d299f9d36f394eeb3f982110dd96de46",
+   "size_bytes": 2771,
    "source": "documentation",
    "status": "built",
    "type": "doc"
@@ -1633,8 +1633,8 @@
    "notes": "",
    "path": "README.md",
    "review_score": null,
-   "sha256": "ff0b7b150e55f7468cfff8e319f4674bbf1907afa349a4f519945be8b31ef114",
-   "size_bytes": 4325,
+   "sha256": "e3a728a03009f74b07dcc028dcd2ef970c7a898b86c407de343b85eeffa455cb",
+   "size_bytes": 4427,
    "source": "documentation",
    "status": "built",
    "type": "doc"
@@ -2413,8 +2413,8 @@
    "notes": "",
    "path": "game/scripts/level/crale_chase.gd",
    "review_score": null,
-   "sha256": "7cef7906776d1cccd330fc36b66414514e10d95bc7a30d8506e97cc8f3451f9e",
-   "size_bytes": 7796,
+   "sha256": "4018ea867d911fa1d09a7a28e0b2658ac0c9ffa8ccb43d385478c2b9b691b0a5",
+   "size_bytes": 8038,
    "source": "GDScript",
    "status": "built",
    "type": "game-code"
@@ -2460,7 +2460,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-code:game/scripts/level/hero_prop.gd",
    "notes": "",
    "path": "game/scripts/level/hero_prop.gd",
@@ -3669,7 +3669,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/boiler.glb",
    "notes": "",
    "path": "game/assets/props/hero/boiler.glb",
@@ -3682,7 +3682,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/boiler_Image_0.png",
    "notes": "",
    "path": "game/assets/props/hero/boiler_Image_0.png",
@@ -3695,7 +3695,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/boiler_Image_1.png",
    "notes": "",
    "path": "game/assets/props/hero/boiler_Image_1.png",
@@ -3708,7 +3708,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/boiler_Image_2.png",
    "notes": "",
    "path": "game/assets/props/hero/boiler_Image_2.png",
@@ -3721,20 +3721,20 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/cart.glb",
    "notes": "",
    "path": "game/assets/props/hero/cart.glb",
    "review_score": null,
-   "sha256": "ff5b5d3ce67d7ff971f61c2a547bc9578dcd683eaba851e3bde1f57ba0c9cbf8",
-   "size_bytes": 3497784,
+   "sha256": "5e719732a61a634e8d5e44534895f9c54248db18d6a111a4768526e98b05b2af",
+   "size_bytes": 3415944,
    "source": "Godot project",
    "status": "built",
    "type": "game-config"
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/cart_Image_0.png",
    "notes": "",
    "path": "game/assets/props/hero/cart_Image_0.png",
@@ -3747,7 +3747,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/cart_Image_1.png",
    "notes": "",
    "path": "game/assets/props/hero/cart_Image_1.png",
@@ -3760,7 +3760,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/cart_Image_2.png",
    "notes": "",
    "path": "game/assets/props/hero/cart_Image_2.png",
@@ -3773,7 +3773,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/copper_pan.glb",
    "notes": "",
    "path": "game/assets/props/hero/copper_pan.glb",
@@ -3786,7 +3786,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/copper_pan_Image_0.png",
    "notes": "",
    "path": "game/assets/props/hero/copper_pan_Image_0.png",
@@ -3799,7 +3799,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/copper_pan_Image_1.png",
    "notes": "",
    "path": "game/assets/props/hero/copper_pan_Image_1.png",
@@ -3812,7 +3812,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/copper_pan_Image_2.png",
    "notes": "",
    "path": "game/assets/props/hero/copper_pan_Image_2.png",
@@ -3825,7 +3825,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/gauge_valve.glb",
    "notes": "",
    "path": "game/assets/props/hero/gauge_valve.glb",
@@ -3838,7 +3838,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/gauge_valve_Image_0.png",
    "notes": "",
    "path": "game/assets/props/hero/gauge_valve_Image_0.png",
@@ -3851,7 +3851,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/gauge_valve_Image_1.png",
    "notes": "",
    "path": "game/assets/props/hero/gauge_valve_Image_1.png",
@@ -3864,7 +3864,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/gauge_valve_Image_2.png",
    "notes": "",
    "path": "game/assets/props/hero/gauge_valve_Image_2.png",
@@ -3877,7 +3877,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/lamp_head.glb",
    "notes": "",
    "path": "game/assets/props/hero/lamp_head.glb",
@@ -3890,7 +3890,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/lamp_head_Image_0.png",
    "notes": "",
    "path": "game/assets/props/hero/lamp_head_Image_0.png",
@@ -3903,7 +3903,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/lamp_head_Image_1.png",
    "notes": "",
    "path": "game/assets/props/hero/lamp_head_Image_1.png",
@@ -3916,7 +3916,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/lamp_head_Image_2.png",
    "notes": "",
    "path": "game/assets/props/hero/lamp_head_Image_2.png",
@@ -3929,7 +3929,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/pump.glb",
    "notes": "",
    "path": "game/assets/props/hero/pump.glb",
@@ -3942,7 +3942,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/pump_Image_0.png",
    "notes": "",
    "path": "game/assets/props/hero/pump_Image_0.png",
@@ -3955,7 +3955,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/pump_Image_1.png",
    "notes": "",
    "path": "game/assets/props/hero/pump_Image_1.png",
@@ -3968,7 +3968,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "game-config:game/assets/props/hero/pump_Image_2.png",
    "notes": "",
    "path": "game/assets/props/hero/pump_Image_2.png",
@@ -4853,6 +4853,19 @@
   {
    "credits": null,
    "git_tracked": false,
+   "id": "other:art/reviews/shots/props/2026-12-20-cart-two-wheel-ingame.png",
+   "notes": "",
+   "path": "art/reviews/shots/props/2026-12-20-cart-two-wheel-ingame.png",
+   "review_score": null,
+   "sha256": "9a6748b07137b4b0aea4a626665408844045131dbbad5be38209de2e63ecc944",
+   "size_bytes": 1332765,
+   "source": "unclassified",
+   "status": "built",
+   "type": "other"
+  },
+  {
+   "credits": null,
+   "git_tracked": true,
    "id": "other:art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png",
    "notes": "",
    "path": "art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png",
@@ -4865,7 +4878,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:art/reviews/shots/props/2026-12-20-meshy-hero-props.png",
    "notes": "",
    "path": "art/reviews/shots/props/2026-12-20-meshy-hero-props.png",
@@ -4878,7 +4891,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:art/reviews/shots/props/2026-12-20-props-ingame.png",
    "notes": "",
    "path": "art/reviews/shots/props/2026-12-20-props-ingame.png",
@@ -4891,7 +4904,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:art/reviews/shots/props/2026-12-20-pump-ingame.png",
    "notes": "",
    "path": "art/reviews/shots/props/2026-12-20-pump-ingame.png",
@@ -5112,7 +5125,20 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
+   "id": "other:assets-src/props/README.md",
+   "notes": "",
+   "path": "assets-src/props/README.md",
+   "review_score": null,
+   "sha256": "e11a599ee3b555d7038a619974a40f69bc7b86d15711f43f4bf2c7a6bc1410d9",
+   "size_bytes": 1937,
+   "source": "unclassified",
+   "status": "built",
+   "type": "other"
+  },
+  {
+   "credits": null,
+   "git_tracked": true,
    "id": "other:assets-src/props/boiler/meshy/boiler_preview.glb",
    "notes": "",
    "path": "assets-src/props/boiler/meshy/boiler_preview.glb",
@@ -5125,7 +5151,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/boiler/meshy/boiler_textured.glb",
    "notes": "",
    "path": "assets-src/props/boiler/meshy/boiler_textured.glb",
@@ -5138,7 +5164,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/cart/meshy/cart_preview.glb",
    "notes": "",
    "path": "assets-src/props/cart/meshy/cart_preview.glb",
@@ -5151,7 +5177,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/cart/meshy/cart_textured.glb",
    "notes": "",
    "path": "assets-src/props/cart/meshy/cart_textured.glb",
@@ -5164,7 +5190,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/copper_pan/meshy/copper_pan_preview.glb",
    "notes": "",
    "path": "assets-src/props/copper_pan/meshy/copper_pan_preview.glb",
@@ -5177,7 +5203,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/copper_pan/meshy/copper_pan_textured.glb",
    "notes": "",
    "path": "assets-src/props/copper_pan/meshy/copper_pan_textured.glb",
@@ -5190,7 +5216,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/gauge_valve/meshy/gauge_valve_preview.glb",
    "notes": "",
    "path": "assets-src/props/gauge_valve/meshy/gauge_valve_preview.glb",
@@ -5203,7 +5229,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/gauge_valve/meshy/gauge_valve_textured.glb",
    "notes": "",
    "path": "assets-src/props/gauge_valve/meshy/gauge_valve_textured.glb",
@@ -5216,7 +5242,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/lamp_head/meshy/lamp_head_preview.glb",
    "notes": "",
    "path": "assets-src/props/lamp_head/meshy/lamp_head_preview.glb",
@@ -5229,7 +5255,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/lamp_head/meshy/lamp_head_textured.glb",
    "notes": "",
    "path": "assets-src/props/lamp_head/meshy/lamp_head_textured.glb",
@@ -5242,7 +5268,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/pump/meshy/pump_preview.glb",
    "notes": "",
    "path": "assets-src/props/pump/meshy/pump_preview.glb",
@@ -5255,7 +5281,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "other:assets-src/props/pump/meshy/pump_textured.glb",
    "notes": "",
    "path": "assets-src/props/pump/meshy/pump_textured.glb",
@@ -5819,8 +5845,8 @@
    "notes": "hero, target 6000 tris",
    "path": "game/assets/props/catalog.json#chase_cart",
    "review_score": null,
-   "sha256": "a73e4a6445f85f026218d17eba83828a98cc79b6365c50f854af17556bd780ad",
-   "size_bytes": 480,
+   "sha256": "056789446d9d51aebed623ae790f13ed5850c781bdc727524cee7b8a2e5c66a0",
+   "size_bytes": 537,
    "source": "meshy / text-to-3d",
    "status": "built",
    "type": "prop"
@@ -8115,7 +8141,7 @@
   },
   {
    "credits": null,
-   "git_tracked": false,
+   "git_tracked": true,
    "id": "test:game/tests/test_hero_props.gd",
    "notes": "",
    "path": "game/tests/test_hero_props.gd",
@@ -8922,6 +8948,19 @@
   {
    "credits": null,
    "git_tracked": false,
+   "id": "tool:tools/props/cart_two_wheel.py",
+   "notes": "",
+   "path": "tools/props/cart_two_wheel.py",
+   "review_score": null,
+   "sha256": "ee56dddcce5526b6b1a26f21693e0902232caa7a4f9891e8dd4d8d1fba908445",
+   "size_bytes": 2940,
+   "source": "tooling script",
+   "status": "built",
+   "type": "tool"
+  },
+  {
+   "credits": null,
+   "git_tracked": true,
    "id": "tool:tools/props/meshy_prop_prep.py",
    "notes": "",
    "path": "tools/props/meshy_prop_prep.py",

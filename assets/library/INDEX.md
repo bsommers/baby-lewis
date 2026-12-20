@@ -17,22 +17,22 @@ Machine view: [manifest.json](manifest.json). Statuses: concept, approved, built
 | [brand-graphic](#brand-graphic) | 29 | 0 | 0 | 29 | 0 | 357.4 KB |
 | [build-record](#build-record) | 11 | 0 | 0 | 11 | 0 | 4.7 KB |
 | [case-data](#case-data) | 3 | 0 | 0 | 3 | 0 | 21.5 KB |
-| [catalogue](#catalogue) | 1 | 0 | 0 | 0 | 1 | 28.1 KB |
+| [catalogue](#catalogue) | 1 | 0 | 0 | 0 | 1 | 28.2 KB |
 | [character-glb](#character-glb) | 12 | 0 | 0 | 12 | 0 | 25.1 MB |
 | [character-recipe](#character-recipe) | 12 | 0 | 0 | 12 | 0 | 13.0 KB |
 | [concept-image](#concept-image) | 2 | 2 | 0 | 0 | 0 | 1.6 MB |
 | [concept-meta](#concept-meta) | 1 | 1 | 0 | 0 | 0 | 653 B |
 | [diagram](#diagram) | 10 | 0 | 0 | 10 | 0 | 459.1 KB |
 | [dialog-data](#dialog-data) | 9 | 0 | 0 | 9 | 0 | 39.5 KB |
-| [doc](#doc) | 17 | 0 | 0 | 17 | 0 | 135.5 KB |
-| [game-code](#game-code) | 61 | 0 | 0 | 61 | 0 | 533.7 KB |
+| [doc](#doc) | 17 | 0 | 0 | 17 | 0 | 136.3 KB |
+| [game-code](#game-code) | 61 | 0 | 0 | 61 | 0 | 533.9 KB |
 | [game-config](#game-config) | 118 | 0 | 0 | 118 | 0 | 49.8 MB |
 | [garment-recipe](#garment-recipe) | 18 | 0 | 0 | 18 | 0 | 7.6 KB |
 | [licence-record](#licence-record) | 1 | 0 | 0 | 1 | 0 | 1.8 KB |
 | [look-preset](#look-preset) | 3 | 0 | 0 | 3 | 0 | 132.5 KB |
 | [lookdev-shot](#lookdev-shot) | 4 | 0 | 0 | 4 | 0 | 9.9 MB |
 | [mood-frame](#mood-frame) | 14 | 5 | 9 | 0 | 0 | 17.5 MB |
-| [other](#other) | 47 | 0 | 0 | 47 | 0 | 191.4 MB |
+| [other](#other) | 49 | 0 | 0 | 49 | 0 | 192.7 MB |
 | [prompt-character](#prompt-character) | 8 | 0 | 0 | 0 | 8 | 37.4 KB |
 | [prompt-look](#prompt-look) | 11 | 0 | 0 | 11 | 0 | 11.3 KB |
 | [prompt-prop](#prompt-prop) | 9 | 0 | 0 | 0 | 9 | 8.5 KB |
@@ -44,11 +44,11 @@ Machine view: [manifest.json](manifest.json). Statuses: concept, approved, built
 | [spec](#spec) | 17 | 17 | 0 | 0 | 0 | 100.7 KB |
 | [test](#test) | 54 | 0 | 0 | 54 | 0 | 240.3 KB |
 | [texture](#texture) | 13 | 0 | 0 | 13 | 0 | 17.1 MB |
-| [tool](#tool) | 48 | 0 | 0 | 48 | 0 | 624.7 KB |
+| [tool](#tool) | 49 | 0 | 0 | 49 | 0 | 627.5 KB |
 | [tool-group](#tool-group) | 1 | 0 | 0 | 1 | 0 | 398.4 KB |
 | [vfx](#vfx) | 33 | 0 | 0 | 33 | 0 | 54.0 KB |
 
-Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood frames: 42 (spec/16 records 42 spent in all, the rest are outside the repo).
+Total: 730 entries, 341.3 MB of referenced files. Meshy credits traced to mood frames: 42 (spec/16 records 42 spent in all, the rest are outside the repo).
 
 ## agent-config
 
@@ -179,7 +179,7 @@ Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood f
 
 | path | status | source | credits | score | tracked | size | sha256 |
 |---|---|---|---:|---:|:-:|---:|---|
-| [game/assets/props/catalog.json](../../game/assets/props/catalog.json) | planned | hand-authored props/v1 |  |  | yes | 28.1 KB | `5b8c1249dd55` |
+| [game/assets/props/catalog.json](../../game/assets/props/catalog.json) | planned | hand-authored props/v1 |  |  | yes | 28.2 KB | `2f8b5f460e00` |
 
 ## character-glb
 
@@ -263,8 +263,8 @@ Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood f
 |---|---|---|---:|---:|:-:|---:|---|
 | [.gitignore](../../.gitignore) | built | documentation |  |  | yes | 599 B | `54fc0bf21258` |
 | [ARCHITECTURE.md](../../ARCHITECTURE.md) | built | documentation |  |  | yes | 24.9 KB | `511668c5285a` |
-| [CHANGELOG.md](../../CHANGELOG.md) | built | documentation |  |  | yes | 2.0 KB | `0dc6b664cd0e` |
-| [README.md](../../README.md) | built | documentation |  |  | yes | 4.2 KB | `ff0b7b150e55` |
+| [CHANGELOG.md](../../CHANGELOG.md) | built | documentation |  |  | yes | 2.7 KB | `2081616b7a19` |
+| [README.md](../../README.md) | built | documentation |  |  | yes | 4.3 KB | `e3a728a03009` |
 | [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) | built | documentation |  |  | yes | 15.1 KB | `bbc249deb9e8` |
 | [docs/CREATIVE-BRIEF.md](../../docs/CREATIVE-BRIEF.md) | built | documentation |  |  | yes | 21.1 KB | `e54fd882f83b` |
 | [docs/GAME-FACTORY-UPSTREAM.md](../../docs/GAME-FACTORY-UPSTREAM.md) | built | documentation |  |  | yes | 8.9 KB | `560456a7099d` |
@@ -329,11 +329,11 @@ Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood f
 | [game/scripts/level/case_scene.gd](../../game/scripts/level/case_scene.gd) | built | GDScript |  |  | yes | 1.8 KB | `8676000edf34` |
 | [game/scripts/level/chase_course.gd](../../game/scripts/level/chase_course.gd) | built | GDScript |  |  | yes | 4.5 KB | `4cb2283d350f` |
 | [game/scripts/level/clue_prop.gd](../../game/scripts/level/clue_prop.gd) | built | GDScript |  |  | yes | 7.0 KB | `af8dbfc86bb3` |
-| [game/scripts/level/crale_chase.gd](../../game/scripts/level/crale_chase.gd) | built | GDScript |  |  | yes | 7.6 KB | `7cef7906776d` |
+| [game/scripts/level/crale_chase.gd](../../game/scripts/level/crale_chase.gd) | built | GDScript |  |  | yes | 7.8 KB | `4018ea867d91` |
 | [game/scripts/level/district_builder.gd](../../game/scripts/level/district_builder.gd) | built | GDScript |  |  | yes | 33.8 KB | `46eb739ee652` |
 | [game/scripts/level/ending_screen.gd](../../game/scripts/level/ending_screen.gd) | built | GDScript |  |  | yes | 3.0 KB | `bc03b4e82941` |
 | [game/scripts/level/explosion_beat.gd](../../game/scripts/level/explosion_beat.gd) | built | GDScript |  |  | yes | 4.0 KB | `7dff1d404024` |
-| [game/scripts/level/hero_prop.gd](../../game/scripts/level/hero_prop.gd) | built | GDScript |  |  | no | 2.3 KB | `3a484e7af20b` |
+| [game/scripts/level/hero_prop.gd](../../game/scripts/level/hero_prop.gd) | built | GDScript |  |  | yes | 2.3 KB | `3a484e7af20b` |
 | [game/scripts/level/level_loader.gd](../../game/scripts/level/level_loader.gd) | built | GDScript |  |  | yes | 8.1 KB | `4bd3aaf4a218` |
 | [game/scripts/level/room_builder.gd](../../game/scripts/level/room_builder.gd) | built | GDScript |  |  | yes | 35.6 KB | `019c4ce061ed` |
 | [game/scripts/limb/limb_core.gd](../../game/scripts/limb/limb_core.gd) | built | GDScript |  |  | yes | 16.9 KB | `549c726396c3` |
@@ -431,30 +431,30 @@ Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood f
 | [game/assets/audio/voice/steward_interview.n_tray.ogg](../../game/assets/audio/voice/steward_interview.n_tray.ogg) | built | Godot project |  |  | yes | 55.1 KB | `450d8717ca9e` |
 | [game/assets/audio/voice/steward_interview.n_tray_press.ogg](../../game/assets/audio/voice/steward_interview.n_tray_press.ogg) | built | Godot project |  |  | yes | 57.4 KB | `9091ca5e1505` |
 | [game/assets/characters/clara_meshy_Image_1.jpg](../../game/assets/characters/clara_meshy_Image_1.jpg) | built | Godot project |  |  | yes | 1.4 MB | `583ad8d88b5f` |
-| [game/assets/props/hero/boiler.glb](../../game/assets/props/hero/boiler.glb) | built | Godot project |  |  | no | 4.1 MB | `0922cb17ed9e` |
-| [game/assets/props/hero/boiler_Image_0.png](../../game/assets/props/hero/boiler_Image_0.png) | built | Godot project |  |  | no | 1.5 MB | `02ad9f818a3d` |
-| [game/assets/props/hero/boiler_Image_1.png](../../game/assets/props/hero/boiler_Image_1.png) | built | Godot project |  |  | no | 1.1 MB | `6eb10aa7a2a7` |
-| [game/assets/props/hero/boiler_Image_2.png](../../game/assets/props/hero/boiler_Image_2.png) | built | Godot project |  |  | no | 1.1 MB | `8718bb310926` |
-| [game/assets/props/hero/cart.glb](../../game/assets/props/hero/cart.glb) | built | Godot project |  |  | no | 3.3 MB | `ff5b5d3ce67d` |
-| [game/assets/props/hero/cart_Image_0.png](../../game/assets/props/hero/cart_Image_0.png) | built | Godot project |  |  | no | 1.4 MB | `4a30aa995bb6` |
-| [game/assets/props/hero/cart_Image_1.png](../../game/assets/props/hero/cart_Image_1.png) | built | Godot project |  |  | no | 694.8 KB | `5e8eb43a9c03` |
-| [game/assets/props/hero/cart_Image_2.png](../../game/assets/props/hero/cart_Image_2.png) | built | Godot project |  |  | no | 1.0 MB | `2ea4ded017e3` |
-| [game/assets/props/hero/copper_pan.glb](../../game/assets/props/hero/copper_pan.glb) | built | Godot project |  |  | no | 3.0 MB | `e7f2e1e93165` |
-| [game/assets/props/hero/copper_pan_Image_0.png](../../game/assets/props/hero/copper_pan_Image_0.png) | built | Godot project |  |  | no | 1.2 MB | `b848ba2e9f48` |
-| [game/assets/props/hero/copper_pan_Image_1.png](../../game/assets/props/hero/copper_pan_Image_1.png) | built | Godot project |  |  | no | 744.5 KB | `03239894ed98` |
-| [game/assets/props/hero/copper_pan_Image_2.png](../../game/assets/props/hero/copper_pan_Image_2.png) | built | Godot project |  |  | no | 876.6 KB | `f83e1a6349f3` |
-| [game/assets/props/hero/gauge_valve.glb](../../game/assets/props/hero/gauge_valve.glb) | built | Godot project |  |  | no | 4.0 MB | `a52af1c1dd73` |
-| [game/assets/props/hero/gauge_valve_Image_0.png](../../game/assets/props/hero/gauge_valve_Image_0.png) | built | Godot project |  |  | no | 1.6 MB | `2b4b12418a28` |
-| [game/assets/props/hero/gauge_valve_Image_1.png](../../game/assets/props/hero/gauge_valve_Image_1.png) | built | Godot project |  |  | no | 1.0 MB | `b1274520961c` |
-| [game/assets/props/hero/gauge_valve_Image_2.png](../../game/assets/props/hero/gauge_valve_Image_2.png) | built | Godot project |  |  | no | 1.2 MB | `80db8c5a6ca0` |
-| [game/assets/props/hero/lamp_head.glb](../../game/assets/props/hero/lamp_head.glb) | built | Godot project |  |  | no | 3.5 MB | `1f832841bce7` |
-| [game/assets/props/hero/lamp_head_Image_0.png](../../game/assets/props/hero/lamp_head_Image_0.png) | built | Godot project |  |  | no | 1.3 MB | `dd225797c237` |
-| [game/assets/props/hero/lamp_head_Image_1.png](../../game/assets/props/hero/lamp_head_Image_1.png) | built | Godot project |  |  | no | 1016.9 KB | `9495b56ab17b` |
-| [game/assets/props/hero/lamp_head_Image_2.png](../../game/assets/props/hero/lamp_head_Image_2.png) | built | Godot project |  |  | no | 1.0 MB | `235b89927939` |
-| [game/assets/props/hero/pump.glb](../../game/assets/props/hero/pump.glb) | built | Godot project |  |  | no | 4.0 MB | `05830972b4e3` |
-| [game/assets/props/hero/pump_Image_0.png](../../game/assets/props/hero/pump_Image_0.png) | built | Godot project |  |  | no | 1.6 MB | `5fc0279327aa` |
-| [game/assets/props/hero/pump_Image_1.png](../../game/assets/props/hero/pump_Image_1.png) | built | Godot project |  |  | no | 940.3 KB | `701635d08b4b` |
-| [game/assets/props/hero/pump_Image_2.png](../../game/assets/props/hero/pump_Image_2.png) | built | Godot project |  |  | no | 1.4 MB | `4e1e6e12d50e` |
+| [game/assets/props/hero/boiler.glb](../../game/assets/props/hero/boiler.glb) | built | Godot project |  |  | yes | 4.1 MB | `0922cb17ed9e` |
+| [game/assets/props/hero/boiler_Image_0.png](../../game/assets/props/hero/boiler_Image_0.png) | built | Godot project |  |  | yes | 1.5 MB | `02ad9f818a3d` |
+| [game/assets/props/hero/boiler_Image_1.png](../../game/assets/props/hero/boiler_Image_1.png) | built | Godot project |  |  | yes | 1.1 MB | `6eb10aa7a2a7` |
+| [game/assets/props/hero/boiler_Image_2.png](../../game/assets/props/hero/boiler_Image_2.png) | built | Godot project |  |  | yes | 1.1 MB | `8718bb310926` |
+| [game/assets/props/hero/cart.glb](../../game/assets/props/hero/cart.glb) | built | Godot project |  |  | yes | 3.3 MB | `5e719732a61a` |
+| [game/assets/props/hero/cart_Image_0.png](../../game/assets/props/hero/cart_Image_0.png) | built | Godot project |  |  | yes | 1.4 MB | `4a30aa995bb6` |
+| [game/assets/props/hero/cart_Image_1.png](../../game/assets/props/hero/cart_Image_1.png) | built | Godot project |  |  | yes | 694.8 KB | `5e8eb43a9c03` |
+| [game/assets/props/hero/cart_Image_2.png](../../game/assets/props/hero/cart_Image_2.png) | built | Godot project |  |  | yes | 1.0 MB | `2ea4ded017e3` |
+| [game/assets/props/hero/copper_pan.glb](../../game/assets/props/hero/copper_pan.glb) | built | Godot project |  |  | yes | 3.0 MB | `e7f2e1e93165` |
+| [game/assets/props/hero/copper_pan_Image_0.png](../../game/assets/props/hero/copper_pan_Image_0.png) | built | Godot project |  |  | yes | 1.2 MB | `b848ba2e9f48` |
+| [game/assets/props/hero/copper_pan_Image_1.png](../../game/assets/props/hero/copper_pan_Image_1.png) | built | Godot project |  |  | yes | 744.5 KB | `03239894ed98` |
+| [game/assets/props/hero/copper_pan_Image_2.png](../../game/assets/props/hero/copper_pan_Image_2.png) | built | Godot project |  |  | yes | 876.6 KB | `f83e1a6349f3` |
+| [game/assets/props/hero/gauge_valve.glb](../../game/assets/props/hero/gauge_valve.glb) | built | Godot project |  |  | yes | 4.0 MB | `a52af1c1dd73` |
+| [game/assets/props/hero/gauge_valve_Image_0.png](../../game/assets/props/hero/gauge_valve_Image_0.png) | built | Godot project |  |  | yes | 1.6 MB | `2b4b12418a28` |
+| [game/assets/props/hero/gauge_valve_Image_1.png](../../game/assets/props/hero/gauge_valve_Image_1.png) | built | Godot project |  |  | yes | 1.0 MB | `b1274520961c` |
+| [game/assets/props/hero/gauge_valve_Image_2.png](../../game/assets/props/hero/gauge_valve_Image_2.png) | built | Godot project |  |  | yes | 1.2 MB | `80db8c5a6ca0` |
+| [game/assets/props/hero/lamp_head.glb](../../game/assets/props/hero/lamp_head.glb) | built | Godot project |  |  | yes | 3.5 MB | `1f832841bce7` |
+| [game/assets/props/hero/lamp_head_Image_0.png](../../game/assets/props/hero/lamp_head_Image_0.png) | built | Godot project |  |  | yes | 1.3 MB | `dd225797c237` |
+| [game/assets/props/hero/lamp_head_Image_1.png](../../game/assets/props/hero/lamp_head_Image_1.png) | built | Godot project |  |  | yes | 1016.9 KB | `9495b56ab17b` |
+| [game/assets/props/hero/lamp_head_Image_2.png](../../game/assets/props/hero/lamp_head_Image_2.png) | built | Godot project |  |  | yes | 1.0 MB | `235b89927939` |
+| [game/assets/props/hero/pump.glb](../../game/assets/props/hero/pump.glb) | built | Godot project |  |  | yes | 4.0 MB | `05830972b4e3` |
+| [game/assets/props/hero/pump_Image_0.png](../../game/assets/props/hero/pump_Image_0.png) | built | Godot project |  |  | yes | 1.6 MB | `5fc0279327aa` |
+| [game/assets/props/hero/pump_Image_1.png](../../game/assets/props/hero/pump_Image_1.png) | built | Godot project |  |  | yes | 940.3 KB | `701635d08b4b` |
+| [game/assets/props/hero/pump_Image_2.png](../../game/assets/props/hero/pump_Image_2.png) | built | Godot project |  |  | yes | 1.4 MB | `4e1e6e12d50e` |
 | [game/assets/props/vehicles/flower_cart.glb](../../game/assets/props/vehicles/flower_cart.glb) | built | Godot project |  |  | yes | 569.4 KB | `da239dcb59e0` |
 | [game/assets/props/vehicles/hansom_cab.glb](../../game/assets/props/vehicles/hansom_cab.glb) | built | Godot project |  |  | yes | 231.0 KB | `89e4505b14e4` |
 | [game/assets/props/vehicles/horse.glb](../../game/assets/props/vehicles/horse.glb) | built | Godot project |  |  | yes | 641.3 KB | `00dcf7b78861` |
@@ -552,10 +552,11 @@ Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood f
 | [art/reviews/clara-meshy-r4/in-game.png](../../art/reviews/clara-meshy-r4/in-game.png) | built | unclassified |  |  | yes | 2.1 MB | `9fba49020bc5` |
 | [art/reviews/clara-meshy-r4/jumps.png](../../art/reviews/clara-meshy-r4/jumps.png) | built | unclassified |  |  | yes | 1.6 MB | `f8b7a1d8fe95` |
 | [art/reviews/clara-meshy-r4/skirt.png](../../art/reviews/clara-meshy-r4/skirt.png) | built | unclassified |  |  | yes | 1.6 MB | `309753f2685b` |
-| [art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png](../../art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png) | built | unclassified |  |  | no | 1.1 MB | `8f00de2a1031` |
-| [art/reviews/shots/props/2026-12-20-meshy-hero-props.png](../../art/reviews/shots/props/2026-12-20-meshy-hero-props.png) | built | unclassified |  |  | no | 355.6 KB | `baeee3cbdb87` |
-| [art/reviews/shots/props/2026-12-20-props-ingame.png](../../art/reviews/shots/props/2026-12-20-props-ingame.png) | built | unclassified |  |  | no | 1.0 MB | `09de79c5fb9c` |
-| [art/reviews/shots/props/2026-12-20-pump-ingame.png](../../art/reviews/shots/props/2026-12-20-pump-ingame.png) | built | unclassified |  |  | no | 1.1 MB | `e5b4895e6971` |
+| [art/reviews/shots/props/2026-12-20-cart-two-wheel-ingame.png](../../art/reviews/shots/props/2026-12-20-cart-two-wheel-ingame.png) | built | unclassified |  |  | no | 1.3 MB | `9a6748b07137` |
+| [art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png](../../art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png) | built | unclassified |  |  | yes | 1.1 MB | `8f00de2a1031` |
+| [art/reviews/shots/props/2026-12-20-meshy-hero-props.png](../../art/reviews/shots/props/2026-12-20-meshy-hero-props.png) | built | unclassified |  |  | yes | 355.6 KB | `baeee3cbdb87` |
+| [art/reviews/shots/props/2026-12-20-props-ingame.png](../../art/reviews/shots/props/2026-12-20-props-ingame.png) | built | unclassified |  |  | yes | 1.0 MB | `09de79c5fb9c` |
+| [art/reviews/shots/props/2026-12-20-pump-ingame.png](../../art/reviews/shots/props/2026-12-20-pump-ingame.png) | built | unclassified |  |  | yes | 1.1 MB | `e5b4895e6971` |
 | [assets-src/characters/clara/meshy/README.md](../../assets-src/characters/clara/meshy/README.md) | built | unclassified |  |  | yes | 2.2 KB | `26ae20582e22` |
 | [assets-src/characters/clara/meshy/clara_meshy_rigged.glb](../../assets-src/characters/clara/meshy/clara_meshy_rigged.glb) | built | unclassified |  |  | yes | 14.3 MB | `ea551ff01d5d` |
 | [assets-src/characters/clara/meshy/clara_meshy_run_armature.glb](../../assets-src/characters/clara/meshy/clara_meshy_run_armature.glb) | built | unclassified |  |  | yes | 77.6 KB | `d5412ab0e56f` |
@@ -572,18 +573,19 @@ Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood f
 | [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/normal.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/normal.png) | built | unclassified |  |  | yes | 3.5 MB | `c7b13da63d81` |
 | [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/roughness.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/roughness.png) | built | unclassified |  |  | yes | 2.0 MB | `b91a69b2e945` |
 | [assets-src/characters/clara/meshy/clara_opt2_preview.png](../../assets-src/characters/clara/meshy/clara_opt2_preview.png) | built | unclassified |  |  | yes | 140.2 KB | `e230aa316e3c` |
-| [assets-src/props/boiler/meshy/boiler_preview.glb](../../assets-src/props/boiler/meshy/boiler_preview.glb) | built | unclassified |  |  | no | 147.2 KB | `bafbc31dd285` |
-| [assets-src/props/boiler/meshy/boiler_textured.glb](../../assets-src/props/boiler/meshy/boiler_textured.glb) | built | unclassified |  |  | no | 9.1 MB | `2fdbfad613f5` |
-| [assets-src/props/cart/meshy/cart_preview.glb](../../assets-src/props/cart/meshy/cart_preview.glb) | built | unclassified |  |  | no | 110.3 KB | `523e7ec28c73` |
-| [assets-src/props/cart/meshy/cart_textured.glb](../../assets-src/props/cart/meshy/cart_textured.glb) | built | unclassified |  |  | no | 7.0 MB | `268eaa340977` |
-| [assets-src/props/copper_pan/meshy/copper_pan_preview.glb](../../assets-src/props/copper_pan/meshy/copper_pan_preview.glb) | built | unclassified |  |  | no | 76.8 KB | `ec7c6b1ede2b` |
-| [assets-src/props/copper_pan/meshy/copper_pan_textured.glb](../../assets-src/props/copper_pan/meshy/copper_pan_textured.glb) | built | unclassified |  |  | no | 6.0 MB | `288b109c31ea` |
-| [assets-src/props/gauge_valve/meshy/gauge_valve_preview.glb](../../assets-src/props/gauge_valve/meshy/gauge_valve_preview.glb) | built | unclassified |  |  | no | 53.2 KB | `48c65fe6cbcd` |
-| [assets-src/props/gauge_valve/meshy/gauge_valve_textured.glb](../../assets-src/props/gauge_valve/meshy/gauge_valve_textured.glb) | built | unclassified |  |  | no | 9.4 MB | `971525cb2442` |
-| [assets-src/props/lamp_head/meshy/lamp_head_preview.glb](../../assets-src/props/lamp_head/meshy/lamp_head_preview.glb) | built | unclassified |  |  | no | 56.3 KB | `111c53eb43e4` |
-| [assets-src/props/lamp_head/meshy/lamp_head_textured.glb](../../assets-src/props/lamp_head/meshy/lamp_head_textured.glb) | built | unclassified |  |  | no | 7.4 MB | `f7d736b37f52` |
-| [assets-src/props/pump/meshy/pump_preview.glb](../../assets-src/props/pump/meshy/pump_preview.glb) | built | unclassified |  |  | no | 78.0 KB | `07e63dd8d9e3` |
-| [assets-src/props/pump/meshy/pump_textured.glb](../../assets-src/props/pump/meshy/pump_textured.glb) | built | unclassified |  |  | no | 9.7 MB | `95fcb47185e7` |
+| [assets-src/props/README.md](../../assets-src/props/README.md) | built | unclassified |  |  | yes | 1.9 KB | `e11a599ee3b5` |
+| [assets-src/props/boiler/meshy/boiler_preview.glb](../../assets-src/props/boiler/meshy/boiler_preview.glb) | built | unclassified |  |  | yes | 147.2 KB | `bafbc31dd285` |
+| [assets-src/props/boiler/meshy/boiler_textured.glb](../../assets-src/props/boiler/meshy/boiler_textured.glb) | built | unclassified |  |  | yes | 9.1 MB | `2fdbfad613f5` |
+| [assets-src/props/cart/meshy/cart_preview.glb](../../assets-src/props/cart/meshy/cart_preview.glb) | built | unclassified |  |  | yes | 110.3 KB | `523e7ec28c73` |
+| [assets-src/props/cart/meshy/cart_textured.glb](../../assets-src/props/cart/meshy/cart_textured.glb) | built | unclassified |  |  | yes | 7.0 MB | `268eaa340977` |
+| [assets-src/props/copper_pan/meshy/copper_pan_preview.glb](../../assets-src/props/copper_pan/meshy/copper_pan_preview.glb) | built | unclassified |  |  | yes | 76.8 KB | `ec7c6b1ede2b` |
+| [assets-src/props/copper_pan/meshy/copper_pan_textured.glb](../../assets-src/props/copper_pan/meshy/copper_pan_textured.glb) | built | unclassified |  |  | yes | 6.0 MB | `288b109c31ea` |
+| [assets-src/props/gauge_valve/meshy/gauge_valve_preview.glb](../../assets-src/props/gauge_valve/meshy/gauge_valve_preview.glb) | built | unclassified |  |  | yes | 53.2 KB | `48c65fe6cbcd` |
+| [assets-src/props/gauge_valve/meshy/gauge_valve_textured.glb](../../assets-src/props/gauge_valve/meshy/gauge_valve_textured.glb) | built | unclassified |  |  | yes | 9.4 MB | `971525cb2442` |
+| [assets-src/props/lamp_head/meshy/lamp_head_preview.glb](../../assets-src/props/lamp_head/meshy/lamp_head_preview.glb) | built | unclassified |  |  | yes | 56.3 KB | `111c53eb43e4` |
+| [assets-src/props/lamp_head/meshy/lamp_head_textured.glb](../../assets-src/props/lamp_head/meshy/lamp_head_textured.glb) | built | unclassified |  |  | yes | 7.4 MB | `f7d736b37f52` |
+| [assets-src/props/pump/meshy/pump_preview.glb](../../assets-src/props/pump/meshy/pump_preview.glb) | built | unclassified |  |  | yes | 78.0 KB | `07e63dd8d9e3` |
+| [assets-src/props/pump/meshy/pump_textured.glb](../../assets-src/props/pump/meshy/pump_textured.glb) | built | unclassified |  |  | yes | 9.7 MB | `95fcb47185e7` |
 
 ## prompt-character
 
@@ -646,7 +648,7 @@ Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood f
 | game/assets/props/catalog.json#cart_wheel_loose <br><sub>clutter, target 1200 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 292 B | `b785124f9954` |
 | game/assets/props/catalog.json#cellar_flap <br><sub>clutter, target 600 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 298 B | `5b25370e0998` |
 | game/assets/props/catalog.json#chalkboard <br><sub>clutter, target 300 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 270 B | `a926a948e959` |
-| game/assets/props/catalog.json#chase_cart <br><sub>hero, target 6000 tris</sub> | built | meshy / text-to-3d |  |  | yes | 480 B | `a73e4a6445f8` |
+| game/assets/props/catalog.json#chase_cart <br><sub>hero, target 6000 tris</sub> | built | meshy / text-to-3d |  |  | yes | 537 B | `056789446d9d` |
 | game/assets/props/catalog.json#chocolate_pan <br><sub>hero, target 4000 tris</sub> | built | meshy / text-to-3d |  |  | yes | 487 B | `119d1320ae0e` |
 | game/assets/props/catalog.json#cholera_notice_board <br><sub>standard, target 1500 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 307 B | `389fd0cd93a1` |
 | game/assets/props/catalog.json#clue_arsenic_packet <br><sub>clutter, target 300 tris</sub> | planned | meshy / text-to-3d |  |  | yes | 324 B | `8fd128d4b114` |
@@ -853,7 +855,7 @@ Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood f
 | [game/tests/test_case02_director.gd](../../game/tests/test_case02_director.gd) | built | headless Godot tests |  |  | yes | 7.5 KB | `8326121de636` |
 | [game/tests/test_case02_scenes.gd](../../game/tests/test_case02_scenes.gd) | built | headless Godot tests |  |  | yes | 9.9 KB | `478163c5a06d` |
 | [game/tests/test_district.gd](../../game/tests/test_district.gd) | built | headless Godot tests |  |  | yes | 2.5 KB | `f21f4a12986a` |
-| [game/tests/test_hero_props.gd](../../game/tests/test_hero_props.gd) | built | headless Godot tests |  |  | no | 2.3 KB | `9090ccbb4ba9` |
+| [game/tests/test_hero_props.gd](../../game/tests/test_hero_props.gd) | built | headless Godot tests |  |  | yes | 2.3 KB | `9090ccbb4ba9` |
 | [game/tests/test_look.gd](../../game/tests/test_look.gd) | built | headless Godot tests |  |  | yes | 10.5 KB | `ec336db320c3` |
 | [game/tests/test_palace_yard.gd](../../game/tests/test_palace_yard.gd) | built | headless Godot tests |  |  | yes | 4.5 KB | `512305ac1525` |
 | [game/tests/test_player.gd](../../game/tests/test_player.gd) | built | headless Godot tests |  |  | yes | 568 B | `5c1d90f40a67` |
@@ -925,7 +927,8 @@ Total: 727 entries, 340.1 MB of referenced files. Meshy credits traced to mood f
 | [tools/fetch_textures.mjs](../../tools/fetch_textures.mjs) | built | tooling script |  |  | yes | 9.4 KB | `257ec34728c3` |
 | [tools/godot.sh](../../tools/godot.sh) | built | tooling script |  |  | yes | 432 B | `8f891d1e2e6d` |
 | [tools/install_godot.sh](../../tools/install_godot.sh) | built | tooling script |  |  | yes | 473 B | `d6edba356dfd` |
-| [tools/props/meshy_prop_prep.py](../../tools/props/meshy_prop_prep.py) | built | tooling script |  |  | no | 1.9 KB | `64fa100a4317` |
+| [tools/props/cart_two_wheel.py](../../tools/props/cart_two_wheel.py) | built | tooling script |  |  | no | 2.9 KB | `ee56dddcce55` |
+| [tools/props/meshy_prop_prep.py](../../tools/props/meshy_prop_prep.py) | built | tooling script |  |  | yes | 1.9 KB | `64fa100a4317` |
 | [tools/qa.sh](../../tools/qa.sh) | built | tooling script |  |  | yes | 2.6 KB | `00038c2cb65a` |
 | [tools/run_tests.sh](../../tools/run_tests.sh) | built | tooling script |  |  | yes | 1.2 KB | `fcf962405a76` |
 | [tools/shot.sh](../../tools/shot.sh) | built | tooling script |  |  | yes | 2.5 KB | `0ba15b059200` |

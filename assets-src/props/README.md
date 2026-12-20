@@ -12,10 +12,12 @@ bottom centre, 1K textures). Credits are logged in `docs/MESHY-CREDITS.md`.
 | boiler | `01a29386-9c8d` | `01a293d7-e406` | 8,043 | 3.4 m long | boiler house, `DonkeyBoiler` |
 | gauge_valve | `01a29386-f998` | `01a293d9-cce1` | 2,873 | 0.7 m wide | boiler house east wall, `FeedValve` |
 | copper_pan | `01a29387-0979` | `01a293da-3eb7` | 4,281 | 1.4 m wide | boiling house, `ChocolatePan` |
-| cart | `01a29387-5029` | `01a293da-aaec` | 6,085 | 2.9 m long | both Crale chase carts (`ChaseCourse`) |
+| cart | `01a29387-5029` | `01a293da-aaec` | 6,085 | 2.9 m long | both Crale chase carts (`ChaseCourse`); made two-wheeled after prep |
 
 Prompts are in `game/assets/props/catalog.json`. Licence: per Meshy's terms for the owner's paid plan (not re-checked
 here; confirm before a commercial release), the same as Clara's Meshy model.
 
 Re-make a game copy: `blender -b --factory-startup -P tools/props/meshy_prop_prep.py -- <textured.glb> game/assets/props/hero/<id>.glb <axis> <metres>`
 (axes and sizes as in the table: pump y 2.0, lamp_head y 0.8, boiler x 3.4, gauge_valve x 0.7, copper_pan x 1.4, cart x 2.9).
+The cart then goes through `blender -b --factory-startup -P tools/props/cart_two_wheel.py -- game/assets/props/hero/cart.glb game/assets/props/hero/cart.glb`,
+which drops the front pair of wheels Meshy made and moves the back pair under the middle of the bed.

@@ -1071,7 +1071,7 @@
       "collision": "box",
       "status": "imported",
       "file": "game/assets/props/hero/cart.glb",
-      "notes": "Both cart obstacles in the Crale chase (came out four-wheeled); Meshy meshy-t2 + PBR refine, 2026-12-20, 15 credits; source assets-src/props/cart/"
+      "notes": "Both cart obstacles in the Crale chase (Meshy made it four-wheeled; tools/props/cart_two_wheel.py makes it two-wheeled); Meshy meshy-t2 + PBR refine, 2026-12-20, 15 credits; source assets-src/props/cart/"
     }
   ]
 }
