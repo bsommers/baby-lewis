@@ -20,4 +20,5 @@ here; confirm before a commercial release), the same as Clara's Meshy model.
 Re-make a game copy: `blender -b --factory-startup -P tools/props/meshy_prop_prep.py -- <textured.glb> game/assets/props/hero/<id>.glb <axis> <metres>`
 (axes and sizes as in the table: pump y 2.0, lamp_head y 0.8, boiler x 3.4, gauge_valve x 0.7, copper_pan x 1.4, cart x 2.9).
 The cart then goes through `blender -b --factory-startup -P tools/props/cart_two_wheel.py -- game/assets/props/hero/cart.glb game/assets/props/hero/cart.glb`,
-which drops the front pair of wheels Meshy made and moves the back pair under the middle of the bed.
+which drops the front pair of wheels Meshy made, moves the back pair under the middle of the bed and removes the
+old back-axle hangers. Run it on a fresh prep output: on a cart that is already two-wheeled it stops with an error.

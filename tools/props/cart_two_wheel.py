@@ -4,7 +4,9 @@ usage: blender -b --factory-startup -P tools/props/cart_two_wheel.py -- <in.glb>
 
 Works on the prepared game copy (metres, origin at the bottom centre, shafts toward +x). Each wheel is a set of loose
 mesh parts (rims, spokes, hub) lying wholly inside its own box beside the bed, joined by low axle pieces. The pair nearest the shafts is
-deleted and the other pair is slid along x to sit under the middle of the bed. The undercarriage stays as it is.
+deleted and the other pair is slid along x to sit under the middle of the bed. The hangers and rods that held the
+back axle (left hanging under the back of the bed once the wheels move) are deleted too; the rest of the undercarriage
+stays.
 """
 import sys
 
@@ -23,6 +25,13 @@ HALF = 0.47  # wheel radius plus a margin
 WHEEL_TOP = 0.92  # wheels end below the bed
 WHEEL_Y = 0.4  # wheels lie outside |y| > this
 AXLE_TOP = 0.65  # axle and hub pieces between the wheels stay below this
+# The old back-axle hangers: inside this x range, between the wheels (|y| <= HANGER_Y) and reaching below HANGER_LOW.
+# Bed cross-members start higher or run wider, so they stay.
+HANGER_X = (-1.2, -0.5)
+HANGER_Y = 0.42
+HANGER_LOW = 0.66
+# Each pair of wheels in the Meshy cart is about 2,000 vertices; far fewer means the cart is not the four-wheeled one.
+MIN_WHEEL_VERTS = 1500
 
 
 def loose_parts(bm: bmesh.types.BMesh) -> list:
@@ -46,6 +55,11 @@ def loose_parts(bm: bmesh.types.BMesh) -> list:
     return parts
 
 
+def is_hanger(part: list) -> bool:
+    return all(HANGER_X[0] <= v.co.x <= HANGER_X[1] and abs(v.co.y) <= HANGER_Y for v in part) \
+            and min(v.co.z for v in part) < HANGER_LOW
+
+
 def in_wheel(part: list, cx: float) -> bool:
     """A wheel piece beside the bed, or an axle piece low down between the wheels."""
     if not all(abs(v.co.x - cx) <= HALF for v in part):
@@ -63,17 +77,24 @@ bm = bmesh.new()
 bm.from_mesh(obj.data)
 bm.verts.ensure_lookup_table()
 drop = []
+front = 0
 moved = 0
+hangers = 0
 for part in loose_parts(bm):
     if in_wheel(part, FRONT_X):
         drop.extend(part)
+        front += len(part)
     elif in_wheel(part, REAR_X):
         for v in part:
             v.co.x += MIDDLE_X - REAR_X
         moved += len(part)
-assert drop and moved, "no wheels found: has the cart model changed?"
+    elif is_hanger(part):
+        drop.extend(part)
+        hangers += 1
+assert front >= MIN_WHEEL_VERTS and moved >= MIN_WHEEL_VERTS, \
+        "wheels not found (front %d, back %d vertices): run on a fresh prep of the four-wheeled cart" % (front, moved)
 bmesh.ops.delete(bm, geom=drop, context="VERTS")
 bm.to_mesh(obj.data)
 bm.free()
 bpy.ops.export_scene.gltf(filepath=dst, export_format="GLB", export_image_format="AUTO", export_animations=False)
-print("TWO_WHEEL", dst, "dropped", len(drop), "moved", moved)
+print("TWO_WHEEL", dst, "dropped", len(drop), "moved", moved, "hangers", hangers)

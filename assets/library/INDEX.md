@@ -24,9 +24,9 @@ Machine view: [manifest.json](manifest.json). Statuses: concept, approved, built
 | [concept-meta](#concept-meta) | 1 | 1 | 0 | 0 | 0 | 653 B |
 | [diagram](#diagram) | 10 | 0 | 0 | 10 | 0 | 459.1 KB |
 | [dialog-data](#dialog-data) | 9 | 0 | 0 | 9 | 0 | 39.5 KB |
-| [doc](#doc) | 17 | 0 | 0 | 17 | 0 | 136.3 KB |
+| [doc](#doc) | 17 | 0 | 0 | 17 | 0 | 136.4 KB |
 | [game-code](#game-code) | 61 | 0 | 0 | 61 | 0 | 533.9 KB |
-| [game-config](#game-config) | 118 | 0 | 0 | 118 | 0 | 49.8 MB |
+| [game-config](#game-config) | 118 | 0 | 0 | 118 | 0 | 49.7 MB |
 | [garment-recipe](#garment-recipe) | 18 | 0 | 0 | 18 | 0 | 7.6 KB |
 | [licence-record](#licence-record) | 1 | 0 | 0 | 1 | 0 | 1.8 KB |
 | [look-preset](#look-preset) | 3 | 0 | 0 | 3 | 0 | 132.5 KB |
@@ -44,7 +44,7 @@ Machine view: [manifest.json](manifest.json). Statuses: concept, approved, built
 | [spec](#spec) | 17 | 17 | 0 | 0 | 0 | 100.7 KB |
 | [test](#test) | 54 | 0 | 0 | 54 | 0 | 240.3 KB |
 | [texture](#texture) | 13 | 0 | 0 | 13 | 0 | 17.1 MB |
-| [tool](#tool) | 49 | 0 | 0 | 49 | 0 | 627.5 KB |
+| [tool](#tool) | 49 | 0 | 0 | 49 | 0 | 628.2 KB |
 | [tool-group](#tool-group) | 1 | 0 | 0 | 1 | 0 | 398.4 KB |
 | [vfx](#vfx) | 33 | 0 | 0 | 33 | 0 | 54.0 KB |
 
@@ -263,7 +263,7 @@ Total: 730 entries, 341.3 MB of referenced files. Meshy credits traced to mood f
 |---|---|---|---:|---:|:-:|---:|---|
 | [.gitignore](../../.gitignore) | built | documentation |  |  | yes | 599 B | `54fc0bf21258` |
 | [ARCHITECTURE.md](../../ARCHITECTURE.md) | built | documentation |  |  | yes | 24.9 KB | `511668c5285a` |
-| [CHANGELOG.md](../../CHANGELOG.md) | built | documentation |  |  | yes | 2.7 KB | `2081616b7a19` |
+| [CHANGELOG.md](../../CHANGELOG.md) | built | documentation |  |  | yes | 2.8 KB | `c5b2e754b7c2` |
 | [README.md](../../README.md) | built | documentation |  |  | yes | 4.3 KB | `e3a728a03009` |
 | [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) | built | documentation |  |  | yes | 15.1 KB | `bbc249deb9e8` |
 | [docs/CREATIVE-BRIEF.md](../../docs/CREATIVE-BRIEF.md) | built | documentation |  |  | yes | 21.1 KB | `e54fd882f83b` |
@@ -435,7 +435,7 @@ Total: 730 entries, 341.3 MB of referenced files. Meshy credits traced to mood f
 | [game/assets/props/hero/boiler_Image_0.png](../../game/assets/props/hero/boiler_Image_0.png) | built | Godot project |  |  | yes | 1.5 MB | `02ad9f818a3d` |
 | [game/assets/props/hero/boiler_Image_1.png](../../game/assets/props/hero/boiler_Image_1.png) | built | Godot project |  |  | yes | 1.1 MB | `6eb10aa7a2a7` |
 | [game/assets/props/hero/boiler_Image_2.png](../../game/assets/props/hero/boiler_Image_2.png) | built | Godot project |  |  | yes | 1.1 MB | `8718bb310926` |
-| [game/assets/props/hero/cart.glb](../../game/assets/props/hero/cart.glb) | built | Godot project |  |  | yes | 3.3 MB | `5e719732a61a` |
+| [game/assets/props/hero/cart.glb](../../game/assets/props/hero/cart.glb) | built | Godot project |  |  | yes | 3.3 MB | `86389b08cba4` |
 | [game/assets/props/hero/cart_Image_0.png](../../game/assets/props/hero/cart_Image_0.png) | built | Godot project |  |  | yes | 1.4 MB | `4a30aa995bb6` |
 | [game/assets/props/hero/cart_Image_1.png](../../game/assets/props/hero/cart_Image_1.png) | built | Godot project |  |  | yes | 694.8 KB | `5e8eb43a9c03` |
 | [game/assets/props/hero/cart_Image_2.png](../../game/assets/props/hero/cart_Image_2.png) | built | Godot project |  |  | yes | 1.0 MB | `2ea4ded017e3` |
@@ -552,7 +552,7 @@ Total: 730 entries, 341.3 MB of referenced files. Meshy credits traced to mood f
 | [art/reviews/clara-meshy-r4/in-game.png](../../art/reviews/clara-meshy-r4/in-game.png) | built | unclassified |  |  | yes | 2.1 MB | `9fba49020bc5` |
 | [art/reviews/clara-meshy-r4/jumps.png](../../art/reviews/clara-meshy-r4/jumps.png) | built | unclassified |  |  | yes | 1.6 MB | `f8b7a1d8fe95` |
 | [art/reviews/clara-meshy-r4/skirt.png](../../art/reviews/clara-meshy-r4/skirt.png) | built | unclassified |  |  | yes | 1.6 MB | `309753f2685b` |
-| [art/reviews/shots/props/2026-12-20-cart-two-wheel-ingame.png](../../art/reviews/shots/props/2026-12-20-cart-two-wheel-ingame.png) | built | unclassified |  |  | no | 1.3 MB | `9a6748b07137` |
+| [art/reviews/shots/props/2026-12-20-cart-two-wheel-ingame.png](../../art/reviews/shots/props/2026-12-20-cart-two-wheel-ingame.png) | built | unclassified |  |  | yes | 1.3 MB | `6816efaf7ffe` |
 | [art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png](../../art/reviews/shots/props/2026-12-20-chocolate-pan-ingame.png) | built | unclassified |  |  | yes | 1.1 MB | `8f00de2a1031` |
 | [art/reviews/shots/props/2026-12-20-meshy-hero-props.png](../../art/reviews/shots/props/2026-12-20-meshy-hero-props.png) | built | unclassified |  |  | yes | 355.6 KB | `baeee3cbdb87` |
 | [art/reviews/shots/props/2026-12-20-props-ingame.png](../../art/reviews/shots/props/2026-12-20-props-ingame.png) | built | unclassified |  |  | yes | 1.0 MB | `09de79c5fb9c` |
@@ -573,7 +573,7 @@ Total: 730 entries, 341.3 MB of referenced files. Meshy credits traced to mood f
 | [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/normal.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/normal.png) | built | unclassified |  |  | yes | 3.5 MB | `c7b13da63d81` |
 | [assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/roughness.png](../../assets-src/characters/clara/meshy/clara_opt2_71_multi_textures/roughness.png) | built | unclassified |  |  | yes | 2.0 MB | `b91a69b2e945` |
 | [assets-src/characters/clara/meshy/clara_opt2_preview.png](../../assets-src/characters/clara/meshy/clara_opt2_preview.png) | built | unclassified |  |  | yes | 140.2 KB | `e230aa316e3c` |
-| [assets-src/props/README.md](../../assets-src/props/README.md) | built | unclassified |  |  | yes | 1.9 KB | `e11a599ee3b5` |
+| [assets-src/props/README.md](../../assets-src/props/README.md) | built | unclassified |  |  | yes | 2.0 KB | `569d0cb17969` |
 | [assets-src/props/boiler/meshy/boiler_preview.glb](../../assets-src/props/boiler/meshy/boiler_preview.glb) | built | unclassified |  |  | yes | 147.2 KB | `bafbc31dd285` |
 | [assets-src/props/boiler/meshy/boiler_textured.glb](../../assets-src/props/boiler/meshy/boiler_textured.glb) | built | unclassified |  |  | yes | 9.1 MB | `2fdbfad613f5` |
 | [assets-src/props/cart/meshy/cart_preview.glb](../../assets-src/props/cart/meshy/cart_preview.glb) | built | unclassified |  |  | yes | 110.3 KB | `523e7ec28c73` |
@@ -927,7 +927,7 @@ Total: 730 entries, 341.3 MB of referenced files. Meshy credits traced to mood f
 | [tools/fetch_textures.mjs](../../tools/fetch_textures.mjs) | built | tooling script |  |  | yes | 9.4 KB | `257ec34728c3` |
 | [tools/godot.sh](../../tools/godot.sh) | built | tooling script |  |  | yes | 432 B | `8f891d1e2e6d` |
 | [tools/install_godot.sh](../../tools/install_godot.sh) | built | tooling script |  |  | yes | 473 B | `d6edba356dfd` |
-| [tools/props/cart_two_wheel.py](../../tools/props/cart_two_wheel.py) | built | tooling script |  |  | no | 2.9 KB | `ee56dddcce55` |
+| [tools/props/cart_two_wheel.py](../../tools/props/cart_two_wheel.py) | built | tooling script |  |  | yes | 3.5 KB | `d227333996c3` |
 | [tools/props/meshy_prop_prep.py](../../tools/props/meshy_prop_prep.py) | built | tooling script |  |  | yes | 1.9 KB | `64fa100a4317` |
 | [tools/qa.sh](../../tools/qa.sh) | built | tooling script |  |  | yes | 2.6 KB | `00038c2cb65a` |
 | [tools/run_tests.sh](../../tools/run_tests.sh) | built | tooling script |  |  | yes | 1.2 KB | `fcf962405a76` |

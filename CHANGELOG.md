@@ -11,7 +11,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - `tools/props/meshy_prop_prep.py`, which scales a Meshy model to real size, puts its origin at the bottom centre and shrinks its textures for the game.
 
 ### Changed
-- The chase cart is two-wheeled (`tools/props/cart_two_wheel.py` drops the front pair Meshy made and moves the back pair under the middle).
+- The chase cart is two-wheeled (`tools/props/cart_two_wheel.py` drops the front pair Meshy made and moves the back pair under the middle, then removes the old back-axle hangers left under the bed).
 - The game now opens on Case 2 (`scenes/case02_main.tscn`); Broad Street stays playable from `scenes/main.tscn` (README shows how).
 - Shawl hem is a smooth curve with a deeper V at the chest.
 
