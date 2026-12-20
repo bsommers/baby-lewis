@@ -43,6 +43,14 @@ func _ready() -> void:
 	Events.dialog_ended.connect(_on_dialog_ended)
 	if _director.location_id != "":
 		_on_location(_director.location_id)
+	# Dev shortcut: `-- --chase` starts the run on the Works street, to look at the course.
+	if "--chase" in OS.get_cmdline_user_args():
+		_dev_chase.call_deferred()
+
+
+func _dev_chase() -> void:
+	begin("crale")
+	_director.go("works_gate", true)
 
 
 func running() -> bool:

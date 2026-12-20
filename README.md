@@ -36,7 +36,7 @@ tools/run_tests.sh         # headless tests
 tools/godot.sh --path game # open / run the game
 ```
 
-Running the game starts Case 2 (`game/scenes/case02_main.tscn`). The Broad Street block from Case 1 is `game/scenes/main.tscn`: run it with `tools/godot.sh --path game res://scenes/main.tscn`.
+Running the game starts Case 2 (`game/scenes/case02_main.tscn`). The Broad Street block from Case 1 is `game/scenes/main.tscn`: run it with `tools/godot.sh --path game res://scenes/main.tscn`. To jump straight to the Crale chase on the Works street, run `tools/godot.sh --path game -- --chase`.
 
 Other commands (each is explained in [docs/HOWTO.md](docs/HOWTO.md)):
 
