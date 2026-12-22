@@ -30,12 +30,13 @@ HOLE_MIN_Z, HOLE_MAX_EDGES = 1.50, 6
 # Coat spring chains, named as in data/characters/garments/redingote_clara.json. Joint heights in metres.
 COAT_JOINTS = (0.90, 0.74, 0.59, 0.45)
 COAT_TOP, COAT_SHARE = 0.92, 0.75  # weighting starts here; largest part of a vertex given to the chains
-# Skirt weights: how far down the thigh and spring shares reach full strength.
-SKIRT_TOP, THIGH_FULL_Z, STOCKING_Z = 0.92, 0.50, 0.40
-THIGH_SHARE = float(os.environ.get("THIGH_SHARE", 0.55))
-SPRING_SHARE = float(os.environ.get("SPRING_SHARE", 0.25))
-LEG_CLEAR = 0.085  # below STOCKING_Z, closer to a leg bone than this is stocking
-SMOOTH_PASSES = 6
+# Skirt weights: shares ease in from SKIRT_TOP and reach full strength at THIGH_FULL_Z.
+# The front follows a raised thigh, the back also trails the shin a little below SHIN_TOP (kicked-back heel).
+SKIRT_TOP, THIGH_FULL_Z = 0.92, 0.60
+THIGH_FRONT, THIGH_BACK, SPRING_SHARE = 0.70, 0.90, 0.25
+SHIN_SHARE, SHIN_TOP, SHIN_FULL_Z = 0.20, 0.40, 0.25
+LEG_BLEND = 0.26  # half-width in metres of the blend from the left leg to the right one
+SMOOTH_PASSES = 12
 # (name, screen point on a head render, view, radius m, strength)
 FLECKS = [
     ("hairline", (0.026, 1.628), "front", 0.011, 1.0),
@@ -257,19 +258,9 @@ def add_coat_chains(arm, obj, base):
     return key, coat
 
 
-def leg_distance(arm, p):
-    """Distance from a point to the nearest thigh or shin bone."""
-    best = 9.0
-    for side in ("Left", "Right"):
-        for top, end in ((side + "UpLeg", side + "Leg"), (side + "Leg", side + "Foot")):
-            a, b = arm.data.bones[top].head_local, arm.data.bones[end].head_local
-            _at, t = mathutils.geometry.intersect_point_line(p, a, b)
-            best = min(best, (p - a.lerp(b, min(max(t, 0.0), 1.0))).length)
-    return best
-
-
-def skirt_positions(arm, obj, key):
-    """The largest connected shell below the waist, bar arms and hands and the stockings under the hem."""
+def skirt_positions(obj, key):
+    """The largest connected shell below the waist, bar arms and hands. Boots and stockings
+    are separate shells, so every vertex here is cloth, hem and lining included."""
     parent = {}
 
     def find(k):
@@ -285,16 +276,15 @@ def skirt_positions(arm, obj, key):
         shells.setdefault(find(k), set()).add(k)
     arms = {g.index for g in obj.vertex_groups if "Arm" in g.name or "Hand" in g.name}
     held = {key[v.index] for v in obj.data.vertices if sum(g.weight for g in v.groups if g.group in arms) > 0.5}
-    return {k for k in max(shells.values(), key=len) - held
-            if k[2] < SKIRT_TOP and (k[2] > STOCKING_Z or leg_distance(arm, mathutils.Vector(k)) > LEG_CLEAR)}
+    return {k for k in max(shells.values(), key=len) - held if k[2] < SKIRT_TOP}
 
 
 def weight_skirt(arm, obj, key):
     """The skirt is one shell of large triangles with no legs under it, so its weights depend only on
-    position: hips, easing towards the thighs and the coat spring chains further down. Never the shins."""
-    cloth = skirt_positions(arm, obj, key)
+    position: hips, easing towards the thighs and the coat spring chains further down, with a little shin at the back hem."""
+    cloth = skirt_positions(obj, key)
     axis = arm.data.bones["Hips"].head_local
-    names = ["Hips", "LeftUpLeg", "RightUpLeg"]
+    names = ["Hips", "LeftUpLeg", "RightUpLeg", "LeftLeg", "RightLeg"]
     names += [f"coat_tail_{q}_{i + 1:02d}" for q in ("fl", "fr", "bl", "br") for i in range(3)]
     groups = {n: obj.vertex_groups[n] for n in names}
     mids = [(COAT_JOINTS[i] + COAT_JOINTS[i + 1]) / 2 for i in range(3)]
@@ -304,9 +294,12 @@ def weight_skirt(arm, obj, key):
             continue
         x, y, z = k
         down = smooth((SKIRT_TOP - z) / (SKIRT_TOP - THIGH_FULL_Z))
-        thigh, spring = THIGH_SHARE * down, SPRING_SHARE * down
-        left, front = smooth((x - axis.x + 0.12) / 0.24), smooth((axis.y - y + 0.10) / 0.20)
-        mix = {"Hips": 1 - thigh - spring, "LeftUpLeg": thigh * left, "RightUpLeg": thigh * (1 - left)}
+        left, front = smooth((x - axis.x + LEG_BLEND) / (2 * LEG_BLEND)), smooth((axis.y - y + 0.10) / 0.20)
+        thigh = (THIGH_BACK + (THIGH_FRONT - THIGH_BACK) * front) * down
+        shin = min(SHIN_SHARE * smooth((SHIN_TOP - z) / (SHIN_TOP - SHIN_FULL_Z)) * (1 - front), 1 - thigh)
+        spring = min(SPRING_SHARE * down, 1 - thigh - shin)
+        mix = {"Hips": 1 - thigh - shin - spring, "LeftUpLeg": thigh * left, "RightUpLeg": thigh * (1 - left),
+               "LeftLeg": shin * left, "RightLeg": shin * (1 - left)}
         along = np.interp(z, mids[::-1], [2.0, 1.0, 0.0])
         around = {"fl": left * front, "fr": (1 - left) * front, "bl": left * (1 - front), "br": (1 - left) * (1 - front)}
         for q, a in around.items():

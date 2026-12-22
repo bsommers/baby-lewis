@@ -4,6 +4,7 @@ extends "res://tests/test_base.gd"
 const CLIPS: PackedStringArray = ["Idle", "Walk", "Walk_Formal", "Sprint", "Jog", "Roll", "Punch_Jab", "Punch_Cross", "Crouch_Idle", "Crouch_Walk", "Talk", "Interact"]
 const FEET_TOL: float = 0.05
 const MAX_TRIS: int = 16000
+const MAX_SKIRT_STRETCH: float = 0.18  ## m, longest stretch of a skirt edge in motion
 
 
 func test_humanoid_bones_and_budget() -> void:
@@ -178,3 +179,57 @@ func test_skirt_does_not_follow_shins() -> void:
 	print("INFO meshy skirt: %d cloth vertices, %d follow a shin or foot" % [checked, bad])
 	check(checked > 500 and bad == 0, "%d of %d skirt vertices follow a shin or foot" % [bad, checked])
 	root.free()
+
+
+## A hem vertex tied to the wrong bone, or a skirt front that lags the thigh, drags cloth triangles out into flaps.
+## Follows every skirt edge through the fast and deep poses and checks how much longer than at rest it gets.
+func test_skirt_does_not_tear_in_motion() -> void:
+	var root: Node3D = ClaraMeshy.spawn(false, true, false)
+	tree.root.add_child(root)
+	await tree.process_frame
+	var sk: Skeleton3D = CharacterLoader.find_skeleton(root)
+	var ap: AnimationPlayer = root.get_node("AnimationPlayer") as AnimationPlayer
+	var mi: MeshInstance3D = root.find_children("*", "MeshInstance3D", true, false)[0]
+	var arrays: Array = mi.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var per: int = bones.size() / verts.size()
+	var cloth: PackedByteArray = []
+	cloth.resize(verts.size())
+	for v: int in verts.size():
+		for j: int in per:
+			if verts[v].y < 0.9 and weights[v * per + j] > 0.05 and String(mi.skin.get_bind_name(bones[v * per + j])).begins_with("coat_tail"):
+				cloth[v] = 1
+	var edges: Dictionary = {}
+	var used: Dictionary = {}
+	for t: int in range(0, idx.size(), 3):
+		for e: int in 3:
+			var a: int = idx[t + e]
+			var b: int = idx[t + (e + 1) % 3]
+			if cloth[a] == 1 or cloth[b] == 1:
+				edges[Vector2i(mini(a, b), maxi(a, b))] = verts[a].distance_to(verts[b])
+				used[a] = true
+				used[b] = true
+	check(edges.size() > 1000, "skirt edges found: %d" % edges.size())
+	for clip: String in ["Walk", "Jog", "Sprint", "Crouch_Idle", "Crouch_Walk"]:
+		var worst: float = 0.0
+		ap.play(clip)
+		for f: int in 8:
+			ap.seek(ap.get_animation(clip).length * f / 8.0, true)
+			var xf: Array[Transform3D] = []
+			for i: int in mi.skin.get_bind_count():
+				xf.append(sk.get_bone_global_pose(sk.find_bone(mi.skin.get_bind_name(i))) * mi.skin.get_bind_pose(i))
+			var posed: Dictionary = {}
+			for v: int in used:
+				var p: Vector3 = Vector3.ZERO
+				for j: int in per:
+					p += (xf[bones[v * per + j]] * verts[v]) * weights[v * per + j]
+				posed[v] = p
+			for e: Vector2i in edges:
+				worst = maxf(worst, (posed[e.x] as Vector3).distance_to(posed[e.y]) - float(edges[e]))
+		print("INFO meshy skirt stretch %s: %.3f m" % [clip, worst])
+		check(worst < MAX_SKIRT_STRETCH, "%s: a skirt edge stretches by %.3f m" % [clip, worst])
+	root.queue_free()
+	await tree.process_frame

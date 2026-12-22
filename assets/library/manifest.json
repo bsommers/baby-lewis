@@ -1,5 +1,5 @@
 {
- "count": 730,
+ "count": 731,
  "entries": [
   {
    "credits": null,
@@ -996,8 +996,8 @@
    "notes": "review score not recorded in repo",
    "path": "game/assets/characters/clara_meshy.glb",
    "review_score": null,
-   "sha256": "ac1cd87ffdd924e2f443a28d44b399d5154b5598f6e56b4843aead26b92228cc",
-   "size_bytes": 12776848,
+   "sha256": "4fe271ca70720c0c3f455bad997d338c2e532609eb1a22f1c5deb4779834e5de",
+   "size_bytes": 12777056,
    "source": "tools/chars (Blender + MPFB2, procedural)",
    "status": "built",
    "type": "character-glb"
@@ -1620,8 +1620,8 @@
    "notes": "",
    "path": "CHANGELOG.md",
    "review_score": null,
-   "sha256": "c5b2e754b7c2242d047a7be5a79bb9e2e03fe23b1c82f3b3ddc925d6a8af1c5a",
-   "size_bytes": 2830,
+   "sha256": "7e3dd0e3c400c6751f22d31bc223d6eb4a3d0d36746b777bbf4a1d416afd2c57",
+   "size_bytes": 3098,
    "source": "documentation",
    "status": "built",
    "type": "doc"
@@ -4839,6 +4839,19 @@
   },
   {
    "credits": null,
+   "git_tracked": false,
+   "id": "other:art/reviews/clara-meshy-r4/skirt-2026-12-21.png",
+   "notes": "",
+   "path": "art/reviews/clara-meshy-r4/skirt-2026-12-21.png",
+   "review_score": null,
+   "sha256": "8353fc593528c4612f1d7b1fbe66e03e2fba130aa3c377b2a28b23904cf58e4d",
+   "size_bytes": 7081609,
+   "source": "unclassified",
+   "status": "built",
+   "type": "other"
+  },
+  {
+   "credits": null,
    "git_tracked": true,
    "id": "other:art/reviews/clara-meshy-r4/skirt.png",
    "notes": "",
@@ -7015,8 +7028,8 @@
    "notes": "rubric",
    "path": "art/reviews/2026-12-10-clara-meshy-r4.md",
    "review_score": null,
-   "sha256": "9b27b491cae9e3409bedce3cd67262e51be695251db53c624bff520fd4f54227",
-   "size_bytes": 1953,
+   "sha256": "f5f23016880e2bc517129e093e61acfc6a2ee58de335ac3d05ed8d524184ba5b",
+   "size_bytes": 2478,
    "source": "Claude review against art/reviews/README.md rubric",
    "status": "built",
    "type": "review"
@@ -7600,8 +7613,8 @@
    "notes": "",
    "path": "game/tests/characters/test_clara_meshy.gd",
    "review_score": null,
-   "sha256": "afc5179c8321e22be5a8146713a70f0bd9f676fa11a2d1e4066fd6c86f0c8650",
-   "size_bytes": 7667,
+   "sha256": "d0b89af22770bcd3eebde780d3415a79d6434731aed2646c030dcf51c7605c43",
+   "size_bytes": 10246,
    "source": "headless Godot tests",
    "status": "built",
    "type": "test"
@@ -8393,8 +8406,8 @@
    "notes": "",
    "path": "game/assets/characters/clara_meshy_Image_0.png",
    "review_score": null,
-   "sha256": "826d32fd5682d7192543190fe89a0a88594e11ddfb6db8dc4a2bae22c0ef6bd4",
-   "size_bytes": 5146836,
+   "sha256": "939d7344c5c0260edaaf9875e0936a96845176428c946cc35abbb16f3286ca71",
+   "size_bytes": 5146955,
    "source": "tools/chars/hero_tex.py (procedural)",
    "status": "built",
    "type": "texture"
@@ -8406,8 +8419,8 @@
    "notes": "",
    "path": "game/assets/characters/clara_meshy_Image_2.png",
    "review_score": null,
-   "sha256": "68c14631c3914cc082527430e88b9f2effbfe1fea0d3d11331a90be6c4a59ba5",
-   "size_bytes": 4327052,
+   "sha256": "79471ae7239410d2eb8062ae3dbc55cdd24cf0cbd047ea0a6c592e54b280962f",
+   "size_bytes": 4327137,
    "source": "tools/chars/hero_tex.py (procedural)",
    "status": "built",
    "type": "texture"
@@ -8744,8 +8757,8 @@
    "notes": "",
    "path": "tools/chars/meshy_cleanup.py",
    "review_score": null,
-   "sha256": "eebc3d8b314a915a1083e00964c884a4bf6152663efc35db22581f9bc4bc5873",
-   "size_bytes": 18843,
+   "sha256": "deeff7a504b1d42cbd7f4174df71f80224ccc55cdb8bfd3235561d084a24d4c1",
+   "size_bytes": 18749,
    "source": "tooling script",
    "status": "built",
    "type": "tool"
@@ -8952,8 +8965,8 @@
    "notes": "",
    "path": "tools/props/cart_two_wheel.py",
    "review_score": null,
-   "sha256": "d227333996c3ec1594622bcd2ebe4acd8f7106a076a02d6fea2ecb2035f338af",
-   "size_bytes": 3598,
+   "sha256": "1181723417f5c1068207ed197bcd9a9c8d124507ea3bc48ef7510aa1599767b5",
+   "size_bytes": 3890,
    "source": "tooling script",
    "status": "built",
    "type": "tool"

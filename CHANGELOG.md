@@ -15,6 +15,9 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - The game now opens on Case 2 (`scenes/case02_main.tscn`); Broad Street stays playable from `scenes/main.tscn` (README shows how).
 - Shawl hem is a smooth curve with a deeper V at the chest.
 
+### Fixed
+- Clara's skirt no longer tears into flaps around her front leg when she jogs or sprints; a new test follows the skirt through five clips. (`test_no_thigh_skirt_penetration` still fails: it measures the older code-built Clara, which the game does not use.)
+
 ## [v0.1.0] - 2026-12-19
 
 First tagged release: a playable Case 2 and the Broad Street block, built procedurally with Meshy-made Clara as the player.
