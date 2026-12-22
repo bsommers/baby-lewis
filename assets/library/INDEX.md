@@ -24,7 +24,7 @@ Machine view: [manifest.json](manifest.json). Statuses: concept, approved, built
 | [concept-meta](#concept-meta) | 1 | 1 | 0 | 0 | 0 | 653 B |
 | [diagram](#diagram) | 10 | 0 | 0 | 10 | 0 | 459.1 KB |
 | [dialog-data](#dialog-data) | 9 | 0 | 0 | 9 | 0 | 39.5 KB |
-| [doc](#doc) | 17 | 0 | 0 | 17 | 0 | 137.2 KB |
+| [doc](#doc) | 17 | 0 | 0 | 17 | 0 | 137.5 KB |
 | [game-code](#game-code) | 59 | 0 | 0 | 59 | 0 | 527.4 KB |
 | [game-config](#game-config) | 118 | 0 | 0 | 118 | 0 | 49.7 MB |
 | [garment-recipe](#garment-recipe) | 18 | 0 | 0 | 18 | 0 | 7.6 KB |
@@ -261,7 +261,7 @@ Total: 714 entries, 338.1 MB of referenced files. Meshy credits traced to mood f
 |---|---|---|---:|---:|:-:|---:|---|
 | [.gitignore](../../.gitignore) | built | documentation |  |  | yes | 599 B | `54fc0bf21258` |
 | [ARCHITECTURE.md](../../ARCHITECTURE.md) | built | documentation |  |  | yes | 24.9 KB | `511668c5285a` |
-| [CHANGELOG.md](../../CHANGELOG.md) | built | documentation |  |  | yes | 3.2 KB | `e58d80bba874` |
+| [CHANGELOG.md](../../CHANGELOG.md) | built | documentation |  |  | yes | 3.5 KB | `d95020a42a41` |
 | [README.md](../../README.md) | built | documentation |  |  | yes | 4.3 KB | `e3a728a03009` |
 | [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) | built | documentation |  |  | yes | 15.3 KB | `c7196ac9e802` |
 | [docs/CREATIVE-BRIEF.md](../../docs/CREATIVE-BRIEF.md) | built | documentation |  |  | yes | 21.1 KB | `e54fd882f83b` |
@@ -462,7 +462,7 @@ Total: 714 entries, 338.1 MB of referenced files. Meshy credits traced to mood f
 | [game/data/rooms/boiler_house.json](../../game/data/rooms/boiler_house.json) | built | Godot project |  |  | yes | 4.0 KB | `048b3a4bcadf` |
 | [game/data/rooms/boiling_house.json](../../game/data/rooms/boiling_house.json) | built | Godot project |  |  | yes | 4.0 KB | `aef5792e158e` |
 | [game/export_presets.cfg](../../game/export_presets.cfg) | built | Godot project |  |  | yes | 1.4 KB | `44ab7f6299d8` |
-| [game/project.godot](../../game/project.godot) | built | Godot project |  |  | yes | 8.0 KB | `2781eda14309` |
+| [game/project.godot](../../game/project.godot) | built | Godot project |  |  | yes | 8.0 KB | `a2011a58c329` |
 
 ## garment-recipe
 

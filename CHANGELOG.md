@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-22
+
+Case 2 now opens when the game starts, with new hero props, a two-wheeled chase cart and a fixed skirt for Clara.
+
 ### Added
 - Shawls and waist aprons for the three bystander women (new `shawl_wool` and `apron_waist` garments), so they no longer look alike.
 - Six Meshy hero props (90 credits): the Broad Street pump, a cast-iron lantern on every gas lamp, a donkey boiler and a feed valve in the boiler house, a copper chocolate pan in the boiling house, and the carts in the Crale chase. Code-built stand-ins remain as a fallback.
@@ -20,6 +24,9 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Fixed
 - Clara's skirt no longer tears into flaps around her front leg when she jogs or sprints; a new test follows the skirt through five clips.
+
+### Known issues
+- Clara's skirt hem flares a little high in the jog, and the top of her stocking shows slightly in front of the hem at full sprint.
 
 ## [v0.1.0] - 2026-12-19
 
