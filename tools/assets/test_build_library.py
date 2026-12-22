@@ -35,7 +35,7 @@ class LibraryTests(unittest.TestCase):
         by = {e["path"]: e for e in self.m["entries"]}
         self.assertEqual(by["art/reviews/shots/moods/01_soho_pump_wide.png"]["review_score"], 78)
         self.assertEqual(by["art/reviews/shots/moods/02_clara_lamp_rim.png"]["review_score"], 64)
-        self.assertIn("game/assets/characters/clara_vane.glb", by)
+        self.assertIn("game/assets/characters/clara_meshy.glb", by)
         self.assertEqual(len([e for e in self.m["entries"] if e["type"] == "audio-cue"]), 10)
 
     def test_no_self_reference(self):

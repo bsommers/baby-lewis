@@ -65,7 +65,6 @@ func _run() -> void:
 	get_tree().quit(0)
 
 
-## No procedural Clara here: build only the environment, lights, floor and camera.
-func _build_stage() -> void:
-	super()
-	_clara.queue_free()
+## The review spawns its own Clara, so the stage stays empty.
+func _add_clara() -> void:
+	pass

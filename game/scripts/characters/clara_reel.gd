@@ -17,7 +17,9 @@ const POSES: Dictionary = {
 }
 
 var _args: Dictionary = {}
-var _clara: Clara
+var _clara: Node3D
+var _player: AnimationPlayer
+var _skel: Skeleton3D
 var _cam: Camera3D
 var _env: WorldEnvironment
 var _lights: Node3D
@@ -91,15 +93,18 @@ func _build_stage() -> void:
 	fm.uv1_scale = Vector3(14, 14, 1)
 	_floor.material_override = fm
 	add_child(_floor)
-	var scn: PackedScene = load("res://scenes/characters/clara.tscn") as PackedScene
-	_clara = scn.instantiate() as Clara
-	_clara.manual_step = true
-	_clara.use_tree = false
-	_clara.use_springs = String(_args.get("springs", "1")) != "0"
-	add_child(_clara)
+	_add_clara()
 	_cam = Camera3D.new()
 	_cam.current = true
 	add_child(_cam)
+
+
+func _add_clara() -> void:
+	_clara = ClaraMeshy.spawn(false, true, String(_args.get("springs", "1")) != "0")
+	add_child(_clara)
+	_player = _clara.get_node("AnimationPlayer") as AnimationPlayer
+	_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	_skel = CharacterLoader.find_skeleton(_clara)
 
 
 func _clear_lights() -> void:
@@ -256,15 +261,15 @@ func _highstep(sk: Skeleton3D) -> void:
 	var li: int = sk.find_bone("LeftUpperLeg")
 	var lk: int = sk.find_bone("LeftLowerLeg")
 	var rest: Quaternion = sk.get_bone_rest(li).basis.get_rotation_quaternion()
-	sk.set_bone_pose_rotation(li, rest * Quaternion(Vector3.RIGHT, deg_to_rad(-85.0)))
+	sk.set_bone_pose_rotation(li, rest * Quaternion(Vector3.RIGHT, deg_to_rad(85.0)))
 	var rk: Quaternion = sk.get_bone_rest(lk).basis.get_rotation_quaternion()
 	sk.set_bone_pose_rotation(lk, rk * Quaternion(Vector3.RIGHT, deg_to_rad(75.0)))
 
 
 func _render_pose(pose: String, setup: String, out: String, prefix: String, settle: int) -> void:
 	var cfg: Dictionary = POSES[pose]
-	var ap: AnimationPlayer = _clara.player
-	var sk: Skeleton3D = _clara.skeleton
+	var ap: AnimationPlayer = _player
+	var sk: Skeleton3D = _skel
 	var clip: String = cfg["clip"]
 	_clara.position = Vector3.ZERO
 	ap.play(clip)
@@ -301,11 +306,11 @@ func _render_faces(out: String, prefix: String) -> void:
 	_apply_setup("interior")
 	var combos: Array = [["", 0.0, "", 0.0], ["viseme_aa", 1.0, "", 0.0], ["viseme_oh", 1.0, "", 0.0], ["", 0.0, "expr_smile_warm", 1.0],
 		["", 0.0, "expr_shocked", 1.0], ["", 0.0, "expr_sceptical", 1.0], ["", 0.0, "expr_angry", 1.0], ["", 0.0, "blink_l", 1.0]]
-	var ap: AnimationPlayer = _clara.player
+	var ap: AnimationPlayer = _player
 	_clara.position = Vector3.ZERO
 	ap.play("Idle")
 	ap.advance(1.0)
-	_clara.skeleton.advance(1.0)
+	_skel.advance(1.0)
 	var i: int = 0
 	for c: Array in combos:
 		FaceShapes.clear_visemes(_clara)

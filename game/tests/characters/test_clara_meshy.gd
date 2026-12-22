@@ -2,6 +2,7 @@ extends "res://tests/test_base.gd"
 ## The Meshy-built Clara must retarget to the humanoid profile and play the shared game clips.
 
 const CLIPS: PackedStringArray = ["Idle", "Walk", "Walk_Formal", "Sprint", "Jog", "Roll", "Punch_Jab", "Punch_Cross", "Crouch_Idle", "Crouch_Walk", "Talk", "Interact"]
+const LOOPING: PackedStringArray = ["Idle", "Walk", "Walk_Formal", "Sprint", "Jog", "Crouch_Idle", "Crouch_Walk", "Talk"]
 const FEET_TOL: float = 0.05
 const MAX_TRIS: int = 16000
 const MAX_SKIRT_STRETCH: float = 0.18  ## m, longest stretch of a skirt edge in motion
@@ -231,5 +232,65 @@ func test_skirt_does_not_tear_in_motion() -> void:
 				worst = maxf(worst, (posed[e.x] as Vector3).distance_to(posed[e.y]) - float(edges[e]))
 		print("INFO meshy skirt stretch %s: %.3f m" % [clip, worst])
 		check(worst < MAX_SKIRT_STRETCH, "%s: a skirt edge stretches by %.3f m" % [clip, worst])
+	root.queue_free()
+	await tree.process_frame
+
+
+func test_clips_loop_and_tree_states() -> void:
+	var root: Node3D = ClaraMeshy.spawn(true, true)
+	tree.root.add_child(root)
+	await tree.process_frame
+	var ap: AnimationPlayer = root.get_node("AnimationPlayer") as AnimationPlayer
+	for clip: String in LOOPING:
+		check(ap.has_animation(clip) and ap.get_animation(clip).loop_mode != Animation.LOOP_NONE, clip + " loops")
+	var sm: AnimationNodeStateMachine = (root.get_node("AnimationTree") as AnimationTree).tree_root as AnimationNodeStateMachine
+	for st: String in ["locomotion", "crouch", "walk_formal", "roll", "punch_jab", "punch_cross", "talk", "interact", "jump_start", "jump", "jump_land"]:
+		check(sm.has_node(st), "state " + st)
+	var loco: AnimationNodeBlendSpace1D = sm.get_node("locomotion") as AnimationNodeBlendSpace1D
+	check(loco != null and loco.get_blend_point_count() == 4, "locomotion blends idle, walk, jog and sprint")
+	root.queue_free()
+	await tree.process_frame
+
+
+func test_thigh_and_calf_colliders() -> void:
+	var root: Node3D = ClaraMeshy.spawn(false, true)
+	check(root.find_children("*", "SpringBoneCollisionCapsule3D", true, false).size() >= 4, "coat springs collide with both thighs and calves")
+	root.free()
+
+
+## In both walks one boot is always down: the lowest boot vertex stays near the floor.
+func test_boots_stay_on_floor_when_walking() -> void:
+	var root: Node3D = ClaraMeshy.spawn(false, true, false)
+	tree.root.add_child(root)
+	await tree.process_frame
+	var sk: Skeleton3D = CharacterLoader.find_skeleton(root)
+	var ap: AnimationPlayer = root.get_node("AnimationPlayer") as AnimationPlayer
+	var mi: MeshInstance3D = root.find_children("*", "MeshInstance3D", true, false)[0]
+	var arrays: Array = mi.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var per: int = bones.size() / verts.size()
+	for clip: String in ["Walk", "Walk_Formal"]:
+		ap.play(clip)
+		var low: float = 1000.0
+		var high: float = -1000.0
+		for f: int in 24:
+			ap.seek(ap.get_animation(clip).length * f / 24.0, true)
+			var xf: Array[Transform3D] = []
+			for i: int in mi.skin.get_bind_count():
+				xf.append(sk.get_bone_global_pose(sk.find_bone(mi.skin.get_bind_name(i))) * mi.skin.get_bind_pose(i))
+			var lowest: float = 1000.0
+			for v: int in verts.size():
+				if verts[v].y > 0.12:
+					continue
+				var p: Vector3 = Vector3.ZERO
+				for j: int in per:
+					p += (xf[bones[v * per + j]] * verts[v]) * weights[v * per + j]
+				lowest = minf(lowest, p.y)
+			low = minf(low, lowest)
+			high = maxf(high, lowest)
+		print("INFO meshy boots %s: lowest vertex between %.3f and %.3f m" % [clip, low, high])
+		check(low > -FEET_TOL and high < FEET_TOL, "%s: lowest boot vertex between %.3f and %.3f m" % [clip, low, high])
 	root.queue_free()
 	await tree.process_frame

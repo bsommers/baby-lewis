@@ -43,7 +43,7 @@ blender -b -P tools/chars/build_character.py -- \
 tools/chars/check_determinism.sh game/data/characters/crowd_man_01.json   # three builds, one hash
 ```
 
-Clara (recipe `game/data/characters/clara_vane.json`) goes through the same entry point; the `hero` block in her recipe makes `build_character.py` hand over to `tools/chars/hero_build.py`. Change a look by editing the recipe or a garment JSON in `game/data/characters/garments/`, never the GLB. Re-run `tools/run_tests.sh` afterwards: the characters suite checks bones, clips, springs and shape keys.
+The playable Clara is a Meshy model: `tools/chars/meshy_cleanup.py` rebuilds `clara_meshy.glb` from `assets-src/characters/clara/meshy/`, and her recipe (`game/data/characters/clara_vane.json`) supplies sockets, colliders and coat springs. The older code-built Clara is no longer in the game, but the recipe's `hero` block still builds her through `build_character.py` and `tools/chars/hero_build.py`. Change a look by editing the recipe or a garment JSON in `game/data/characters/garments/`, never the GLB. Re-run `tools/run_tests.sh` afterwards: the characters suite checks bones, clips, springs and shape keys.
 
 To re-cut the CC0 locomotion clips: `tools/chars/fetch_ual.sh <workdir>`.
 

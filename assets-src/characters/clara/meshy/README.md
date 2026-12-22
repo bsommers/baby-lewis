@@ -12,7 +12,7 @@ Inputs: `art/concepts/clara/clara_sheet_{front,side_profile,back}.png` (side_pro
 - Both read as Clara (teal redingote, scalloped pelerine, mustard lining, satchel, boots).
 - Neither reaches the concept sheet's quality yet: textures are softer and painted-flat, face detail is lost, trim is less crisp.
 - Option 1 is a clean T-pose with a single satchel: best rigging base. Option 2 has more detail but a duplicated satchel at the hip and an A-pose.
-- Not yet used by the game; the procedural Clara (`game/`) is still the in-game character.
+- In the game as the player since 2026-12-10; the older procedural Clara was removed on 2026-12-21.
 
 ## To reach concept-art quality (needs credits, not yet spent)
 

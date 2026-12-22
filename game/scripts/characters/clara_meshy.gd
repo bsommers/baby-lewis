@@ -1,7 +1,7 @@
 class_name ClaraMeshy
 extends RefCounted
 ## The Meshy-built Clara (res://assets/characters/clara_meshy.glb, made by tools/chars/meshy_cleanup.py)
-## with the same clip names, AnimationTree states, coat springs, sockets and face shapes (FaceShapes) as the procedural Clara.
+## with the same clip names, AnimationTree states, coat springs, sockets and face shapes (FaceShapes) as her recipe asks for.
 ## The player uses it through clara_player_visual.gd.
 
 const MODEL: String = "res://assets/characters/clara_meshy.glb"
@@ -22,7 +22,7 @@ static func spawn(use_tree: bool = true, manual_step: bool = false, use_springs:
 	ap.add_animation_library("", ClaraRig.clip_library(CharacterLoader.CLIPS_GLB))
 	var skel: Skeleton3D = CharacterLoader.find_skeleton(root)
 	var recipe: Dictionary = ClaraRig.load_json(RECIPE)
-	# only the coat has bones on this mesh; the procedural bonnet and skirt chains do not exist here
+	# only the coat has bones on this mesh; the recipe's bonnet and skirt chains do not exist here
 	recipe["clothing"] = [{"garment": "redingote_clara"}]
 	if use_springs:
 		var sim: SpringBoneSimulator3D = ClaraRig.add_springs(skel, recipe)["TailSprings"]

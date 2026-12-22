@@ -127,14 +127,14 @@ Simplified sketch (see `game/autoload/game.gd` for the legal transitions). The t
 | Recipe | `game/data/characters/<id>.json` (`character/v1`) | age, build, face targets, skin, hair, garments, rig, budgets, seed |
 | Validate | `tools/chars/schema_validate.py`, `validate_recipe.sh` | schema check; exit 2 on a bad recipe |
 | Build (crowd/NPC) | `tools/chars/build_character.py` | MPFB2 human, `game_engine` rig, offset-shell coat, lathe hat, spring-chain bones, decimate to budget; fails (exit 3) if triangle or bone budgets are exceeded |
-| Build (hero) | `tools/chars/hero_build.py`, `hero_geo.py`, `hero_tex.py`, `texgen.py` | Clara: separate head, body, skin-under layer, redingote shell, four swept tails, cape, swept skirt cone with flounce, petticoat, boots, bonnet, ribbons, hair, eyes, 15 visemes + 8 expressions as shape keys, and procedural textures |
+| Build (hero) | `tools/chars/hero_build.py`, `hero_geo.py`, `hero_tex.py`, `texgen.py` | The code-built Clara, no longer shipped in the game (the player is the Meshy model, `tools/chars/meshy_cleanup.py`): separate head, body, skin-under layer, redingote shell, four swept tails, cape, swept skirt cone with flounce, petticoat, boots, bonnet, ribbons, hair, eyes, 15 visemes + 8 expressions as shape keys, and procedural textures |
 | Garments | `game/data/characters/garments/*.json` | per-garment recipe and spring settings |
 | Determinism | `tools/chars/check_determinism.sh` | three builds must hash identically |
 | Godot import | `*.glb.import` + `game/data/characters/*.bonemap.tres` | retargets the MPFB rig and the CC0 UAL clip rig to Godot's humanoid profile on import |
-| Runtime | `game/scripts/characters/` | `CharacterLoader` (spawn, clips, springs), `ClaraRig` (clip library, AnimationTree, spring groups, thigh and calf colliders, sockets), `ClaraMaterials`, `FaceShapes` |
+| Runtime | `game/scripts/characters/` | `CharacterLoader` (spawn, clips, springs), `ClaraRig` (clip library, AnimationTree, spring groups, thigh and calf colliders, sockets), `ClaraMeshy` (the playable Clara, built from those parts), `FaceShapes` |
 | Reel | `tools/chars/clara_reel.sh`, `clara_reel.gd` | renders poses x lamp, fog and interior setups in Godot under a private Xvfb on the real GPU; builds contact sheets |
 
-Measured (from `*.build.json` and `docs/p1a-log.md`): Clara has 46,992 triangles (budget 60,000) and 77 bones (budget 80), height 1.68 m, with spring chains for four coat tails, eight skirt links and two bonnet ribbons. The crowd test figure has 11,885 triangles and 31 bones, builds in about 7 seconds, and its GLB hash is stable across builds.
+Measured (from `*.build.json` and `docs/p1a-log.md`): the code-built Clara had 46,992 triangles (budget 60,000) and 77 bones (budget 80), height 1.68 m, with spring chains for four coat tails, eight skirt links and two bonnet ribbons. The crowd test figure has 11,885 triangles and 31 bones, builds in about 7 seconds, and its GLB hash is stable across builds.
 
 **Licences.** MPFB2 code is GPLv3 and is used only as a tool; its output assets are CC0. Locomotion clips are CC0 (Quaternius Universal Animation Library). Records: `game/assets/characters/LICENSES.md`, `docs/p1a-log.md`.
 

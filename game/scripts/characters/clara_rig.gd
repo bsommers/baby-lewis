@@ -1,6 +1,6 @@
 class_name ClaraRig
 extends RefCounted
-## Assembles Clara at runtime from the imported GLB + recipe JSON: retargeted clip library, AnimationTree,
+## The parts ClaraMeshy puts together at runtime from the imported GLB + recipe JSON: retargeted clip library, AnimationTree,
 ## SpringBoneSimulator3D groups (settings live in the garment JSONs), thigh/calf capsule colliders, attachment sockets.
 
 const GARMENT_DIR: String = "res://data/characters/garments/"
@@ -264,29 +264,3 @@ static func build_tree(ap: AnimationPlayer, model: Node) -> AnimationTree:
 		sm.add_transition(e[0], e[1], t)
 	tree.tree_root = sm
 	return tree
-
-
-## Returns {skeleton, player, tree, sims, sockets}. opts: tree(bool), springs(bool), manual(bool), materials(bool)
-static func assemble(model: Node3D, recipe: Dictionary, opts: Dictionary = {}) -> Dictionary:
-	var skel: Skeleton3D = CharacterLoader.find_skeleton(model)
-	if skel == null:
-		return {}
-	skel.unique_name_in_owner = true
-	var ap: AnimationPlayer = AnimationPlayer.new()
-	ap.name = "AnimationPlayer"
-	model.add_child(ap)
-	ap.root_node = NodePath("..")
-	ap.add_animation_library("", clip_library(CharacterLoader.CLIPS_GLB))
-	var out: Dictionary = {"skeleton": skel, "player": ap, "tree": null, "sims": {}, "sockets": {}}
-	if opts.get("materials", true):
-		ClaraMaterials.apply(model)
-	if opts.get("springs", true):
-		out["sims"] = add_springs(skel, recipe)
-	out["sockets"] = add_sockets(skel, recipe)
-	if opts.get("tree", true):
-		out["tree"] = build_tree(ap, model)
-		(out["tree"] as AnimationTree).active = true
-	if opts.get("manual", false):
-		ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-		skel.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
-	return out
